@@ -5,7 +5,7 @@ import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader';
 import { LABELS } from '../data/resumeContent';
 import addRug from './Rug';
 import applyFloorPlanks from './FloorPlanks';
-import addFramePhotos from './FramePhotos';
+import addFramePhotos, { arrangeLeftWallFrames } from './FramePhotos';
 import addLanternLamp from './LanternLamp';
 import addMagazines from './Magazines';
 import addRombah from './Rombah';
@@ -50,23 +50,6 @@ function dimEnvironment(scene) {
 // From outside the room (camera behind the back wall) the round window turns
 // partly see-through so you can look in; from inside it stays as it is.
 const WINDOW_OUTSIDE_OPACITY = 0.45;
-
-// The photo frames on the left wall sit a bit close to the corner (and the
-// record hung there), so slide them toward the front of the room.
-const LEFT_WALL_FRAMES_SHIFT_Z = 0.2; // meters
-
-function shiftLeftWallFrames(root) {
-  const frames = root.getObjectByName('ix_frames');
-  if (!frames) return;
-  root.updateMatrixWorld(true);
-  frames.children.forEach((child) => {
-    const box = new THREE.Box3().setFromObject(child);
-    if (box.isEmpty() || box.max.x > 0.1) return; // only the ones on the left wall (x = 0)
-    const world = child.getWorldPosition(new THREE.Vector3());
-    world.z += LEFT_WALL_FRAMES_SHIFT_Z;
-    child.position.copy(child.parent.worldToLocal(world));
-  });
-}
 
 function setupWindow(root) {
   root.updateMatrixWorld(true);
@@ -148,7 +131,7 @@ function setupScene(mountRef, setLoading) {
   if (window.innerWidth <= 768) {
     camera.position.set(7, 3.9, 7);
   } else {
-    camera.position.set(5.5, 3.7, 5.5);
+    camera.position.set(5.0, 3.36, 5.0); // close in, with the title and menu words still in view
   }
   // Orient toward the room now (OrbitControls will keep this target) so the
   // title text can be billboarded against the actual initial view.
@@ -241,7 +224,6 @@ function setupScene(mountRef, setLoading) {
           .forEach((part) => part.removeFromParent());
       }
       setupWindow(gltf.scene);
-      shiftLeftWallFrames(gltf.scene);
 
       const interactiveGroups = registerInteractive(gltf.scene, outlinedMeshes, navigationMeshes, outlinePairs);
       // The 25% scale FRC robot model on top of the shelf opens the FIRST Robotics panel.
@@ -249,8 +231,13 @@ function setupScene(mountRef, setLoading) {
 
       // Photos inside the picture frames; they join the frames' hotspot.
       gltf.scene.updateMatrixWorld(true);
-      const framePhotos = addFramePhotos([...(navigationMeshes.ix_frames || [])], scene, LEFT_WALL_FRAMES_SHIFT_Z);
+      const framePhotos = addFramePhotos([...(navigationMeshes.ix_frames || [])], scene);
       framePhotos.forEach((photo) => addMeshesToHotspot('ix_frames', photo, outlinedMeshes, navigationMeshes, outlinePairs));
+      // Tidy the left wall: drop the empty frames, lay the rest out in two rows.
+      const emptyFrames = arrangeLeftWallFrames(navigationMeshes.ix_frames || [], framePhotos);
+      navigationMeshes.ix_frames = outlinePairs.ix_frames =
+        navigationMeshes.ix_frames.filter((mesh) => !emptyFrames.includes(mesh));
+      emptyFrames.forEach((mesh) => outlinedMeshes.splice(outlinedMeshes.indexOf(mesh), 1));
 
       if (plantGroup) {
         loader.load('/models/plant.glb', (plantGltf) => {

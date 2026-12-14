@@ -21,7 +21,7 @@ const WALL_TOP_Y = 2.29;
 const isNarrow = () => window.innerWidth <= 768;
 const PLACEMENT = () => (isNarrow()
   ? { x: -0.5, top: 4.4, width: 2.8 } // above the back wall
-  : { x: 3.25, top: WALL_TOP_Y, width: 2.1 }); // beside the back wall, top flush with it
+  : { x: 3.2, top: WALL_TOP_Y, width: 1.75 }); // beside the back wall, top flush with it
 
 // Two materials, matching TextGeometry's groups: the letter faces get a
 // bright, self-lit white so they read clearly from the front whatever the
