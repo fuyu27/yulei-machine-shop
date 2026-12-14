@@ -68,7 +68,8 @@
   transform: rotate(180deg);
 }
 
-/* Invisible full-screen layer so clicking outside closes the menu */
+/* Full-screen layer behind the open menu: dims the scene, darkest on the
+   left where the text is, so the menu reads clearly. Clicking it closes the menu. */
 .menu-backdrop {
   position: fixed;
   top: 0;
@@ -76,6 +77,20 @@
   width: 100%;
   height: 100%;
   z-index: 9999;
+  background: linear-gradient(
+    to right,
+    rgba(12, 22, 42, 0.82) 0%,
+    rgba(12, 22, 42, 0.6) 30%,
+    rgba(12, 22, 42, 0.3) 65%,
+    rgba(12, 22, 42, 0.2) 100%
+  );
+  backdrop-filter: blur(3px);
+  animation: menuBackdropIn 0.25s ease;
+}
+
+@keyframes menuBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 /* Text dropdown floating in free space under the hamburger button, no card/box */
