@@ -5,6 +5,7 @@ import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader';
 import { LABELS } from '../data/resumeContent';
 import addRug from './Rug';
 import applyFloorPlanks from './FloorPlanks';
+import addFramePhotos from './FramePhotos';
 import addLanternLamp from './LanternLamp';
 import addTitleText from './TitleText';
 
@@ -151,6 +152,11 @@ function setupScene(mountRef, setLoading) {
       plantGroup?.getObjectByName('MeshBody1')?.removeFromParent();
 
       const interactiveGroups = registerInteractive(gltf.scene, outlinedMeshes, navigationMeshes, outlinePairs);
+
+      // Photos inside the picture frames; they join the frames' hotspot.
+      gltf.scene.updateMatrixWorld(true);
+      const framePhotos = addFramePhotos([...(navigationMeshes.ix_frames || [])], scene);
+      framePhotos.forEach((photo) => addMeshesToHotspot('ix_frames', photo, outlinedMeshes, navigationMeshes, outlinePairs));
 
       if (plantGroup) {
         loader.load('/models/plant.glb', (plantGltf) => {
