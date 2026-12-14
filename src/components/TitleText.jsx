@@ -23,11 +23,23 @@ const PLACEMENT = () => (isNarrow()
   ? { x: -0.5, top: 4.4, width: 2.8 } // above the back wall
   : { x: 3.25, top: WALL_TOP_Y, width: 2.1 }); // beside the back wall, top flush with it
 
-export const makeTitleMaterial = () => new THREE.MeshStandardMaterial({
-  color: 0xf2f2f2,
-  metalness: 0.3,
-  roughness: 0.4,
-});
+// Two materials, matching TextGeometry's groups: the letter faces get a
+// bright, self-lit white so they read clearly from the front whatever the
+// scene lighting; the extruded sides stay normally shaded for depth.
+export const makeTitleMaterial = () => [
+  new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    emissive: 0xffffff,
+    emissiveIntensity: 0.55,
+    metalness: 0.05,
+    roughness: 0.5,
+  }),
+  new THREE.MeshStandardMaterial({
+    color: 0xd9d9d9,
+    metalness: 0.3,
+    roughness: 0.4,
+  }),
+];
 
 export const loadTitleFont = () => new FontLoader().parse(helvetikerBold);
 
