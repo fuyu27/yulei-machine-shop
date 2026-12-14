@@ -13,6 +13,7 @@ import TutorialOverlay from './TutorialOverlay';
 import ContactForm from './ContactForm';
 import SocialButtons from './SocialButtons';
 import MusicPlayer from './MusicPlayer';
+import { RECORD_KEYS } from '../data/nowPlaying';
 import LicenseBadge from './LicenseBadge';
 import { LABELS } from '../data/resumeContent';
 import { SHELF_GROUP_KEY, SHELF_ITEM_KEYS, resolveShelfInteraction } from './shelfInteraction';
@@ -266,6 +267,13 @@ function ModelViewer() {
             controls.enabled = true;
             shelfFocusedRef.current = true;
           });
+          return;
+        }
+
+        // Records on the wall play in the music player instead of a panel.
+        if (RECORD_KEYS.includes(effectiveName)) {
+          window.dispatchEvent(new CustomEvent('playRecord', { detail: effectiveName }));
+          track('record_play', { record: effectiveName });
           return;
         }
 
