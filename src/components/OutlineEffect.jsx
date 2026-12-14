@@ -1,4 +1,4 @@
-import { resolveShelfInteraction } from './shelfInteraction';
+import { SHELF_GROUP_KEY, SHELF_ITEM_KEYS, resolveShelfInteraction } from './shelfInteraction';
 
 export function applyOutlineEffect(raycaster, outlinePairs, outlinePass, navigationMeshes, hoveredMesh, outlinedMeshes, defaultOutlines, shelfFocusedRef) {
   const intersects = raycaster.current.intersectObjects(outlinedMeshes);
@@ -9,7 +9,12 @@ export function applyOutlineEffect(raycaster, outlinePairs, outlinePass, navigat
     if (hoveredMesh.current !== intersectedObject) {
       const rawName = intersectedObject.userData?.interactiveName || intersectedObject.name;
       const effectiveName = resolveShelfInteraction(rawName, shelfFocusedRef?.current);
-      const groupMeshes = effectiveName ? navigationMeshes[effectiveName] : null;
+      let groupMeshes = effectiveName ? navigationMeshes[effectiveName] : null;
+      // The shelf highlights as one unit with all of its items, including
+      // Grocery Getter on the floor beside it.
+      if (effectiveName === SHELF_GROUP_KEY && groupMeshes) {
+        groupMeshes = [...groupMeshes, ...SHELF_ITEM_KEYS.flatMap((key) => navigationMeshes[key] || [])];
+      }
 
       if (groupMeshes && Array.isArray(groupMeshes)) {
         outlinePass.selectedObjects = groupMeshes;

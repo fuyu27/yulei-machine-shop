@@ -5,6 +5,7 @@ export const LABELS = {
   ix_mbot: "SLAM & Perception",
   ix_embedded: "Embedded Systems",
   ix_FRC: "FIRST Robotics",
+  ix_grocery_getter: "Grocery Getter",
   ix_toolbench: "Dev Skills & Tools",
   ix_progress_plant: "Budding Projects",
   ix_frames: "Photo Gallery"
@@ -289,6 +290,19 @@ export const CONTENT = {
     ]
   },
 
+  ix_grocery_getter: {
+    title: "Grocery Getter",
+    sections: [
+      {
+        heading: "",
+        intro: "",
+        bullets: []
+      }
+    ],
+    photos: [],
+    chips: []
+  },
+
   ix_toolbench: {
     title: "Dev Skills, Tools & Core Competencies",
     skillGraph: true, // draws the skill graph on the clipboard (SkillGraph.jsx, data in skills.js)
@@ -417,8 +431,8 @@ export const CONTENT = {
       { src: "/images/SlamAndPerception/perception_and_mapping_casualty.png", caption: "Perception & Mapping Blooper" },
       // AR
       { src: "/images/AR/goofy_AR_activity.JPG", caption: "AR Activity" },
-      { src: "/images/AR/goofy_ar.JPG", caption: "Goofing Around in AR" },
-      { src: "/images/AR/AR_Activity.png", caption: "AR Activity Setup" },
+      { src: "/images/AR/goofy_ar.JPG", caption: "Joy of 6 DOF Robot Arm + White Board Marker" },
+      { src: "/images/AR/AR_Activity.png", caption: "EE Lab Camera..." },
       // HSR
       { src: "/images/HSR/HSR_BRG.png", caption: "Toyota HSR (Human Support Robot)" },
       // Portfolio / this site

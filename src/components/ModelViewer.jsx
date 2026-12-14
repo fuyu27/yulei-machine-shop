@@ -73,6 +73,10 @@ const SHELF_FRONT_DIRECTION = new THREE.Vector3(1, 0, 0);
 // How far back from the shelf the camera stops, as a multiple of the shelf's
 // largest dimension. Smaller = tighter zoom.
 const SHELF_ZOOM_FACTOR = 1.0;
+// Shelf view camera raise and aim drop (meters), tilting the view down so the
+// floor in front of the shelf (where Grocery Getter sits) is in frame.
+const SHELF_VIEW_RAISE = 0.085;
+const SHELF_VIEW_DROP = 0.135;
 
 function getShelfFrontNormal() {
   return SHELF_FRONT_DIRECTION.clone()
@@ -234,6 +238,14 @@ function ModelViewer() {
         if (effectiveName === SHELF_GROUP_KEY) {
           const shelfBounds = computeGroupBounds(navigationMeshes[SHELF_GROUP_KEY]);
           if (!shelfBounds) return;
+          // Slide the view sideways to center the shelf together with its
+          // items, so Grocery Getter on the floor beside it stays in frame.
+          // Distance and height still come from the shelf alone.
+          const groupBounds = computeGroupBounds([
+            ...navigationMeshes[SHELF_GROUP_KEY],
+            ...SHELF_ITEM_KEYS.flatMap((key) => navigationMeshes[key] || []),
+          ]);
+          shelfBounds.center.z = groupBounds.center.z;
 
           if (!originalCameraStateRef.current) {
             originalCameraStateRef.current = {
@@ -244,6 +256,10 @@ function ModelViewer() {
 
           const frontNormal = getShelfFrontNormal();
           const { position, target } = getShelfCameraTarget(shelfBounds, frontNormal);
+          // Look a little further down so Grocery Getter on the floor is
+          // fully in view, not cut off at the bottom of the screen.
+          position.y += SHELF_VIEW_RAISE;
+          target.y -= SHELF_VIEW_DROP;
           controls.enabled = false;
           startCameraTween(cameraTweenRef, camera, controls, position, target, CAMERA_PAN_DURATION, () => {
             controls.enabled = true;

@@ -8,6 +8,40 @@ import addTitleText from './TitleText';
 // Opacity of the navy wash over the background wallpaper (0 = raw photo, 1 = solid navy).
 const BACKGROUND_TINT = 0.55;
 
+// Grocery Getter placement in room coordinates (meters): on the floor
+// (y = 0.153) to the left of the laptop, by the end of the shelf, scaled up so
+// it stands out. It's grouped with the shelf items (see shelfInteraction.js).
+// Yaw turns its front (+Z in the model) toward the default camera.
+const GROCERY_GETTER_POSITION = [0.7, 0.153, 2.45];
+const GROCERY_GETTER_YAW = Math.PI / 4;
+const GROCERY_GETTER_SCALE = 1.6;
+
+// Registers every innermost ix_ node under root as a hotspot: its meshes get
+// userData.interactiveName so raycast hits resolve to the hotspot.
+function registerInteractive(root, outlinedMeshes, navigationMeshes, outlinePairs) {
+  const interactiveGroups = {};
+  root.traverse((child) => {
+    // The GLB wraps each hotspot in a duplicate group (e.g. ix_mbot:1 -> ix_mbot);
+    // only register the innermost ix_ group so meshes aren't collected twice.
+    const hasIxChild = child.children && child.children.some((c) => c.name && c.name.startsWith('ix_'));
+    if (child.name && child.name.startsWith('ix_') && !hasIxChild) {
+      interactiveGroups[child.name] = child;
+      const groupMeshes = [];
+      child.traverse((descendant) => {
+        if (descendant.isMesh) {
+          descendant.userData.interactiveName = child.name;
+          outlinedMeshes.push(descendant);
+          groupMeshes.push(descendant);
+        }
+      });
+      navigationMeshes[child.name] = groupMeshes;
+      outlinePairs[child.name] = groupMeshes;
+      console.log(`✓ Interactive object: ${child.name} -> ${LABELS[child.name] || 'No label'} (${groupMeshes.length} meshes)`);
+    }
+  });
+  return interactiveGroups;
+}
+
 function setupScene(mountRef, setLoading) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 1000);
@@ -90,32 +124,7 @@ function setupScene(mountRef, setLoading) {
       gltf.scene.scale.set(1, 1, 1);
       gltf.scene.position.set(0, 0, 0);
 
-      const interactiveGroups = {};
-
-      gltf.scene.traverse((child) => {
-      // The GLB wraps each hotspot in a duplicate group (e.g. ix_mbot:1 -> ix_mbot);
-      // only register the innermost ix_ group so meshes aren't collected twice.
-      const hasIxChild = child.children && child.children.some((c) => c.name && c.name.startsWith('ix_'));
-      if (child.name && child.name.startsWith('ix_') && !hasIxChild) {
-        interactiveGroups[child.name] = child;
-        console.log(`Found interactive node: ${child.name} (type: ${child.type})`);
-
-        const groupMeshes = [];
-        child.traverse((descendant) => {
-          if (descendant.isMesh) {
-            descendant.userData.interactiveName = child.name;
-            outlinedMeshes.push(descendant);
-            groupMeshes.push(descendant);
-
-            console.log(`  - Added mesh: ${descendant.name || 'unnamed'} to ${child.name}`);
-          }
-        });
-
-        navigationMeshes[child.name] = groupMeshes;
-        outlinePairs[child.name] = groupMeshes;
-        console.log(`✓ Interactive object: ${child.name} -> ${LABELS[child.name] || 'No label'} (${groupMeshes.length} meshes)`);
-      }
-    });
+      const interactiveGroups = registerInteractive(gltf.scene, outlinedMeshes, navigationMeshes, outlinePairs);
 
     console.log('Total interactive groups:', Object.keys(interactiveGroups).length);
     console.log('Total interactive meshes:', outlinedMeshes.length);
@@ -128,6 +137,20 @@ function setupScene(mountRef, setLoading) {
     console.error('Error loading GLB model:', error);
     setLoading(false);
   });
+
+  // Grocery Getter: separate GLB built from the Fusion FBX export: stood
+  // upright, origin at bottom center, front (intake) facing +Z, simplified to
+  // ~63k tris and Draco compressed. Modeled at real CAD scale in meters.
+  loader.load('/models/grocery_getter.glb', (gltf) => {
+    const robot = new THREE.Group();
+    robot.name = 'ix_grocery_getter';
+    robot.add(gltf.scene);
+    robot.position.set(...GROCERY_GETTER_POSITION);
+    robot.rotation.y = GROCERY_GETTER_YAW;
+    robot.scale.setScalar(GROCERY_GETTER_SCALE);
+    scene.add(robot);
+    registerInteractive(robot, outlinedMeshes, navigationMeshes, outlinePairs);
+  }, undefined, (error) => console.error('Error loading Grocery Getter:', error));
 
   addTitleText(scene, camera);
 
