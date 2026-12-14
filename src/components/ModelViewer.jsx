@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { track } from '@vercel/analytics';
 import InfoPanel from './InfoPanel';
-import addReflector from './Reflector';
 import applyPostProcessing from './PostProcessing';
 import setupScene from './SceneSetup';
 import { applyOrbitControls } from './MouseControls';
@@ -118,7 +117,6 @@ function ModelViewer() {
     const { scene, camera, renderer, navigationMeshes, outlinedMeshes, defaultOutlines, outlinePairs } = setupScene(mountRef, setLoading)
     const controls = applyOrbitControls(camera, renderer)
     const { outlinePass, composer } = applyPostProcessing(renderer, scene, camera, outlinedMeshes)
-    addReflector(scene)
 
     returnCameraRef.current = () => {
       if (originalCameraStateRef.current && !cameraTweenRef.current) {

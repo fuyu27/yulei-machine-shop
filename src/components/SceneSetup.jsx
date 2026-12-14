@@ -5,6 +5,9 @@ import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader';
 import { LABELS } from '../data/resumeContent';
 import addTitleText from './TitleText';
 
+// Opacity of the navy wash over the background wallpaper (0 = raw photo, 1 = solid navy).
+const BACKGROUND_TINT = 0.55;
+
 function setupScene(mountRef, setLoading) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 1000);
@@ -33,7 +36,17 @@ function setupScene(mountRef, setLoading) {
   // background, cropped like CSS background-size: cover so it never stretches.
   const backgroundColor = new THREE.Color(0x233C67);
   scene.background = backgroundColor;
-  new THREE.TextureLoader().load('/images/background/blurred_shop.png', (texture) => {
+  new THREE.ImageLoader().load('/images/background/blurred_shop.png', (image) => {
+    // Lay a navy wash over the wallpaper so it reads as one tone with the floor.
+    const canvas = document.createElement('canvas');
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(image, 0, 0);
+    ctx.globalAlpha = BACKGROUND_TINT;
+    ctx.fillStyle = '#233C67';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
     const fitCover = () => {
       const imageAspect = texture.image.width / texture.image.height;
