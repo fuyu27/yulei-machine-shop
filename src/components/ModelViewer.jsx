@@ -14,7 +14,7 @@ import ContactForm from './ContactForm';
 import SocialButtons from './SocialButtons';
 import LicenseBadge from './LicenseBadge';
 import { LABELS } from '../data/resumeContent';
-import { SHELF_GROUP_KEY, resolveShelfInteraction } from './shelfInteraction';
+import { SHELF_GROUP_KEY, SHELF_ITEM_KEYS, resolveShelfInteraction } from './shelfInteraction';
 
 const CAMERA_PAN_DURATION = 900; // ms
 // Extra yaw applied to the shelf-facing camera, rotating it toward its own
@@ -116,7 +116,7 @@ function ModelViewer() {
 
     const { scene, camera, renderer, navigationMeshes, outlinedMeshes, defaultOutlines, outlinePairs } = setupScene(mountRef, setLoading)
     const controls = applyOrbitControls(camera, renderer)
-    const { outlinePass, composer } = applyPostProcessing(renderer, scene, camera, outlinedMeshes)
+    const { outlinePass, invitePass, composer } = applyPostProcessing(renderer, scene, camera, outlinedMeshes)
 
     returnCameraRef.current = () => {
       if (originalCameraStateRef.current && !cameraTweenRef.current) {
@@ -136,6 +136,12 @@ function ModelViewer() {
       controls.update();
       raycaster.current.setFromCamera(mouse.current, camera);
       applyOutlineEffect(raycaster, outlinePairs, outlinePass, navigationMeshes, hoveredMesh, outlinedMeshes, defaultOutlines, shelfFocusedRef);
+      // Once zoomed in on the shelf, every item glows; the hovered one gets
+      // the regular bright outline instead.
+      invitePass.selectedObjects = shelfFocusedRef.current
+        ? SHELF_ITEM_KEYS.flatMap((key) => navigationMeshes[key] || [])
+            .filter((mesh) => !outlinePass.selectedObjects.includes(mesh))
+        : [];
       composer.render();
     };
     animate();

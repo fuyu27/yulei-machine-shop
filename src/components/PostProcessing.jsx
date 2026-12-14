@@ -10,6 +10,19 @@ function applyPostProcessing(renderer, scene, camera, outlinedMeshes) {
   const renderPass = new RenderPass(scene, camera);
   composer.addPass(renderPass);
 
+  // Soft pulsing glow on every shelf item while the camera is zoomed in on the
+  // shelf, so it's obvious they can be clicked. Drawn under the hover outline.
+  const invitePass = new OutlinePass(
+    new THREE.Vector2(window.innerWidth, window.innerHeight), scene, camera);
+  invitePass.selectedObjects = [];
+  invitePass.edgeStrength = 2.5;
+  invitePass.edgeGlow = 1;
+  invitePass.edgeThickness = 3;
+  invitePass.pulsePeriod = 3;
+  invitePass.visibleEdgeColor.set('#ffffff');
+  invitePass.hiddenEdgeColor.set('#ffffff');
+  composer.addPass(invitePass);
+
   const outlinePass = new OutlinePass(
     new THREE.Vector2(window.innerWidth, window.innerHeight), scene, camera);
     outlinePass.selectedObjects = []; 
@@ -24,7 +37,7 @@ function applyPostProcessing(renderer, scene, camera, outlinedMeshes) {
   const gammaCorrectionPass = new ShaderPass(GammaCorrectionShader);
   composer.addPass(gammaCorrectionPass);
 
-  return { outlinePass, composer };
+  return { outlinePass, invitePass, composer };
 }
 
 export default applyPostProcessing;
