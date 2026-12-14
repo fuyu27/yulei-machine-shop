@@ -20,6 +20,7 @@ const LINE_GAP = 0.11;
 const isNarrow = () => window.innerWidth <= 768;
 const TITLE_NDC_X = () => (isNarrow() ? 0.95 : 0.85); // right edge of the text block
 const TITLE_NDC_Y = () => (isNarrow() ? -0.8 : -0.3); // bottom edge of the text block
+const TITLE_MIN_NDC_X = 0.92; // text may reach to NDC x = -0.92 at most
 const TITLE_DISTANCE = 6; // world units in front of the initial camera, about the room's depth
 // Keep the text's bottom edge above the floor slab's underside (y = 0); its
 // distance is automatically capped to keep it above this.
@@ -64,9 +65,7 @@ function addTitleText(scene, camera) {
     baseline += size + LINE_GAP;
   });
 
-  // Billboard to the initial camera so the text starts out looking 2D.
   camera.updateMatrixWorld();
-  group.quaternion.copy(camera.quaternion);
 
   // Anchor the group's lower-right corner at the requested NDC point of the
   // initial view, TITLE_DISTANCE units out along the view direction.
@@ -88,7 +87,15 @@ function addTitleText(scene, camera) {
     distance = Math.min(distance, maxDistance);
   }
 
+  // Shrink the text if it would run off the left edge of the screen (phones).
+  const textWidth = -new THREE.Box3().setFromObject(group).min.x; // still unrotated: right edge at x = 0
+  const halfViewWidth = distance * tanHalf * camera.aspect; // world units per NDC unit at that distance
+  const availableWidth = (TITLE_NDC_X() + TITLE_MIN_NDC_X) * halfViewWidth;
+  if (textWidth > availableWidth) group.scale.setScalar(availableWidth / textWidth);
+
   group.position.copy(camera.position).addScaledVector(anchorDir, distance);
+  // Billboard to the initial camera so the text starts out looking 2D.
+  group.quaternion.copy(camera.quaternion);
 
   scene.add(group);
   return group;
