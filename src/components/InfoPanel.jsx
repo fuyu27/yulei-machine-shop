@@ -432,6 +432,25 @@ export default function InfoPanel({ onClose, contentKey }) {
                           objectFit: 'cover'
                         }}
                       />
+                      {/* videos show their poster frame with a play badge */}
+                      {photo.video && (
+                        <div aria-hidden="true" style={{
+                          position: 'absolute',
+                          top: '50%',
+                          left: '50%',
+                          transform: 'translate(-50%, -50%)',
+                          width: '36px',
+                          height: '36px',
+                          borderRadius: '50%',
+                          background: 'rgba(0, 0, 0, 0.55)',
+                          color: 'white',
+                          fontSize: '15px',
+                          lineHeight: '36px',
+                          textAlign: 'center',
+                          paddingLeft: '3px',
+                          boxSizing: 'border-box',
+                        }}>▶</div>
+                      )}
                     </div>
                     {photo.caption && (
                       <div style={{
@@ -520,21 +539,41 @@ export default function InfoPanel({ onClose, contentKey }) {
             userSelect: 'none',
           }}
         >
-          <img
-            key={fullscreenImage.src}
-            src={fullscreenImage.src}
-            alt={fullscreenImage.caption}
-            draggable={false}
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              maxWidth: '90%',
-              maxHeight: '80%',
-              objectFit: 'contain',
-              borderRadius: '8px',
-              boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5)',
-              cursor: 'default',
-            }}
-          />
+          {fullscreenImage.video ? (
+            <video
+              key={fullscreenImage.video}
+              src={fullscreenImage.video}
+              poster={fullscreenImage.src}
+              controls
+              autoPlay
+              playsInline
+              loop
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                maxWidth: '90%',
+                maxHeight: '80%',
+                borderRadius: '8px',
+                boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5)',
+                cursor: 'default',
+              }}
+            />
+          ) : (
+            <img
+              key={fullscreenImage.src}
+              src={fullscreenImage.src}
+              alt={fullscreenImage.caption}
+              draggable={false}
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                maxWidth: '90%',
+                maxHeight: '80%',
+                objectFit: 'contain',
+                borderRadius: '8px',
+                boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5)',
+                cursor: 'default',
+              }}
+            />
+          )}
           <div style={{
             marginTop: '1.5rem',
             color: 'white',

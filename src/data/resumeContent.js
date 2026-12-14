@@ -282,6 +282,9 @@ export const CONTENT = {
     ],
     photos: [
       { src: "/images/FRC3322/captains.jpeg", caption: "Team Captains" },
+      { src: "/images/FRC3322/comp_photo.jpeg", caption: "" },
+      { src: "/images/FRC3322/robot_105lbs.jpeg", caption: "" },
+      { src: "/images/FRC3322/banner_unveiling_poster.jpg", video: "/images/FRC3322/banner_unveiling.mp4", caption: "" },
       { src: "/images/FRC3322/comp_ready.jpeg", caption: "Competition Ready" },
       { src: "/images/FRC3322/2021_bot.jpeg", caption: "2021 Robot" },
       { src: "/images/FRC3322/build.jpeg", caption: "Build Session" },
@@ -494,6 +497,9 @@ export const CONTENT = {
         photos: [
           { src: "/images/FRC3322/cover_img.jpg", caption: "FRC 3322" },
           { src: "/images/FRC3322/captains.jpeg", caption: "Team Captains" },
+          { src: "/images/FRC3322/comp_photo.jpeg", caption: "" },
+          { src: "/images/FRC3322/robot_105lbs.jpeg", caption: "" },
+          { src: "/images/FRC3322/banner_unveiling_poster.jpg", video: "/images/FRC3322/banner_unveiling.mp4", caption: "" },
           { src: "/images/FRC3322/comp_ready.jpeg", caption: "Competition Ready" },
           { src: "/images/FRC3322/2021_bot.jpeg", caption: "2021 Robot" },
           { src: "/images/FRC3322/build.jpeg", caption: "Build Session" },
