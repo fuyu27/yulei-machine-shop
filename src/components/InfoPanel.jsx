@@ -343,6 +343,32 @@ export default function InfoPanel({ onClose, contentKey }) {
                 {section.intro}
               </p>
             )}
+            {/* teammates, each linked (e.g. to LinkedIn): "Built with A and B" */}
+            {section.team && (
+              <p style={{
+                color: '#475569',
+                lineHeight: '1.7',
+                marginBottom: '1rem',
+                fontWeight: '500',
+                fontSize: '1rem'
+              }}>
+                Built with{' '}
+                {section.team.map((person, i) => (
+                  <React.Fragment key={person.name}>
+                    {i > 0 && (i === section.team.length - 1 ? ' and ' : ', ')}
+                    <a
+                      href={person.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ color: '#233C67', fontWeight: 700 }}
+                    >
+                      {person.name}
+                    </a>
+                  </React.Fragment>
+                ))}
+                .
+              </p>
+            )}
             {section.bullets && (
               <ul style={{ 
                 color: '#475569', 

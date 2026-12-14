@@ -362,12 +362,15 @@ export const CONTENT = {
     title: "Grocery Getter",
     sections: [
       {
-        heading: "ROB 411: Advanced Robotic Fabrication & Design",
-        intro: "University of Michigan, Fall 2026. Team 1: Yulei Fu, Daniel Ruiz, Yuri Acauan Carnino, Joshua Tubergen. My role: project manager, intake and flywheel lead, upper chassis CAD (every mount and every four-bar part)."
+        intro: "Project manager, intake and flywheel lead, and upper chassis CAD (every mount and every four-bar part).",
+        team: [
+          { name: "Daniel", href: "https://www.linkedin.com/in/daniellucianoruiz/" },
+          { name: "Yuri", href: "https://www.linkedin.com/in/yuriacauancarnino/" }
+        ]
       },
       {
         heading: "The challenge",
-        intro: "ROB 411 ends with a robot that has to survive three events: a terrain course (foam, sand, steps, printed terrain, and a water pit), a cone course picking up groceries into a basket within 6 minutes, and size-independent performance metrics (velocity in body lengths per second, cost of transport, and maximum payload). The groceries are deliberately mismatched: a raw egg, a 3D printed banana, foam corn, 3D printed bread, and a 200 g weighted apple. A grab strong enough for the apple can crush the egg. The robot had to start inside a 30 cm cube, and weight counted against us on every metric. Each team also had to show:",
+        intro: "The robot had to survive three events: a terrain course (foam, sand, steps, printed terrain, and a water pit), a cone course picking up groceries into a basket within 6 minutes, and size-independent performance metrics (velocity in body lengths per second, cost of transport, and maximum payload). The groceries are deliberately mismatched: a raw egg, a 3D printed banana, foam corn, 3D printed bread, and a 200 g weighted apple. A grab strong enough for the apple can crush the egg. The robot had to start inside a 30 cm cube, and weight counted against us on every metric. It also had to show:",
         bullets: [
           "Non-traditional actuation",
           "A molded or cast part",
@@ -378,7 +381,7 @@ export const CONTENT = {
       },
       {
         heading: "What I owned",
-        intro: "I ran the project and owned the intake. On November 17 I broke the prompt and every course requirement into a Jira backlog of 38 tickets, so each spec had a named owner and nothing would surface for the first time in the final report. I set the budget and build priorities, coordinated ordering across the team, and pushed open design decisions to a close. On the hardware side I owned the intake arm and flywheel subsystem, and I CADed the entire upper chassis: every mount and every part of the four-bar linkage that tilts the intake down to the floor and back up to the basket."
+        intro: "I ran the project and owned the intake. On November 17 I broke the prompt and every requirement into a Jira backlog of 38 tickets, so each spec had a named owner and nothing would surface for the first time in the final report. I set the budget and build priorities, coordinated ordering across the team, and pushed open design decisions to a close. On the hardware side I owned the intake arm and flywheel subsystem, and I CADed the entire upper chassis: every mount and every part of the four-bar linkage that tilts the intake down to the floor and back up to the basket."
       },
       {
         heading: "How we got to the design",
@@ -430,7 +433,7 @@ export const CONTENT = {
           "Decouple where you can. Moving the flywheel onto its own motor removed a whole set of linkage and control problems",
           "Print for the fit, not the nominal",
           "Leave integration time for the riskiest subsystem. Pneumatics had the most parts and the longest supply chain, and it was the piece that ran out of time",
-          "Make the board the source of truth. Every course spec in Jira with one owner meant every requirement had someone accountable for it"
+          "Make the board the source of truth. Every spec in Jira with one owner meant every requirement had someone accountable for it"
         ]
       },
       {
