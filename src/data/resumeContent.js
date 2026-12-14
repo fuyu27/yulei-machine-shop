@@ -282,9 +282,9 @@ export const CONTENT = {
     ],
     photos: [
       { src: "/images/FRC3322/captains.jpeg", caption: "Team Captains" },
-      { src: "/images/FRC3322/comp_photo.jpeg", caption: "" },
-      { src: "/images/FRC3322/robot_105lbs.jpeg", caption: "" },
-      { src: "/images/FRC3322/banner_unveiling_poster.jpg", video: "/images/FRC3322/banner_unveiling.mp4", caption: "" },
+      { src: "/images/FRC3322/comp_photo.jpeg", caption: "Comp Photo" },
+      { src: "/images/FRC3322/robot_105lbs.jpeg", caption: "Robot (105 lbs)" },
+      { src: "/images/FRC3322/banner_unveiling_poster.jpg", video: "/images/FRC3322/banner_unveiling.mp4", caption: "Banner Unveiling" },
       { src: "/images/FRC3322/comp_ready.jpeg", caption: "Competition Ready" },
       { src: "/images/FRC3322/2021_bot.jpeg", caption: "2021 Robot" },
       { src: "/images/FRC3322/build.jpeg", caption: "Build Session" },
@@ -436,12 +436,12 @@ export const CONTENT = {
       }
     ],
     photos: [
-      { src: "/images/GroceryGetter/CAD_walkthrough.jpeg", caption: "" },
-      { src: "/images/GroceryGetter/four_bar.jpeg", caption: "" },
-      { src: "/images/GroceryGetter/hardly_working.jpeg", caption: "" },
-      { src: "/images/GroceryGetter/devious_lick.jpeg", caption: "" },
-      { src: "/images/GroceryGetter/clanker.jpeg", caption: "" },
-      { src: "/images/GroceryGetter/pizzabot.jpeg", caption: "" }
+      { src: "/images/GroceryGetter/CAD_walkthrough.jpeg", caption: "CAD Walkthrough" },
+      { src: "/images/GroceryGetter/four_bar.jpeg", caption: "Four-Bar" },
+      { src: "/images/GroceryGetter/hardly_working.jpeg", caption: "Hardly Working" },
+      { src: "/images/GroceryGetter/devious_lick.jpeg", caption: "Devious Lick" },
+      { src: "/images/GroceryGetter/clanker.jpeg", caption: "Clanker" },
+      { src: "/images/GroceryGetter/pizzabot.jpeg", caption: "Pizzabot" }
     ],
     chips: ["Project Management", "Four-Bar Linkage", "Pneumatics", "CAD", "Tracked Drivetrain", "Mold Making & Casting", "FDM 3D Printing", "Machining", "Jira Scrum", "TRIZ"]
   },
@@ -572,9 +572,9 @@ export const CONTENT = {
         photos: [
           { src: "/images/FRC3322/cover_img.jpg", caption: "FRC 3322" },
           { src: "/images/FRC3322/captains.jpeg", caption: "Team Captains" },
-          { src: "/images/FRC3322/comp_photo.jpeg", caption: "" },
-          { src: "/images/FRC3322/robot_105lbs.jpeg", caption: "" },
-          { src: "/images/FRC3322/banner_unveiling_poster.jpg", video: "/images/FRC3322/banner_unveiling.mp4", caption: "" },
+          { src: "/images/FRC3322/comp_photo.jpeg", caption: "Comp Photo" },
+          { src: "/images/FRC3322/robot_105lbs.jpeg", caption: "Robot (105 lbs)" },
+          { src: "/images/FRC3322/banner_unveiling_poster.jpg", video: "/images/FRC3322/banner_unveiling.mp4", caption: "Banner Unveiling" },
           { src: "/images/FRC3322/comp_ready.jpeg", caption: "Competition Ready" },
           { src: "/images/FRC3322/2021_bot.jpeg", caption: "2021 Robot" },
           { src: "/images/FRC3322/build.jpeg", caption: "Build Session" },
