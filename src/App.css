@@ -50,6 +50,7 @@ canvas {
   transition-duration: 0.2s; /* Smooth fade in/out */
   pointer-events: none; /* Don't block mouse events */
   letter-spacing: 0.5px; /* Add spacing between letters */
+  white-space: nowrap;
 }
 
 /* Tooltip arrow pointing down at button */

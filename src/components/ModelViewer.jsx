@@ -470,9 +470,9 @@ function ModelViewer() {
         <button
           className="faq-button home-button"
           onClick={() => window.dispatchEvent(new CustomEvent('goHome'))}
-          aria-label="Back to the starting view"
-          title="Back to the starting view"
+          aria-label="Auto home: back to the starting view"
         >
+          <span className="tooltip">Auto home</span>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 3.2 2.6 11.1a1 1 0 0 0 1.3 1.5l.6-.5V20a1 1 0 0 0 1 1h4.5v-5.5h4V21h4.5a1 1 0 0 0 1-1v-7.9l.6.5a1 1 0 0 0 1.3-1.5L12 3.2z" />
           </svg>
