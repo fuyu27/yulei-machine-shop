@@ -17,16 +17,20 @@ export const CONTENT = {
     headshot: "/images/Bio/bio_new_headshot.jpg",
     photos: [
       {
-        src: "/images/Bio/guitar.png",
+        src: "/images/OtherMoves/Other/larp.jpeg",
         caption: "Kilby Girl - No Video Attached (sry)"
       },
       {
         src: "/images/Bio/WinnieYao.jpeg",
-        caption: "Cat cuddles"
+        caption: "Ft. Winnie Yao"
       },
       {
-        src: "/images/OtherMoves/Other/food.jpeg",
-        caption: "Lobster feast"
+        src: "/images/OtherMoves/Other/gatekeepin_this_spot.jpeg",
+        caption: "yum..."
+      },
+      {
+        src: "/images/Bio/gross_fish.jpeg",
+        caption: ""
       }
     ],
     sections: [
@@ -406,19 +410,23 @@ export const CONTENT = {
     title: "Photo Gallery",
     sections: [
       {
-        heading: "The Full Archive",
-        intro: "Every photo from around this shop — robots, builds, bloopers, and the occasional guitar."
+        heading: "Yulei Archive",
+        intro: "Every photo from around the machine shop - robots, builds, bloopers, and the occasional guitar."
       }
     ],
     photos: [
       // Bio
       { src: "/images/Bio/2025headshot.jpeg", caption: "2025 Headshot" },
-      { src: "/images/Bio/guitar.png", caption: "Kilby Girl - No Video Included" },
-      { src: "/images/Bio/bio_new.png", caption: "Couch Crew at the Lab" },
-      { src: "/images/Bio/WinnieYao.jpeg", caption: "Cat cuddles" },
-      { src: "/images/OtherMoves/Other/food.jpeg", caption: "Lobster feast" },
+      { src: "/images/OtherMoves/Other/larp.jpeg", caption: "Kilby Girl - No Video Included" },
+      { src: "/images/Bio/bio_new.png", caption: "Bums on the Couch" },
+      { src: "/images/Bio/WinnieYao.jpeg", caption: "Ft. Winnie Yao" },
+      { src: "/images/OtherMoves/Other/gatekeepin_this_spot.jpeg", caption: "Yum..." },
+      { src: "/images/Bio/gross_fish.jpeg", caption: "" },
+      { src: "/images/OtherMoves/Other/beloved_fish_bowl.jpeg", caption: "" },
+      { src: "/images/umich_pied_piper.png", caption: "" },
+      { src: "/images/first_ever_robot.jpeg", caption: "" },
       // With Friends magazine
-      { src: "/images/OtherMoves/WithFriendsMagazine/0DCD1E19-90E8-4141-9638-2065E2278246_1_105_c.jpeg", caption: "Left Right - With Friends magazine" },
+      { src: "/images/OtherMoves/WithFriendsMagazine/0DCD1E19-90E8-4141-9638-2065E2278246_1_105_c.jpeg", caption: "Article: Left Right - With Friends magazine" },
       { src: "/images/OtherMoves/WithFriendsMagazine/40B559C7-755D-42A2-A22D-595E4DB0FBCD_1_105_c.jpeg", caption: "With Friends - Pipe Dream issue" },
       { src: "/images/OtherMoves/WithFriendsMagazine/56D7E94B-CADD-4526-9B11-4213B04E9E58_1_105_c.jpeg", caption: "Pipe Dream zine and stickers" },
       // FRC 3322

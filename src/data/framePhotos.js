@@ -8,7 +8,6 @@
 //
 // Left wall frames still empty (free for album covers):
 //   tall  [0.864, 1.651]  [1.702, 1.727]  [1.550, 1.778]
-//   small [1.283, 1.511]  [2.121, 1.588]  [1.131, 1.918]
 
 const FRAME_PHOTOS = {
   left: [
@@ -24,6 +23,9 @@ const FRAME_PHOTOS = {
     { at: [1.347, 1.778], src: '/images/frames/ar_desk.jpg' },
     { at: [1.207, 2.108], src: '/images/frames/goofy_ar.jpg' },
     { at: [1.397, 2.057], src: '/images/frames/frc_captains.jpg' },
+    { at: [1.283, 1.511], src: '/images/frames/gross_fish.jpg' },
+    { at: [2.121, 1.588], src: '/images/frames/fish_bowl.jpg' },
+    { at: [1.131, 1.918], src: '/images/frames/pied_piper.jpg' },
   ],
   back: [
     { at: [2.458, 1.347], src: '/images/frames/hsr.jpg' },
@@ -31,7 +33,7 @@ const FRAME_PHOTOS = {
     { at: [2.356, 1.791], src: '/images/frames/frc_2021_bot.jpg' },
     { at: [2.407, 1.601], src: '/images/frames/grocery_getter.jpg' },
     { at: [2.687, 1.448], src: '/images/frames/frc_prototype_testing.jpg' },
-    { at: [2.547, 1.867], src: '/images/frames/mbot_slam.jpg' },
+    { at: [2.547, 1.867], src: '/images/frames/first_ever_robot.jpg' },
   ],
 };
 
