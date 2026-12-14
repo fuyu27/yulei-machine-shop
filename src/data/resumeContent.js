@@ -380,8 +380,8 @@ export const CONTENT = {
         ]
       },
       {
-        heading: "What I owned",
-        intro: "I ran the project and owned the intake. On November 17 I broke the prompt and every requirement into a Jira backlog of 38 tickets, so each spec had a named owner and nothing would surface for the first time in the final report. I set the budget and build priorities, coordinated ordering across the team, and pushed open design decisions to a close. On the hardware side I owned the intake arm and flywheel subsystem, and I CADed the entire upper chassis: every mount and every part of the four-bar linkage that tilts the intake down to the floor and back up to the basket."
+        heading: "Owned...",
+        intro: "Project management and the intake (four-bar). On November 17 I broke the prompt and every requirement into a Jira backlog of 38 tickets, so each spec had a named owner and nothing would surface for the first time in the final report. I set the budget and build priorities, coordinated ordering across the team, and pushed open design decisions to a close. On the hardware side I owned the intake arm and flywheel subsystem, and I CADed the entire upper chassis: every mount and every part of the four-bar linkage that tilts the intake down to the floor and back up to the basket."
       },
       {
         heading: "How we got to the design",
@@ -417,16 +417,7 @@ export const CONTENT = {
         ]
       },
       {
-        heading: "What happened",
-        intro: "We presented the final design and ran the final challenge on December 11, 2026.",
-        bullets: [
-          "Worked: custom TPU treads; motor mounts and custom pulleys that fit two belts inside the width limit; a separate flywheel motor, which freed up the arm design; a strong PETG claw (5 walls, 40% infill)",
-          "Fought back: the chassis came out too long for the envelope, so we shortened it in CAD; the PLA claw was at risk of cracking, so we reprinted it in PETG; the piston hit its own mount, so we redesigned the mount with clearance for the full swing",
-          "The pneumatic system was not complete in time for the final challenge"
-        ]
-      },
-      {
-        heading: "What I took away",
+        heading: "What I learned...",
         bullets: [
           "Constraints should pick the concept. Our first concept was designed around the hardest obstacle, the water. Ranking on weight and length instead changed the whole robot, for the better",
           "Lock the dependencies first. The four-bar could not be finished until stroke length was fixed. Next time I would make the actuator purchase a ticket that blocks design, and close it in week one",
@@ -440,13 +431,18 @@ export const CONTENT = {
         heading: "Where I would take it next",
         bullets: [
           "Finish and test the full pneumatic loop (pump, tank, solenoid, cylinder) and tune the cycle time",
-          "Sweep the four-bar through its full range on the real robot and compare it against the CAD",
-          "Add the water event back with a sealed electronics bay once the core robot is reliable",
-          "Run the performance metrics (BL/s, CoT, payload) as measured tests instead of estimates"
+          "Add the water event back with a sealed electronics bay once the core robot is reliable"
         ]
       }
     ],
-    photos: [],
+    photos: [
+      { src: "/images/GroceryGetter/CAD_walkthrough.jpeg", caption: "" },
+      { src: "/images/GroceryGetter/four_bar.jpeg", caption: "" },
+      { src: "/images/GroceryGetter/hardly_working.jpeg", caption: "" },
+      { src: "/images/GroceryGetter/devious_lick.jpeg", caption: "" },
+      { src: "/images/GroceryGetter/clanker.jpeg", caption: "" },
+      { src: "/images/GroceryGetter/pizzabot.jpeg", caption: "" }
+    ],
     chips: ["Project Management", "Four-Bar Linkage", "Pneumatics", "CAD", "Tracked Drivetrain", "Mold Making & Casting", "FDM 3D Printing", "Machining", "Jira Scrum", "TRIZ"]
   },
 
