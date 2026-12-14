@@ -42,7 +42,7 @@ export const CONTENT = {
       },
       {
         heading: "About Me",
-        intro: "I'm currently a junior at the University of Michigan studying Robotics Engineering and Computer Science, graduating in May 2027.",
+        intro: "I'm currently a senior at the University of Michigan studying Robotics Engineering and Computer Science, graduating in May 2027.",
         bullets: [
           "I'm interested in novel topics (robots I guess...), and everything that comes with the territory (SLAM/perception, design, and mostly middleware (torture))",
           "I enjoy indulging in challenging problems, whether it be stalking research papers, tinkering with \"jank\" (favorite FRC term) robots, or experimenting with relevant software",
@@ -56,13 +56,6 @@ export const CONTENT = {
           "Website: yulei-machine-shop.com",
           "Email: yuleifu@umich.edu",
           "LinkedIn: linkedin.com/in/yulei-fu"
-        ]
-      },
-      {
-        heading: "Credits",
-        bullets: [
-          "HDRI environment (\"Studio Small 09\") courtesy of Poly Haven, CC0",
-          "Site code licensed MIT — see the LICENSE file in the repo"
         ]
       }
     ],
