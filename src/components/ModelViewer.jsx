@@ -422,7 +422,9 @@ function ModelViewer() {
   return (
     <>
       {loading && <LoadingScreen />}
-      {!loading && <HamburgerMenu />}
+      {/* Menu button: only out in the scene, hidden while a panel, the contact
+          form or the shelf view is open (same as the home button). */}
+      {!loading && !isPanelOpen && !isContactFormOpen && !inShelfView && <HamburgerMenu />}
       {shelfTip && (
         <div className="shelf-tip" role="status">
           Click anywhere (but on a glowing project) to exit!
