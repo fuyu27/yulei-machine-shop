@@ -106,46 +106,49 @@
   gap: 10px;
 }
 
-.touch-emoji {
-  font-size: 36px;
-  line-height: 1;
-  width: 44px;
-  text-align: center;
-  display: inline-block;
+.touch-figure {
+  flex: 0 0 auto;
+  overflow: visible;
 }
 
-.touch-arrow {
-  width: 56px;
-  text-align: center;
-  font-size: 18px;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-/* one finger sweeping around in an arc */
-.rotate-emoji {
-  transform-origin: 50% 120%;
+/* one fingertip sweeping back and forth along an arc */
+.tip-rotate {
+  transform-box: view-box;
+  transform-origin: 28px 34px; /* center of the dashed arc */
   animation: one-finger-rotate 1.8s ease-in-out infinite;
 }
 
 @keyframes one-finger-rotate {
-  0%, 100% { transform: rotate(-18deg); }
-  50% { transform: rotate(18deg); }
+  0%, 100% { transform: rotate(-80deg); }
+  50% { transform: rotate(80deg); }
 }
 
-/* two fingers sliding, then spreading (zoom) */
-.pan-emoji {
-  animation: two-finger-pan 2.2s ease-in-out infinite;
+/* two fingertips sliding together, then spreading apart (zoom) */
+.tips-pan {
+  animation: two-finger-pan 2.4s ease-in-out infinite;
 }
+
+.tip-a { animation: tip-spread-a 2.4s ease-in-out infinite; }
+.tip-b { animation: tip-spread-b 2.4s ease-in-out infinite; }
 
 @keyframes two-finger-pan {
-  0%, 100% { transform: translateX(-6px) scale(1); }
-  35% { transform: translateX(6px) scale(1); }
-  65% { transform: translateX(0) scale(1.22); }
+  0%, 100% { transform: translateY(8px); }
+  35% { transform: translateY(-8px); }
+  50%, 85% { transform: translateY(0); }
+}
+
+@keyframes tip-spread-a {
+  0%, 50%, 100% { transform: translate(0, 0); }
+  75% { transform: translate(-5px, 6px); }
+}
+
+@keyframes tip-spread-b {
+  0%, 50%, 100% { transform: translate(0, 0); }
+  75% { transform: translate(5px, -6px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rotate-emoji, .pan-emoji { animation: none; }
+  .tip-rotate, .tips-pan, .tip-a, .tip-b { animation: none; }
 }
 
 .tutorial-touch-text {

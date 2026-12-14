@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import './TutorialOverlay.css';
 
-// Touch-first devices (phones, tablets) get a short emoji hint (one finger
+// Touch-first devices (phones, tablets) get a short animated hint (one finger
 // rotates, two fingers pan and zoom) instead of the mouse/trackpad cheat sheet.
 const TOUCH_QUERY = '(hover: none) and (pointer: coarse)';
 
@@ -43,14 +43,24 @@ const TutorialOverlay = ({ isVisible, onDismiss }) => {
           >
             {isTouch ? (
               <div className="tutorial-touch">
+                {/* plain line drawings in the same style as the mouse and
+                    trackpad icons: a phone screen with moving fingertips */}
                 <div className="touch-row">
-                  <span className="touch-emoji rotate-emoji" role="img" aria-label="One finger">☝️</span>
-                  <span className="touch-arrow" aria-hidden="true">🔄</span>
+                  <svg className="touch-figure" width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                    <rect x="14" y="4" width="28" height="48" rx="5" stroke="#1f2937" strokeWidth="2" fill="#f8fafc"/>
+                    <path d="M19 34a9 9 0 0 0 18 0" stroke="#9ca3af" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="2 3"/>
+                    <circle className="tip-rotate" cx="28" cy="43" r="4" fill="#233C67"/>
+                  </svg>
                   <p className="tutorial-touch-text">One finger to rotate</p>
                 </div>
                 <div className="touch-row">
-                  <span className="touch-emoji pan-emoji" role="img" aria-label="Two fingers">✌️</span>
-                  <span className="touch-arrow" aria-hidden="true">↔️ 🔍</span>
+                  <svg className="touch-figure" width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                    <rect x="14" y="4" width="28" height="48" rx="5" stroke="#1f2937" strokeWidth="2" fill="#f8fafc"/>
+                    <g className="tips-pan">
+                      <circle className="tip-a" cx="24" cy="28" r="3.5" fill="#233C67"/>
+                      <circle className="tip-b" cx="32" cy="28" r="3.5" fill="#233C67"/>
+                    </g>
+                  </svg>
                   <p className="tutorial-touch-text">Two fingers to pan &amp; zoom</p>
                 </div>
               </div>

@@ -6,7 +6,7 @@ import { GammaCorrectionShader } from 'three/examples/jsm/shaders/GammaCorrectio
 import { OutlinePass } from 'three/examples/jsm/postprocessing/OutlinePass';
 
 export const REVEAL_STRENGTH = 4;
-export const PASSIVE_STRENGTH = 1.1;
+export const PASSIVE_STRENGTH = 1.4;
 
 function applyPostProcessing(renderer, scene, camera, outlinedMeshes) {
   const composer = new EffectComposer(renderer);
