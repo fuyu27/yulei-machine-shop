@@ -14,6 +14,7 @@ import ContactForm from './ContactForm';
 import SocialButtons from './SocialButtons';
 import MusicPlayer from './MusicPlayer';
 import { RECORD_KEYS } from '../data/nowPlaying';
+import { markEggFound } from '../data/easterEggs';
 import LicenseBadge from './LicenseBadge';
 import { LABELS } from '../data/resumeContent';
 import { SHELF_GROUP_KEY, SHELF_ITEM_KEYS, resolveShelfInteraction } from './shelfInteraction';
@@ -117,6 +118,8 @@ function ModelViewer() {
 
   const [isPanelOpen, setIsPanelOpen] = useState(false);
   const [panelContent, setPanelContent] = useState('');
+  // the "hover slowly" hint fades away once the visitor first clicks into the scene
+  const [hintGone, setHintGone] = useState(false);
   const [loading, setLoading] = useState(true);
   const [hoverLabel, setHoverLabel] = useState(null);
   const [isContactFormOpen, setIsContactFormOpen] = useState(false);
@@ -207,6 +210,7 @@ function ModelViewer() {
     let pointerDownAt = null;
     const onPointerDown = (event) => {
       pointerDownAt = { x: event.clientX, y: event.clientY };
+      setHintGone(true);
     };
     document.querySelector("canvas").addEventListener('pointerdown', onPointerDown);
 
@@ -273,6 +277,7 @@ function ModelViewer() {
         // Records on the wall play in the music player instead of a panel.
         if (RECORD_KEYS.includes(effectiveName)) {
           window.dispatchEvent(new CustomEvent('playRecord', { detail: effectiveName }));
+          markEggFound(effectiveName);
           track('record_play', { record: effectiveName });
           return;
         }
@@ -318,6 +323,8 @@ function ModelViewer() {
           zIndex: 1000,
           textAlign: 'center',
           pointerEvents: 'none',
+          opacity: hintGone ? 0 : 1,
+          transition: 'opacity 0.6s ease',
         }}>
           <p style={{
             fontSize: 'clamp(0.75rem, 1.5vw, 1rem)',
