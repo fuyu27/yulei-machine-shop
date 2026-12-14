@@ -14,13 +14,15 @@ const LINE_GAP = 0.11;
 // The title is pinned in the room like a sign: it lies in the plane of the
 // back wall (z = 0, facing into the room) up near the top of the wall, just
 // past the wall's right end. On phones the screen is too narrow for that, so
-// it sits on the same plane above the back wall instead. Left-aligned; these
-// are the world positions of the top-left corner of the text block, and the
-// block is scaled to the given width (meters).
-const WALL_TOP_Y = 2.29;
+// it sits on the same plane just above the back wall, its left edge flush with
+// the wall's left end (the back-left corner). Left-aligned; x is the
+// block's left edge, `top` or `bottom` its top/bottom edge (world units), and
+// the block is scaled to the given width (meters).
+export const WALL_TOP_Y = 2.29;
+export const NARROW_TEXT_BOTTOM = WALL_TOP_Y + 0.15; // phones: shared baseline above the walls
 const isNarrow = () => window.innerWidth <= 768;
 const PLACEMENT = () => (isNarrow()
-  ? { x: -0.5, top: 4.4, width: 2.8 } // above the back wall
+  ? { x: 0, bottom: NARROW_TEXT_BOTTOM, width: 2.8 } // above the back wall, flush with its left end
   : { x: 3.2, top: WALL_TOP_Y, width: 1.75 }); // beside the back wall, top flush with it
 
 // Two materials, matching TextGeometry's groups: the letter faces get a
@@ -79,11 +81,13 @@ function addTitleText(scene) {
   });
 
   const box = new THREE.Box3().setFromObject(group);
-  const { x, top, width } = PLACEMENT();
+  const { x, top, bottom, width } = PLACEMENT();
   const scale = width / (box.max.x - box.min.x);
   group.scale.setScalar(scale);
   // group origin is the block's lower-left corner; put its top at `top`
-  group.position.set(x, top - box.max.y * scale, 0.002);
+  // (or its bottom at `bottom`)
+  const y = bottom !== undefined ? bottom - box.min.y * scale : top - box.max.y * scale;
+  group.position.set(x, y, 0.002);
 
   scene.add(group);
   return group;
