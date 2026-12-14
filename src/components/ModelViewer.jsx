@@ -15,8 +15,13 @@ import SocialButtons from './SocialButtons';
 import LicenseBadge from './LicenseBadge';
 import { LABELS } from '../data/resumeContent';
 import { SHELF_GROUP_KEY, SHELF_ITEM_KEYS, resolveShelfInteraction } from './shelfInteraction';
+import { REVEAL_STRENGTH } from './PostProcessing';
 
 const CAMERA_PAN_DURATION = 900; // ms
+// One-time glow on every clickable object after the first tutorial closes:
+// held at full strength, then faded out once.
+const REVEAL_HOLD = 1800; // ms
+const REVEAL_FADE = 900; // ms
 // Extra yaw applied to the shelf-facing camera, rotating it toward its own
 // right (positive angle around world Y rotates the view direction rightward).
 // 0 = dead-on front view of the shelf.
@@ -101,6 +106,8 @@ function ModelViewer() {
   // pans to a front-on view of the whole shelf. Once focused, a second click
   // on an item opens its panel directly.
   const shelfFocusedRef = useRef(false);
+  // performance.now() when the one-time reveal glow started; null = not yet.
+  const revealStartRef = useRef(null);
 
   const [isPanelOpen, setIsPanelOpen] = useState(false);
   const [panelContent, setPanelContent] = useState('');
@@ -116,7 +123,7 @@ function ModelViewer() {
 
     const { scene, camera, renderer, navigationMeshes, outlinedMeshes, defaultOutlines, outlinePairs } = setupScene(mountRef, setLoading)
     const controls = applyOrbitControls(camera, renderer)
-    const { outlinePass, invitePass, composer } = applyPostProcessing(renderer, scene, camera, outlinedMeshes)
+    const { outlinePass, invitePass, revealPass, composer } = applyPostProcessing(renderer, scene, camera, outlinedMeshes)
 
     returnCameraRef.current = () => {
       if (originalCameraStateRef.current && !cameraTweenRef.current) {
@@ -142,6 +149,15 @@ function ModelViewer() {
         ? SHELF_ITEM_KEYS.flatMap((key) => navigationMeshes[key] || [])
             .filter((mesh) => !outlinePass.selectedObjects.includes(mesh))
         : [];
+      const revealStart = revealStartRef.current;
+      const revealAge = revealStart === null ? Infinity : performance.now() - revealStart;
+      if (revealAge < REVEAL_HOLD + REVEAL_FADE) {
+        const fade = Math.min(1, Math.max(0, (REVEAL_HOLD + REVEAL_FADE - revealAge) / REVEAL_FADE));
+        revealPass.selectedObjects = outlinedMeshes;
+        revealPass.edgeStrength = REVEAL_STRENGTH * fade;
+      } else if (revealPass.selectedObjects.length) {
+        revealPass.selectedObjects = [];
+      }
       composer.render();
     };
     animate();
@@ -301,7 +317,10 @@ function ModelViewer() {
       {hoverLabel && <HoverLabel text={hoverLabel.text} x={hoverLabel.x} y={hoverLabel.y} />}
       {!loading && <SocialButtons />}
       {!loading && <LicenseBadge />}
-      {!loading && <TutorialOverlay isVisible={isTutorialVisible} onDismiss={() => setIsTutorialVisible(false)} />}
+      {!loading && <TutorialOverlay isVisible={isTutorialVisible} onDismiss={() => {
+        setIsTutorialVisible(false);
+        if (revealStartRef.current === null) revealStartRef.current = performance.now();
+      }} />}
 
       {/* Help Button */}
       {!loading && !isTutorialVisible && (

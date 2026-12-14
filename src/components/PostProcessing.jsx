@@ -5,23 +5,36 @@ import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass';
 import { GammaCorrectionShader } from 'three/examples/jsm/shaders/GammaCorrectionShader';
 import { OutlinePass } from 'three/examples/jsm/postprocessing/OutlinePass';
 
+export const REVEAL_STRENGTH = 6;
+
 function applyPostProcessing(renderer, scene, camera, outlinedMeshes) {
   const composer = new EffectComposer(renderer);
   const renderPass = new RenderPass(scene, camera);
   composer.addPass(renderPass);
 
-  // Soft pulsing glow on every shelf item while the camera is zoomed in on the
+  // Steady glow on every shelf item while the camera is zoomed in on the
   // shelf, so it's obvious they can be clicked. Drawn under the hover outline.
   const invitePass = new OutlinePass(
     new THREE.Vector2(window.innerWidth, window.innerHeight), scene, camera);
   invitePass.selectedObjects = [];
-  invitePass.edgeStrength = 2.5;
-  invitePass.edgeGlow = 1;
-  invitePass.edgeThickness = 3;
-  invitePass.pulsePeriod = 3;
+  invitePass.edgeStrength = 3;
+  invitePass.edgeGlow = 1.5;
+  invitePass.edgeThickness = 4;
   invitePass.visibleEdgeColor.set('#ffffff');
   invitePass.hiddenEdgeColor.set('#ffffff');
   composer.addPass(invitePass);
+
+  // One-time reveal: every clickable object glows strongly, with a wide aura,
+  // right after the first tutorial is dismissed.
+  const revealPass = new OutlinePass(
+    new THREE.Vector2(window.innerWidth, window.innerHeight), scene, camera);
+  revealPass.selectedObjects = [];
+  revealPass.edgeStrength = REVEAL_STRENGTH;
+  revealPass.edgeGlow = 2.5;
+  revealPass.edgeThickness = 6;
+  revealPass.visibleEdgeColor.set('#ffffff');
+  revealPass.hiddenEdgeColor.set('#ffffff');
+  composer.addPass(revealPass);
 
   const outlinePass = new OutlinePass(
     new THREE.Vector2(window.innerWidth, window.innerHeight), scene, camera);
@@ -37,7 +50,7 @@ function applyPostProcessing(renderer, scene, camera, outlinedMeshes) {
   const gammaCorrectionPass = new ShaderPass(GammaCorrectionShader);
   composer.addPass(gammaCorrectionPass);
 
-  return { outlinePass, invitePass, composer };
+  return { outlinePass, invitePass, revealPass, composer };
 }
 
 export default applyPostProcessing;
