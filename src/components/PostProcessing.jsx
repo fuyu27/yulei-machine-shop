@@ -6,7 +6,7 @@ import { GammaCorrectionShader } from 'three/examples/jsm/shaders/GammaCorrectio
 import { OutlinePass } from 'three/examples/jsm/postprocessing/OutlinePass';
 
 export const REVEAL_STRENGTH = 4;
-export const PASSIVE_STRENGTH = 2.2;
+export const PASSIVE_STRENGTH = 1.1;
 
 function applyPostProcessing(renderer, scene, camera, outlinedMeshes) {
   const composer = new EffectComposer(renderer);
@@ -19,8 +19,8 @@ function applyPostProcessing(renderer, scene, camera, outlinedMeshes) {
     new THREE.Vector2(window.innerWidth, window.innerHeight), scene, camera);
   passivePass.selectedObjects = [];
   passivePass.edgeStrength = PASSIVE_STRENGTH;
-  passivePass.edgeGlow = 0.4;
-  passivePass.edgeThickness = 1;
+  passivePass.edgeGlow = 0.9; // soft falloff instead of a hard white line
+  passivePass.edgeThickness = 1.6;
   passivePass.visibleEdgeColor.set('#ffffff');
   passivePass.hiddenEdgeColor.set('#000000'); // no glow through walls
   composer.addPass(passivePass);
