@@ -38,7 +38,7 @@ export const CONTENT = {
     ],
     sections: [
       {
-        intro: "Robotics Software Engineer · Professional Development Chair, Robotics Institute Robotics Student Council"
+        intro: "Robotics Software Engineer · Professional Development Chair, UMich Robotics Institute Robotics Student Council"
       },
       {
         heading: "About Me",

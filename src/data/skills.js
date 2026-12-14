@@ -18,7 +18,7 @@ const SKILL_GRAPH = {
     { id: "site",     kind: "proj", name: "Machine Shop site", sub: "3D portfolio in three.js",        when: "2024" },
     { id: "frc",      kind: "exp",  name: "FRC 3322",         sub: "Captain, CAD and build",            when: "HS" },
     { id: "rob201",   kind: "exp",  name: "ROB 201",          sub: "Lead Instructional Assistant",      when: "2024" },
-    { id: "rsc",      kind: "exp",  name: "Robotics Student Council", sub: "Professional Development Chair, Robotics Institute" }
+    { id: "rsc",      kind: "exp",  name: "Robotics Student Council", sub: "Professional Development Chair, University of Michigan Robotics Institute" }
   ],
   skills: [
     // Software
