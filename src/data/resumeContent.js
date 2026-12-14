@@ -19,6 +19,14 @@ export const CONTENT = {
       {
         src: "/images/Bio/guitar.png",
         caption: "Kilby Girl - No Video Attached (sry)"
+      },
+      {
+        src: "/images/Bio/WinnieYao.jpeg",
+        caption: "Cat cuddles"
+      },
+      {
+        src: "/images/OtherMoves/Other/food.jpeg",
+        caption: "Lobster feast"
       }
     ],
     sections: [
@@ -407,6 +415,12 @@ export const CONTENT = {
       { src: "/images/Bio/2025headshot.jpeg", caption: "2025 Headshot" },
       { src: "/images/Bio/guitar.png", caption: "Kilby Girl - No Video Included" },
       { src: "/images/Bio/bio_new.png", caption: "Couch Crew at the Lab" },
+      { src: "/images/Bio/WinnieYao.jpeg", caption: "Cat cuddles" },
+      { src: "/images/OtherMoves/Other/food.jpeg", caption: "Lobster feast" },
+      // With Friends magazine
+      { src: "/images/OtherMoves/WithFriendsMagazine/0DCD1E19-90E8-4141-9638-2065E2278246_1_105_c.jpeg", caption: "Left Right - With Friends magazine" },
+      { src: "/images/OtherMoves/WithFriendsMagazine/40B559C7-755D-42A2-A22D-595E4DB0FBCD_1_105_c.jpeg", caption: "With Friends - Pipe Dream issue" },
+      { src: "/images/OtherMoves/WithFriendsMagazine/56D7E94B-CADD-4526-9B11-4213B04E9E58_1_105_c.jpeg", caption: "Pipe Dream zine and stickers" },
       // FRC 3322
       { src: "/images/FRC3322/cover_img.jpg", caption: "FRC 3322" },
       { src: "/images/FRC3322/captains.jpeg", caption: "Team Captains" },
