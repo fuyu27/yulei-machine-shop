@@ -1,13 +1,13 @@
 import * as THREE from 'three';
 
 // A little pile of With Friends magazine on the rug by the humanoid robot's
-// feet: the "Pipe Dream" issue, a copy lying open at the "Left Right" spread,
+// front foot: the "Pipe Dream" issue, a copy lying open at the "Left Right" spread,
 // and the sticker sheet. Covers are painted on canvases (mockups, not scans).
 // The group is the ix_magazines hotspot; clicking it opens the magazine photos.
-const PILE_CENTER = [1.3, 2.35]; // room x, z (meters)
+const PILE_CENTER = [1.95, 2.68]; // room x, z (meters)
 const PILE_YAW = 0.35;
 const RUG_TOP = 0.1524 + 0.003;
-const SCALE = 1.3; // a bit bigger than life so they read from the default view
+const SCALE = 1; // life size, so they stay a small detail
 const ISSUE = [0.21 * SCALE, 0.28 * SCALE]; // width, height of a closed issue
 
 function canvasTexture(w, h, draw) {
