@@ -19,7 +19,7 @@ const EASTER_EGGS = [
   })),
   { key: 'ix_magazines', name: 'With Friends Magazine', hint: 'Some reading left on the floor', replay: openPanel('ix_magazines') },
   { key: 'ix_current_read', name: 'Currently Reading', hint: 'Someone left a book on their seat', replay: openPanel('ix_current_read') },
-  { key: 'ix_progress_plant', name: 'Budding Projects', hint: 'Something is growing in here', replay: openPanel('ix_progress_plant') },
+  { key: 'ix_progress_plant', name: 'Budding Projects', hint: 'Something is photosynthesizing in there', replay: openPanel('ix_progress_plant') },
   { key: 'ix_frames', name: 'Photo Gallery', hint: 'The walls have memories', replay: openPanel('ix_frames') },
 ];
 

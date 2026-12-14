@@ -8,7 +8,9 @@ const FRONT_OFFSET = 0.0015; // photo sits just proud of the frame's front face
 // Frames are the meshes of the ix_frames hotspot; each is a thin box on the
 // left wall (thin along x) or the back wall (thin along z). Returns the photo
 // meshes so they can join the hotspot.
-export default function addFramePhotos(frameMeshes, scene) {
+// leftWallShift: how far the left-wall frames were slid along z at runtime
+// (the `at` positions in framePhotos.js are from the original model).
+export default function addFramePhotos(frameMeshes, scene, leftWallShift = 0) {
   const loader = new THREE.TextureLoader();
   const photos = [];
 
@@ -17,7 +19,7 @@ export default function addFramePhotos(frameMeshes, scene) {
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
     const wall = size.x < size.z ? 'left' : 'back';
-    const along = wall === 'left' ? center.z : center.x;
+    const along = wall === 'left' ? center.z - leftWallShift : center.x;
     const entry = FRAME_PHOTOS[wall].find(({ at }) =>
       Math.abs(at[0] - along) < MATCH_TOLERANCE && Math.abs(at[1] - center.y) < MATCH_TOLERANCE);
     if (!entry) return;

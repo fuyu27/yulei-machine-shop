@@ -51,6 +51,23 @@ function dimEnvironment(scene) {
 // partly see-through so you can look in; from inside it stays as it is.
 const WINDOW_OUTSIDE_OPACITY = 0.45;
 
+// The photo frames on the left wall sit a bit close to the corner (and the
+// record hung there), so slide them toward the front of the room.
+const LEFT_WALL_FRAMES_SHIFT_Z = 0.3; // meters
+
+function shiftLeftWallFrames(root) {
+  const frames = root.getObjectByName('ix_frames');
+  if (!frames) return;
+  root.updateMatrixWorld(true);
+  frames.children.forEach((child) => {
+    const box = new THREE.Box3().setFromObject(child);
+    if (box.isEmpty() || box.max.x > 0.1) return; // only the ones on the left wall (x = 0)
+    const world = child.getWorldPosition(new THREE.Vector3());
+    world.z += LEFT_WALL_FRAMES_SHIFT_Z;
+    child.position.copy(child.parent.worldToLocal(world));
+  });
+}
+
 function setupWindow(root) {
   root.updateMatrixWorld(true);
   const box = new THREE.Box3();
@@ -224,6 +241,7 @@ function setupScene(mountRef, setLoading) {
           .forEach((part) => part.removeFromParent());
       }
       setupWindow(gltf.scene);
+      shiftLeftWallFrames(gltf.scene);
 
       const interactiveGroups = registerInteractive(gltf.scene, outlinedMeshes, navigationMeshes, outlinePairs);
       // The 25% scale FRC robot model on top of the shelf opens the FIRST Robotics panel.
@@ -231,7 +249,7 @@ function setupScene(mountRef, setLoading) {
 
       // Photos inside the picture frames; they join the frames' hotspot.
       gltf.scene.updateMatrixWorld(true);
-      const framePhotos = addFramePhotos([...(navigationMeshes.ix_frames || [])], scene);
+      const framePhotos = addFramePhotos([...(navigationMeshes.ix_frames || [])], scene, LEFT_WALL_FRAMES_SHIFT_Z);
       framePhotos.forEach((photo) => addMeshesToHotspot('ix_frames', photo, outlinedMeshes, navigationMeshes, outlinePairs));
 
       if (plantGroup) {
