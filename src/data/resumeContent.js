@@ -428,52 +428,81 @@ export const CONTENT = {
         intro: "Every photo from around the machine shop - robots, builds, bloopers, and the occasional guitar."
       }
     ],
-    photos: [
-      // Bio
-      { src: "/images/Bio/2025headshot.jpeg", caption: "2025 Headshot" },
-      { src: "/images/Bio/bio_new.png", caption: "Bums on the Couch" },
-      { src: "/images/Bio/WinnieYao.jpeg", caption: "Ft. Winnie Yao" },
-      { src: "/images/OtherMoves/Other/gatekeepin_this_spot.jpeg", caption: "Yum..." },
-      { src: "/images/Bio/gross_fish.jpeg", caption: "Fish Whisperah" },
-      { src: "/images/OtherMoves/Other/beloved_fish_bowl.jpeg", caption: "Beloved Fish Bowl" },
-      { src: "/images/umich_pied_piper.png", caption: "telling my kids this was the pied piper on umich campus" },
-      { src: "/images/first_ever_robot.jpeg", caption: "Rombah (Knockoff iRobot Roomba): My First Ever Robot from 6th Grade" },
-      // With Friends magazine
-      { src: "/images/OtherMoves/WithFriendsMagazine/0DCD1E19-90E8-4141-9638-2065E2278246_1_105_c.jpeg", caption: "Article: Left Right - With Friends magazine" },
-      { src: "/images/OtherMoves/WithFriendsMagazine/40B559C7-755D-42A2-A22D-595E4DB0FBCD_1_105_c.jpeg", caption: "With Friends - Pipe Dream issue" },
-      { src: "/images/OtherMoves/WithFriendsMagazine/56D7E94B-CADD-4526-9B11-4213B04E9E58_1_105_c.jpeg", caption: "Pipe Dream zine and stickers" },
-      // FRC 3322
-      { src: "/images/FRC3322/cover_img.jpg", caption: "FRC 3322" },
-      { src: "/images/FRC3322/captains.jpeg", caption: "Team Captains" },
-      { src: "/images/FRC3322/comp_ready.jpeg", caption: "Competition Ready" },
-      { src: "/images/FRC3322/2021_bot.jpeg", caption: "2021 Robot" },
-      { src: "/images/FRC3322/build.jpeg", caption: "Build Session" },
-      { src: "/images/FRC3322/build_2.jpeg", caption: "Build Session 2" },
-      { src: "/images/FRC3322/testing.png", caption: "Robot Testing" },
-      { src: "/images/FRC3322/pit_ready.jpeg", caption: "Pit Ready" },
-      { src: "/images/FRC3322/pit_inspection_passed.jpeg", caption: "Inspection Passed" },
-      { src: "/images/FRC3322/pit_activities.jpg", caption: "Pit Activities" },
-      { src: "/images/FRC3322/wines_demo.jpeg", caption: "Wine's Demo" },
-      { src: "/images/FRC3322/prototying_hs_rob.JPG", caption: "Prototyping" },
-      { src: "/images/FRC3322/testing_prototype.jpg", caption: "Prototype Testing" },
-      // SLAM & Perception
-      { src: "/images/SlamAndPerception/high_fidelity_slam.png", caption: "High-Fidelity SLAM" },
-      { src: "/images/SlamAndPerception/map.png", caption: "Occupancy Grid Map" },
-      { src: "/images/SlamAndPerception/particle_detection.png", caption: "Particle Filter Detection" },
-      { src: "/images/SlamAndPerception/SLAM_pose_particle_particle_filter.png", caption: "SLAM Pose & Particles" },
-      { src: "/images/SlamAndPerception/checkerboard_detection.png", caption: "Camera Calibration" },
-      { src: "/images/SlamAndPerception/frontiers.png", caption: "Frontier Detection" },
-      { src: "/images/SlamAndPerception/perception_and_mapping_casualty.png", caption: "Perception & Mapping Blooper" },
-      // AR
-      { src: "/images/AR/goofy_AR_activity.JPG", caption: "AR Activity" },
-      { src: "/images/AR/goofy_ar.JPG", caption: "Joy of 6 DOF Robot Arm + White Board Marker" },
-      { src: "/images/AR/AR_Activity.png", caption: "EE Lab Camera..." },
-      // HSR
-      { src: "/images/HSR/HSR_BRG.png", caption: "Toyota HSR (Human Support Robot)" },
-      // Portfolio / this site
-      { src: "/images/Portfolio/updated_model_blender_final_render.png", caption: "Machine Shop - Final Render" },
-      { src: "/images/Portfolio/fusion_prototype.png", caption: "Fusion Prototype" },
-      { src: "/images/Portfolio/nuked_robot_cad.png", caption: "Nuked Robot CAD" }
+    // Shown in sections, in this order. Arrow keys / swiping step through all of them.
+    photoGroups: [
+      {
+        name: "Me",
+        photos: [
+          { src: "/images/Bio/2025headshot.jpeg", caption: "2025 Headshot" },
+          { src: "/images/Bio/bio_new.png", caption: "Bums on the Couch" },
+          { src: "/images/Bio/WinnieYao.jpeg", caption: "Ft. Winnie Yao" },
+          { src: "/images/OtherMoves/Other/gatekeepin_this_spot.jpeg", caption: "Yum..." },
+          { src: "/images/Bio/gross_fish.jpeg", caption: "Fish Whisperah" },
+          { src: "/images/OtherMoves/Other/beloved_fish_bowl.jpeg", caption: "Beloved Fish Bowl" },
+          { src: "/images/umich_pied_piper.png", caption: "telling my kids this was the pied piper on umich campus" }
+        ]
+      },
+      {
+        name: "With Friends Magazine",
+        photos: [
+          { src: "/images/OtherMoves/WithFriendsMagazine/0DCD1E19-90E8-4141-9638-2065E2278246_1_105_c.jpeg", caption: "Article: Left Right - With Friends magazine" },
+          { src: "/images/OtherMoves/WithFriendsMagazine/40B559C7-755D-42A2-A22D-595E4DB0FBCD_1_105_c.jpeg", caption: "With Friends - Pipe Dream issue" },
+          { src: "/images/OtherMoves/WithFriendsMagazine/56D7E94B-CADD-4526-9B11-4213B04E9E58_1_105_c.jpeg", caption: "Pipe Dream zine and stickers" }
+        ]
+      },
+      {
+        name: "FRC Team 3322",
+        photos: [
+          { src: "/images/FRC3322/cover_img.jpg", caption: "FRC 3322" },
+          { src: "/images/FRC3322/captains.jpeg", caption: "Team Captains" },
+          { src: "/images/FRC3322/comp_ready.jpeg", caption: "Competition Ready" },
+          { src: "/images/FRC3322/2021_bot.jpeg", caption: "2021 Robot" },
+          { src: "/images/FRC3322/build.jpeg", caption: "Build Session" },
+          { src: "/images/FRC3322/build_2.jpeg", caption: "Build Session 2" },
+          { src: "/images/FRC3322/testing.png", caption: "Robot Testing" },
+          { src: "/images/FRC3322/pit_ready.jpeg", caption: "Pit Ready" },
+          { src: "/images/FRC3322/pit_inspection_passed.jpeg", caption: "Inspection Passed" },
+          { src: "/images/FRC3322/pit_activities.jpg", caption: "Pit Activities" },
+          { src: "/images/FRC3322/wines_demo.jpeg", caption: "Wine's Demo" },
+          { src: "/images/FRC3322/prototying_hs_rob.JPG", caption: "Prototyping" },
+          { src: "/images/FRC3322/testing_prototype.jpg", caption: "Prototype Testing" }
+        ]
+      },
+      {
+        name: "SLAM & Perception",
+        photos: [
+          { src: "/images/SlamAndPerception/high_fidelity_slam.png", caption: "High-Fidelity SLAM" },
+          { src: "/images/SlamAndPerception/map.png", caption: "Occupancy Grid Map" },
+          { src: "/images/SlamAndPerception/particle_detection.png", caption: "Particle Filter Detection" },
+          { src: "/images/SlamAndPerception/SLAM_pose_particle_particle_filter.png", caption: "SLAM Pose & Particles" },
+          { src: "/images/SlamAndPerception/checkerboard_detection.png", caption: "Camera Calibration" },
+          { src: "/images/SlamAndPerception/frontiers.png", caption: "Frontier Detection" },
+          { src: "/images/SlamAndPerception/perception_and_mapping_casualty.png", caption: "Perception & Mapping Blooper" }
+        ]
+      },
+      {
+        name: "AR",
+        photos: [
+          { src: "/images/AR/goofy_AR_activity.JPG", caption: "AR Activity" },
+          { src: "/images/AR/goofy_ar.JPG", caption: "Joy of 6 DOF Robot Arm + White Board Marker" },
+          { src: "/images/AR/AR_Activity.png", caption: "EE Lab Camera..." }
+        ]
+      },
+      {
+        name: "Other Robots",
+        photos: [
+          { src: "/images/first_ever_robot.jpeg", caption: "Rombah (Knockoff iRobot Roomba): My First Ever Robot from 6th Grade" },
+          { src: "/images/HSR/HSR_BRG.png", caption: "Toyota HSR (Human Support Robot)" }
+        ]
+      },
+      {
+        name: "This Site",
+        photos: [
+          { src: "/images/Portfolio/updated_model_blender_final_render.png", caption: "Machine Shop - Final Render" },
+          { src: "/images/Portfolio/fusion_prototype.png", caption: "Fusion Prototype" },
+          { src: "/images/Portfolio/nuked_robot_cad.png", caption: "Nuked Robot CAD" }
+        ]
+      }
     ],
     chips: [
       "Photography",

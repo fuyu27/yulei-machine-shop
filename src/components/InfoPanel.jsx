@@ -1,11 +1,35 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { CONTENT } from '../data/resumeContent';
 import SkillGraph from './SkillGraph';
 
 export default function InfoPanel({ onClose, contentKey }) {
   const content = CONTENT[contentKey];
-  const [fullscreenImage, setFullscreenImage] = useState(null);
+  // index into allPhotos of the photo open in the fullscreen viewer
+  const [viewerIndex, setViewerIndex] = useState(null);
+  const touchStart = useRef(null);
+
+  // photos come either as one list or as named sections (photoGroups)
+  const groups = !content ? [] : content.photoGroups
+    || (content.photos && content.photos.length ? [{ name: 'Gallery', photos: content.photos }] : []);
+  const allPhotos = groups.flatMap((group) => group.photos);
+  const fullscreenImage = viewerIndex === null ? null : allPhotos[viewerIndex];
+
+  const step = (delta) => setViewerIndex((i) => (i + delta + allPhotos.length) % allPhotos.length);
+
+  useEffect(() => {
+    if (viewerIndex === null) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'ArrowRight') step(1);
+      else if (e.key === 'ArrowLeft') step(-1);
+      else if (e.key === 'Escape') setViewerIndex(null);
+      else return;
+      e.preventDefault();
+      e.stopPropagation();
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [viewerIndex, allPhotos.length]);
 
   if (!content) return null;
 
@@ -339,84 +363,93 @@ export default function InfoPanel({ onClose, contentKey }) {
           </div>
         ))}
         
-        {/* Photo Gallery */}
-        {content.photos && content.photos.length > 0 && (
-          <div style={{ 
-            marginTop: '2rem',
-            marginBottom: '1.5rem'
-          }}>
-            <h3 style={{ 
-              color: '#334155', 
-              fontSize: '1.1rem', 
-              marginBottom: '1rem',
-              fontWeight: '600'
-            }}>
-              Gallery
-            </h3>
-            <div style={{ 
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))',
-              gap: '0.75rem'
-            }}>
-              {content.photos.map((photo, photoIdx) => (
-                <div
-                  key={photoIdx}
-                  onClick={() => setFullscreenImage(photo)}
-                  style={{
-                    cursor: 'pointer',
-                    borderRadius: '8px',
-                    overflow: 'hidden',
-                    transition: 'all 0.2s ease'
-                  }}
-                >
+        {/* Photo Gallery, one grid per section */}
+        {groups.map((group, groupIdx) => {
+          const offset = groups.slice(0, groupIdx).reduce((n, g) => n + g.photos.length, 0);
+          return (
+            <div key={group.name} style={{ marginTop: groupIdx === 0 ? '2rem' : '1.75rem', marginBottom: '1.5rem' }}>
+              <h3 style={{
+                color: '#334155',
+                fontSize: '1.1rem',
+                marginBottom: '1rem',
+                fontWeight: '600',
+                display: 'flex',
+                alignItems: 'baseline',
+                gap: '0.5rem',
+              }}>
+                {group.name}
+                <span style={{ color: '#94a3b8', fontSize: '0.8rem', fontWeight: '500' }}>
+                  {group.photos.length}
+                </span>
+              </h3>
+              <div style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))',
+                gap: '0.75rem'
+              }}>
+                {group.photos.map((photo, photoIdx) => (
                   <div
+                    key={photoIdx}
+                    onClick={() => setViewerIndex(offset + photoIdx)}
                     style={{
-                      width: '100%',
-                      paddingBottom: '100%',
-                      position: 'relative',
-                      border: '2px solid #e2e8f0',
-                      borderRadius: '8px 8px 0 0',
+                      cursor: 'pointer',
+                      borderRadius: '8px',
                       overflow: 'hidden',
                       transition: 'all 0.2s ease'
                     }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.transform = 'scale(1.05)';
-                      e.currentTarget.style.borderColor = '#233C67';
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.transform = 'scale(1)';
-                      e.currentTarget.style.borderColor = '#e2e8f0';
-                    }}
                   >
-                    <img
-                      src={photo.src}
-                      alt={photo.caption}
+                    <div
                       style={{
-                        position: 'absolute',
-                        top: 0,
-                        left: 0,
                         width: '100%',
-                        height: '100%',
-                        objectFit: 'cover'
+                        paddingBottom: '100%',
+                        position: 'relative',
+                        border: '2px solid #e2e8f0',
+                        borderRadius: '8px 8px 0 0',
+                        overflow: 'hidden',
+                        transition: 'all 0.2s ease'
                       }}
-                    />
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.transform = 'scale(1.05)';
+                        e.currentTarget.style.borderColor = '#233C67';
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.transform = 'scale(1)';
+                        e.currentTarget.style.borderColor = '#e2e8f0';
+                      }}
+                    >
+                      <img
+                        src={photo.src}
+                        alt={photo.caption}
+                        loading="lazy"
+                        style={{
+                          position: 'absolute',
+                          top: 0,
+                          left: 0,
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'cover'
+                        }}
+                      />
+                    </div>
+                    {photo.caption && (
+                      <div style={{
+                        padding: '0.4rem 0.5rem',
+                        fontSize: '0.75rem',
+                        color: '#64748b',
+                        textAlign: 'center',
+                        fontWeight: '500',
+                        backgroundColor: '#f8fafc',
+                        borderRadius: '0 0 8px 8px'
+                      }}>
+                        {photo.caption}
+                      </div>
+                    )}
                   </div>
-                  <div style={{
-                    padding: '0.4rem 0.5rem',
-                    fontSize: '0.75rem',
-                    color: '#64748b',
-                    textAlign: 'center',
-                    fontWeight: '500',
-                    backgroundColor: '#f8fafc',
-                    borderRadius: '0 0 8px 8px'
-                  }}>
-                    {photo.caption}
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
-        )}
+          );
+        })}
         
         {content.chips && (
           <div style={{ 
@@ -447,12 +480,25 @@ export default function InfoPanel({ onClose, contentKey }) {
         </div>
       </motion.div>
       
-      {/* Fullscreen Image Modal */}
+      {/* Fullscreen viewer: arrows, arrow keys or swiping step through every photo */}
       {fullscreenImage && (
         <div
           onClick={(e) => {
             e.stopPropagation();
-            setFullscreenImage(null);
+            setViewerIndex(null);
+          }}
+          onTouchStart={(e) => {
+            touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          }}
+          onTouchEnd={(e) => {
+            if (!touchStart.current) return;
+            const dx = e.changedTouches[0].clientX - touchStart.current.x;
+            const dy = e.changedTouches[0].clientY - touchStart.current.y;
+            touchStart.current = null;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+              e.preventDefault(); // don't let the swipe also count as a tap that closes
+              step(dx < 0 ? 1 : -1);
+            }
           }}
           style={{
             position: 'fixed',
@@ -467,18 +513,24 @@ export default function InfoPanel({ onClose, contentKey }) {
             justifyContent: 'center',
             zIndex: 10000,
             cursor: 'pointer',
-            padding: '2rem'
+            padding: '2rem',
+            touchAction: 'pan-y',
+            userSelect: 'none',
           }}
         >
           <img
+            key={fullscreenImage.src}
             src={fullscreenImage.src}
             alt={fullscreenImage.caption}
+            draggable={false}
+            onClick={(e) => e.stopPropagation()}
             style={{
               maxWidth: '90%',
-              maxHeight: '85%',
+              maxHeight: '80%',
               objectFit: 'contain',
               borderRadius: '8px',
-              boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5)'
+              boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5)',
+              cursor: 'default',
             }}
           />
           <div style={{
@@ -491,6 +543,40 @@ export default function InfoPanel({ onClose, contentKey }) {
           }}>
             {fullscreenImage.caption}
           </div>
+          {allPhotos.length > 1 && (
+            <>
+              <div style={{ marginTop: '0.5rem', color: 'rgba(255,255,255,0.55)', fontSize: '0.85rem' }}>
+                {viewerIndex + 1} / {allPhotos.length}
+              </div>
+              {[['‹', -1, { left: '1rem' }], ['›', 1, { right: '1rem' }]].map(([glyph, delta, side]) => (
+                <button
+                  key={glyph}
+                  aria-label={delta < 0 ? 'Previous photo' : 'Next photo'}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    step(delta);
+                  }}
+                  style={{
+                    position: 'absolute',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    ...side,
+                    width: '48px',
+                    height: '48px',
+                    borderRadius: '50%',
+                    border: 'none',
+                    backgroundColor: 'rgba(255, 255, 255, 0.15)',
+                    color: 'white',
+                    fontSize: '2rem',
+                    lineHeight: '44px',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {glyph}
+                </button>
+              ))}
+            </>
+          )}
         </div>
       )}
     </div>
