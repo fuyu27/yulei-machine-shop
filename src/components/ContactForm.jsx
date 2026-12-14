@@ -1,6 +1,14 @@
 import React, { useState } from 'react';
 import './ContactForm.css';
 
+// Senders to refuse: any email address containing one of these (case
+// insensitive), e.g. a domain like 'h3dgamma' or a full address. Checked here
+// before sending, and also passed to FormSubmit as its _blacklist so it drops
+// such submissions on its side too.
+const BLOCKED_SENDERS = ['h3dgamma'];
+
+const isBlocked = (email) => BLOCKED_SENDERS.some((part) => email.toLowerCase().includes(part.toLowerCase()));
+
 function ContactForm({ onClose }) {
   const [formData, setFormData] = useState({
     name: '',
@@ -17,7 +25,12 @@ function ContactForm({ onClose }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
+    if (isBlocked(formData.email)) {
+      alert('Sorry, this message could not be sent.');
+      return;
+    }
+
     try {
       // Use FormSubmit with AJAX endpoint
       const response = await fetch('https://formsubmit.co/ajax/yuleifu@umich.edu', {
@@ -30,7 +43,8 @@ function ContactForm({ onClose }) {
           name: formData.name,
           email: formData.email,
           message: formData.message,
-          _subject: `Portfolio Contact from ${formData.name}`
+          _subject: `Portfolio Contact from ${formData.name}`,
+          _blacklist: BLOCKED_SENDERS.join(', ')
         })
       });
 
