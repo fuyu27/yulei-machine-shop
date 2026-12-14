@@ -6,11 +6,24 @@ import { GammaCorrectionShader } from 'three/examples/jsm/shaders/GammaCorrectio
 import { OutlinePass } from 'three/examples/jsm/postprocessing/OutlinePass';
 
 export const REVEAL_STRENGTH = 4;
+export const PASSIVE_STRENGTH = 2.2;
 
 function applyPostProcessing(renderer, scene, camera, outlinedMeshes) {
   const composer = new EffectComposer(renderer);
   const renderPass = new RenderPass(scene, camera);
   composer.addPass(renderPass);
+
+  // Always-on faint, tight glow on everything clickable that isn't an easter
+  // egg, so it reads as clickable without being distracting. Static, no pulse.
+  const passivePass = new OutlinePass(
+    new THREE.Vector2(window.innerWidth, window.innerHeight), scene, camera);
+  passivePass.selectedObjects = [];
+  passivePass.edgeStrength = PASSIVE_STRENGTH;
+  passivePass.edgeGlow = 0.4;
+  passivePass.edgeThickness = 1;
+  passivePass.visibleEdgeColor.set('#ffffff');
+  passivePass.hiddenEdgeColor.set('#000000'); // no glow through walls
+  composer.addPass(passivePass);
 
   // Steady glow on every shelf item while the camera is zoomed in on the
   // shelf, so it's obvious they can be clicked. Drawn under the hover outline.
@@ -50,7 +63,7 @@ function applyPostProcessing(renderer, scene, camera, outlinedMeshes) {
   const gammaCorrectionPass = new ShaderPass(GammaCorrectionShader);
   composer.addPass(gammaCorrectionPass);
 
-  return { outlinePass, invitePass, revealPass, composer };
+  return { outlinePass, passivePass, invitePass, revealPass, composer };
 }
 
 export default applyPostProcessing;

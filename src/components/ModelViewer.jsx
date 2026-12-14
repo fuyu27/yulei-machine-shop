@@ -28,7 +28,8 @@ const PROFESSIONAL_KEYS = ['ix_yuleibot', 'ix_resume', 'ix_shelf', 'ix_toolbench
 const CAMERA_PAN_DURATION = 900; // ms
 // One-time glow on every clickable object after the first tutorial closes.
 // It stays on until the next click or tap anywhere, then fades out quickly.
-const REVEAL_FADE = 300; // ms
+const REVEAL_FADE = 900; // ms
+const REVEAL_HOLD = 1000; // ms the full glow lingers after the tutorial closes
 // Extra yaw applied to the shelf-facing camera, rotating it toward its own
 // right (positive angle around world Y rotates the view direction rightward).
 // 0 = dead-on front view of the shelf.
@@ -118,7 +119,7 @@ function ModelViewer() {
   // on an item opens its panel directly.
   const shelfFocusedRef = useRef(false);
   // One-time reveal glow: 'pending' until the first tutorial closes, then
-  // 'on' until the next click/tap, then fading from fadeStart, then 'done'.
+  // 'on' for REVEAL_HOLD, then fading from fadeStart down to the passive glow, then 'done'.
   const revealRef = useRef({ phase: 'pending', fadeStart: 0 });
 
   const [isPanelOpen, setIsPanelOpen] = useState(false);
@@ -139,15 +140,18 @@ function ModelViewer() {
 
     const { scene, camera, renderer, navigationMeshes, outlinedMeshes, defaultOutlines, outlinePairs } = setupScene(mountRef, setLoading)
     const controls = applyOrbitControls(camera, renderer)
+    // the starting view, for the home button
+    const home = { position: camera.position.clone(), target: controls.target.clone() };
     // The one-time glow after the tutorial only picks out the professional
     // stuff (and the 3D menu words), not the easter eggs.
     const revealMeshes = [];
+    let frame = 0;
     const collectRevealMeshes = () => {
       revealMeshes.length = 0;
       [...MENU_TEXT_KEYS, ...PROFESSIONAL_KEYS, ...SHELF_ITEM_KEYS]
         .forEach((key) => revealMeshes.push(...(navigationMeshes[key] || [])));
     };
-    const { outlinePass, invitePass, revealPass, composer } = applyPostProcessing(renderer, scene, camera, outlinedMeshes)
+    const { outlinePass, passivePass, invitePass, revealPass, composer } = applyPostProcessing(renderer, scene, camera, outlinedMeshes)
 
     returnCameraRef.current = () => {
       if (originalCameraStateRef.current && !cameraTweenRef.current) {
@@ -160,6 +164,19 @@ function ModelViewer() {
         });
       }
     };
+
+    // Home button (a 'goHome' window event): glide back to the starting view
+    // from wherever the visitor has orbited or zoomed to.
+    const goHome = () => {
+      if (cameraTweenRef.current) return;
+      originalCameraStateRef.current = null;
+      shelfFocusedRef.current = false;
+      controls.enabled = false;
+      startCameraTween(cameraTweenRef, camera, controls, home.position.clone(), home.target.clone(), CAMERA_PAN_DURATION, () => {
+        controls.enabled = true;
+      });
+    };
+    window.addEventListener('goHome', goHome);
 
     // Clicking an unfound easter egg's hint in the menu makes that egg pulse
     // in the room (a 'hintEasterEgg' window event with the egg's hotspot key).
@@ -184,11 +201,18 @@ function ModelViewer() {
         ? SHELF_ITEM_KEYS.flatMap((key) => navigationMeshes[key] || [])
             .filter((mesh) => !outlinePass.selectedObjects.includes(mesh))
         : [];
+      // Passive glow on the professional stuff, except whatever is hovered
+      // (that gets the bright hover outline instead). Models load in over
+      // time, so the list is refreshed now and then.
+      if (frame++ % 60 === 0) collectRevealMeshes();
+      passivePass.selectedObjects = revealMeshes.filter((mesh) => !outlinePass.selectedObjects.includes(mesh));
       const reveal = revealRef.current;
       if (reveal.phase === 'on') {
-        if (!revealMeshes.length) collectRevealMeshes(); // the room has loaded by now
         revealPass.selectedObjects = revealMeshes;
         revealPass.edgeStrength = REVEAL_STRENGTH;
+        if (performance.now() - reveal.start > REVEAL_HOLD) {
+          revealRef.current = { phase: 'fading', fadeStart: performance.now() };
+        }
       } else if (reveal.phase === 'fading') {
         const fade = 1 - (performance.now() - reveal.fadeStart) / REVEAL_FADE;
         if (fade > 0) {
@@ -369,6 +393,7 @@ function ModelViewer() {
       window.removeEventListener('openInfoPanel', handleOpenInfoPanel);
       window.removeEventListener('focusShelf', focusShelf);
       window.removeEventListener('hintEasterEgg', onHintEgg);
+      window.removeEventListener('goHome', goHome);
       scene.userData.disposeBackground?.();
     };
   }, []);
@@ -425,14 +450,23 @@ function ModelViewer() {
       {!loading && <TutorialOverlay isVisible={isTutorialVisible} onDismiss={() => {
         setIsTutorialVisible(false);
         if (revealRef.current.phase === 'pending') {
-          revealRef.current.phase = 'on';
-          // The click that closed the tutorial has already fired its
-          // pointerdown, so this catches the next one.
-          window.addEventListener('pointerdown', () => {
-            revealRef.current = { phase: 'fading', fadeStart: performance.now() };
-          }, { once: true, capture: true });
+          revealRef.current = { phase: 'on', start: performance.now() };
         }
       }} />}
+
+      {/* Home button: back to the starting view */}
+      {!loading && (
+        <button
+          className="faq-button home-button"
+          onClick={() => window.dispatchEvent(new CustomEvent('goHome'))}
+          aria-label="Back to the starting view"
+          title="Back to the starting view"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3.2 2.6 11.1a1 1 0 0 0 1.3 1.5l.6-.5V20a1 1 0 0 0 1 1h4.5v-5.5h4V21h4.5a1 1 0 0 0 1-1v-7.9l.6.5a1 1 0 0 0 1.3-1.5L12 3.2z" />
+          </svg>
+        </button>
+      )}
 
       {/* Help Button */}
       {!loading && !isTutorialVisible && (
