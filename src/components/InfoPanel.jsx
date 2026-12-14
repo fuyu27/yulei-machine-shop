@@ -363,6 +363,51 @@ export default function InfoPanel({ onClose, contentKey }) {
           </div>
         ))}
         
+        {/* Buttons: play the song's preview (in the player under the help
+            button) and outbound links */}
+        {(content.playPreview || content.links) && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1.5rem' }}>
+            {content.playPreview && (
+              <button
+                onClick={() => window.dispatchEvent(new CustomEvent('toggleNowPlaying'))}
+                style={{
+                  padding: '0.7rem 1.3rem',
+                  backgroundColor: '#233C67',
+                  color: 'white',
+                  borderRadius: '8px',
+                  border: 'none',
+                  fontWeight: '600',
+                  fontSize: '0.95rem',
+                  cursor: 'pointer',
+                  fontFamily: 'inherit',
+                }}
+              >
+                ▶ / ❚❚ Play preview
+              </button>
+            )}
+            {(content.links || []).map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  padding: '0.7rem 1.3rem',
+                  backgroundColor: '#f1f5f9',
+                  color: '#233C67',
+                  borderRadius: '8px',
+                  textDecoration: 'none',
+                  fontWeight: '600',
+                  fontSize: '0.95rem',
+                  border: '1px solid #e2e8f0',
+                }}
+              >
+                {link.label} ↗
+              </a>
+            ))}
+          </div>
+        )}
+
         {/* Photo Gallery, one grid per section */}
         {groups.map((group, groupIdx) => {
           const offset = groups.slice(0, groupIdx).reduce((n, g) => n + g.photos.length, 0);

@@ -12,6 +12,7 @@ import HamburgerMenu from './HamburgerMenu';
 import TutorialOverlay from './TutorialOverlay';
 import ContactForm from './ContactForm';
 import SocialButtons from './SocialButtons';
+import MusicPlayer from './MusicPlayer';
 import LicenseBadge from './LicenseBadge';
 import { LABELS } from '../data/resumeContent';
 import { SHELF_GROUP_KEY, SHELF_ITEM_KEYS, resolveShelfInteraction } from './shelfInteraction';
@@ -336,6 +337,7 @@ function ModelViewer() {
       {isContactFormOpen && <ContactForm onClose={() => setIsContactFormOpen(false)} />}
       {hoverLabel && <HoverLabel text={hoverLabel.text} x={hoverLabel.x} y={hoverLabel.y} />}
       {!loading && <SocialButtons />}
+      {!loading && <MusicPlayer />}
       {!loading && <LicenseBadge />}
       {!loading && <TutorialOverlay isVisible={isTutorialVisible} onDismiss={() => {
         setIsTutorialVisible(false);

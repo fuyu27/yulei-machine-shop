@@ -12,6 +12,7 @@ import addRombah from './Rombah';
 import addFrcRobot from './FrcRobot';
 import addShelfDecor from './ShelfDecor';
 import addCurrentReading from './CurrentReading';
+import addWallRecord from './WallRecord';
 import addTitleText from './TitleText';
 
 // Opacity of the navy wash over the background wallpaper (0 = raw photo, 1 = solid navy).
@@ -286,6 +287,8 @@ function setupScene(mountRef, setLoading) {
   addShelfDecor(scene);
   const rombah = addRombah(scene);
   registerInteractive(rombah, outlinedMeshes, navigationMeshes, outlinePairs);
+  const wallRecord = addWallRecord(scene);
+  registerInteractive(wallRecord, outlinedMeshes, navigationMeshes, outlinePairs);
   const currentRead = addCurrentReading(scene);
   registerInteractive(currentRead, outlinedMeshes, navigationMeshes, outlinePairs);
   const magazines = addMagazines(scene);

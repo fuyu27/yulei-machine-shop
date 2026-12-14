@@ -1,3 +1,5 @@
+import NOW_PLAYING from "./nowPlaying";
+
 export const LABELS = {
   ix_yuleibot: "About Me",
   ix_resume: "Resume",
@@ -8,6 +10,7 @@ export const LABELS = {
   ix_grocery_getter: "Grocery Getter",
   ix_rombah: "Rombah",
   ix_current_read: "Currently Reading",
+  ix_now_playing: "Currently Listening To",
   ix_toolbench: "Dev Skills & Tools",
   ix_progress_plant: "Budding Projects",
   ix_frames: "Photo Gallery",
@@ -315,6 +318,20 @@ export const CONTENT = {
       { src: "/images/OtherMoves/WithFriendsMagazine/40B559C7-755D-42A2-A22D-595E4DB0FBCD_1_105_c.jpeg", caption: "With Friends - Pipe Dream issue" },
       { src: "/images/OtherMoves/WithFriendsMagazine/56D7E94B-CADD-4526-9B11-4213B04E9E58_1_105_c.jpeg", caption: "Pipe Dream zine and stickers" }
     ],
+    chips: []
+  },
+
+  ix_now_playing: {
+    title: "Currently Listening To",
+    sections: [
+      {
+        heading: `${NOW_PLAYING.title}`,
+        intro: `${NOW_PLAYING.artist} · ${NOW_PLAYING.album}`
+      }
+    ],
+    playPreview: true,
+    links: NOW_PLAYING.links,
+    photos: [],
     chips: []
   },
 

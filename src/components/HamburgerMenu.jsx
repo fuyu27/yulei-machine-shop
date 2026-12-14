@@ -16,6 +16,7 @@ const MENU_ITEMS = [
   'ix_frames',
   'ix_magazines',
   'ix_current_read',
+  'ix_now_playing',
 ];
 
 export default function HamburgerMenu() {
