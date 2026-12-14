@@ -338,7 +338,7 @@ export const CONTENT = {
   },
 
   ix_rombah: {
-    title: "Rombah (Pronounced Ram-",
+    title: "Rombah (Pronounced 'Rhomb-ah')",
     sections: [
       {
         heading: "My first robot (6th grade)",
