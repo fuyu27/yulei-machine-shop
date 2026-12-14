@@ -26,7 +26,7 @@ const RECORDS = [
     title: 'Weird Fishes/Arpeggi',
     artist: 'Radiohead',
     wall: 'left',
-    at: [0.36, 1.66],
+    at: [0.4, 1.5], // a little lower and further along than the red one
     labelColor: '#3E7CB1',
     previewSrc: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3a/12/eb/3a12ebaf-89c1-1ac9-6821-3a1de510ef51/mzaf_14543910941982290973.plus.aac.p.m4a',
     startAt: 0,

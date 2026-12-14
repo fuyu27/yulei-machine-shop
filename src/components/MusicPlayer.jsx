@@ -6,10 +6,11 @@ import './MusicPlayer.css';
 // as soon as the browser allows sound: immediately if it lets the page
 // autoplay, otherwise on the visitor's first click, tap or key press. Clicking
 // a record on the wall (a 'playRecord' window event whose detail is the
-// record's hotspot key) pops the player up and plays that song's preview
-// clip. Spinning record, play/pause, a scrubber to pick the spot in
-// the song, and a burst of music notes whenever playback starts. The x stops
-// the music and tucks the player away again.
+// record's hotspot key) stops whatever is playing, plays that record, and
+// pops the player up if it was hidden. Each record has its own preloaded
+// audio, so switching is instant. Spinning record, play/pause, a scrubber to
+// pick the spot in the song, and a burst of music notes whenever playback
+// starts. The x stops the music and tucks the player away.
 
 // the player sits at the top of the screen, so the notes drift down and out
 const NOTES = [
@@ -25,28 +26,47 @@ const formatTime = (seconds) => {
 };
 
 export default function MusicPlayer() {
-  const audioRef = useRef(null);
+  const audiosRef = useRef({}); // record key -> HTMLAudioElement
+  const currentRef = useRef(null); // key of the record in the player
   const [record, setRecord] = useState(null); // null = hidden
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
-  const [duration, setDuration] = useState(0);
+  const [duration, setDuration] = useState(30);
   const [burst, setBurst] = useState(0); // bump to replay the notes
 
   useEffect(() => {
-    const onPlayRecord = (event) => {
-      const next = RECORDS.find((r) => r.key === event.detail);
-      const audio = audioRef.current;
-      if (!next || !audio) return;
-      if (audio.dataset.key !== next.key) {
-        audio.dataset.key = next.key;
-        audio.src = next.previewSrc;
-        audio.dataset.startAt = next.startAt || 0;
-        setTime(0);
+    // one audio element per record; only the one in the player reports back
+    RECORDS.forEach((r) => {
+      const audio = new Audio();
+      audio.preload = 'auto';
+      audio.src = r.previewSrc;
+      const mine = () => currentRef.current === r.key;
+      audio.addEventListener('play', () => { if (mine()) { setPlaying(true); setBurst((b) => b + 1); } });
+      audio.addEventListener('pause', () => { if (mine()) setPlaying(false); });
+      audio.addEventListener('ended', () => { if (mine()) setPlaying(false); });
+      audio.addEventListener('timeupdate', () => { if (mine()) setTime(audio.currentTime); });
+      audio.addEventListener('loadedmetadata', () => { if (mine()) setDuration(audio.duration); });
+      audiosRef.current[r.key] = audio;
+    });
+
+    const play = (key) => {
+      const next = RECORDS.find((r) => r.key === key);
+      if (!next) return Promise.resolve();
+      if (currentRef.current !== key) {
+        // stop the other record right away, then start this one from its start point
+        Object.entries(audiosRef.current).forEach(([k, a]) => { if (k !== key) a.pause(); });
+        currentRef.current = key;
+        const audio = audiosRef.current[key];
+        audio.currentTime = next.startAt || 0;
+        setTime(audio.currentTime);
+        if (audio.duration) setDuration(audio.duration);
       }
       setRecord(next);
-      // still inside the click that picked the record, so the browser allows sound
-      audio.play().catch(() => setPlaying(false));
+      return audiosRef.current[key].play();
     };
+
+    // still inside the click that picked the record, so the browser allows sound
+    const onPlayRecord = (event) => { play(event.detail).catch(() => setPlaying(false)); };
     window.addEventListener('playRecord', onPlayRecord);
 
     // Start the load-in song. Browsers only allow sound after the visitor has
@@ -56,60 +76,49 @@ export default function MusicPlayer() {
     const startEvents = ['pointerup', 'touchend', 'keydown'];
     const startOnInteraction = () => {
       startEvents.forEach((type) => window.removeEventListener(type, startOnInteraction, true));
-      if (audioRef.current.paused && !audioRef.current.dataset.key) {
-        window.dispatchEvent(new CustomEvent('playRecord', { detail: first.key }));
-      }
+      if (!currentRef.current) play(first.key).catch(() => {});
     };
     if (first) {
-      const audio = audioRef.current;
-      audio.dataset.key = first.key;
-      audio.dataset.startAt = first.startAt || 0;
-      audio.src = first.previewSrc;
-      audio.play()
-        .then(() => setRecord(first))
-        .catch(() => {
-          delete audio.dataset.key; // not started; the first interaction starts it
-          startEvents.forEach((type) => window.addEventListener(type, startOnInteraction, true));
-        });
+      play(first.key).catch(() => {
+        currentRef.current = null;
+        setRecord(null);
+        startEvents.forEach((type) => window.addEventListener(type, startOnInteraction, true));
+      });
     }
+
+    const audios = audiosRef.current;
     return () => {
       window.removeEventListener('playRecord', onPlayRecord);
       startEvents.forEach((type) => window.removeEventListener(type, startOnInteraction, true));
+      Object.values(audios).forEach((a) => { a.pause(); a.removeAttribute('src'); a.load(); });
+      audiosRef.current = {};
+      currentRef.current = null;
     };
   }, []);
 
+  const current = () => audiosRef.current[currentRef.current];
+
   const toggle = () => {
-    const audio = audioRef.current;
+    const audio = current();
+    if (!audio) return;
     if (audio.paused) audio.play().catch(() => setPlaying(false));
     else audio.pause();
   };
 
   const close = () => {
-    audioRef.current.pause();
+    current()?.pause();
     setRecord(null);
   };
 
   const seek = (event) => {
-    audioRef.current.currentTime = Number(event.target.value);
+    const audio = current();
+    if (!audio) return;
+    audio.currentTime = Number(event.target.value);
     setTime(Number(event.target.value));
   };
 
   return (
     <div className={`music-player${playing ? ' is-playing' : ''}${record ? ' is-open' : ''}`} aria-hidden={!record}>
-      <audio
-        ref={audioRef}
-        preload="none"
-        onPlay={() => { setPlaying(true); setBurst((b) => b + 1); }}
-        onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
-        onLoadedMetadata={(e) => {
-          const audio = e.currentTarget;
-          setDuration(audio.duration);
-          // start from the record's chosen second
-          if (Number(audio.dataset.startAt)) audio.currentTime = Number(audio.dataset.startAt);
-        }}
-        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
-      />
       <div className="music-record" aria-hidden="true">
         <div className="music-record-label" style={record ? { color: record.labelColor } : undefined} />
       </div>

@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { LABELS } from '../data/resumeContent';
+import EASTER_EGGS, { getFoundEggs } from '../data/easterEggs';
 import './HamburgerMenu.css';
 
 // Order of items in the dropdown; keys must match ix_ hotspot names in resumeContent.js.
@@ -20,6 +21,14 @@ const MENU_ITEMS = [
 
 export default function HamburgerMenu() {
   const [isOpen, setIsOpen] = useState(false);
+  const [showEggs, setShowEggs] = useState(false);
+  const [found, setFound] = useState(getFoundEggs);
+
+  useEffect(() => {
+    const onFound = () => setFound(getFoundEggs());
+    window.addEventListener('easterEggFound', onFound);
+    return () => window.removeEventListener('easterEggFound', onFound);
+  }, []);
 
   const openPanel = (key) => {
     setIsOpen(false);
@@ -51,6 +60,32 @@ export default function HamburgerMenu() {
                 {LABELS[key]}
               </button>
             ))}
+            <div className="menu-divider" />
+            {/* easter egg key: hints until found, then the name (click to replay) */}
+            <button className="menu-item" onClick={() => setShowEggs((v) => !v)} aria-expanded={showEggs}>
+              Easter Eggs <span className="menu-egg-count">{found.length}/{EASTER_EGGS.length} found</span>
+            </button>
+            {showEggs && (
+              <ul className="menu-eggs">
+                {EASTER_EGGS.map((egg) => {
+                  const isFound = found.includes(egg.key);
+                  return (
+                    <li key={egg.key}>
+                      {isFound ? (
+                        <button
+                          className="menu-egg is-found"
+                          onClick={() => { setIsOpen(false); egg.replay(); }}
+                        >
+                          {egg.name}
+                        </button>
+                      ) : (
+                        <span className="menu-egg">??? · {egg.hint}</span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
             <div className="menu-divider" />
             <button
               className="menu-item"
