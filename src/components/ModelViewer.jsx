@@ -9,7 +9,7 @@ import { applyOutlineEffect } from './OutlineEffect';
 import LoadingScreen from './LoadingScreen';
 import HoverLabel from './HoverLabel';
 import HamburgerMenu from './HamburgerMenu';
-import TitleMenu from './TitleMenu';
+import { MENU_TEXT_ACTIONS, MENU_TEXT_KEYS } from './MenuText';
 import TutorialOverlay from './TutorialOverlay';
 import ContactForm from './ContactForm';
 import SocialButtons from './SocialButtons';
@@ -20,6 +20,9 @@ import LicenseBadge from './LicenseBadge';
 import { LABELS } from '../data/resumeContent';
 import { SHELF_GROUP_KEY, SHELF_ITEM_KEYS, resolveShelfInteraction } from './shelfInteraction';
 import { REVEAL_STRENGTH } from './PostProcessing';
+
+// hotspots the post-tutorial glow highlights (plus the shelf's items)
+const PROFESSIONAL_KEYS = ['ix_yuleibot', 'ix_resume', 'ix_shelf', 'ix_toolbench'];
 
 const CAMERA_PAN_DURATION = 900; // ms
 // One-time glow on every clickable object after the first tutorial closes.
@@ -116,13 +119,13 @@ function ModelViewer() {
   // One-time reveal glow: 'pending' until the first tutorial closes, then
   // 'on' until the next click/tap, then fading from fadeStart, then 'done'.
   const revealRef = useRef({ phase: 'pending', fadeStart: 0 });
-  // the small menu under the 3D title; follows the title's corner on screen
-  const titleMenuRef = useRef(null);
 
   const [isPanelOpen, setIsPanelOpen] = useState(false);
   const [panelContent, setPanelContent] = useState('');
   // the "hover slowly" hint fades away once the visitor first clicks into the scene
   const [hintGone, setHintGone] = useState(false);
+  // first time the shelf view opens, explain how to get back out
+  const [shelfTip, setShelfTip] = useState(false);
   const [loading, setLoading] = useState(true);
   const [hoverLabel, setHoverLabel] = useState(null);
   const [isContactFormOpen, setIsContactFormOpen] = useState(false);
@@ -133,9 +136,16 @@ function ModelViewer() {
     raycaster.current.params.Line.threshold = 0.5;
     raycaster.current.params.Points.threshold = 0.5;
 
-    const { scene, camera, renderer, navigationMeshes, outlinedMeshes, defaultOutlines, outlinePairs, titleMenuAnchor } = setupScene(mountRef, setLoading)
-    const anchorOnScreen = new THREE.Vector3();
+    const { scene, camera, renderer, navigationMeshes, outlinedMeshes, defaultOutlines, outlinePairs } = setupScene(mountRef, setLoading)
     const controls = applyOrbitControls(camera, renderer)
+    // The one-time glow after the tutorial only picks out the professional
+    // stuff (and the 3D menu words), not the easter eggs.
+    const revealMeshes = [];
+    const collectRevealMeshes = () => {
+      revealMeshes.length = 0;
+      [...MENU_TEXT_KEYS, ...PROFESSIONAL_KEYS, ...SHELF_ITEM_KEYS]
+        .forEach((key) => revealMeshes.push(...(navigationMeshes[key] || [])));
+    };
     const { outlinePass, invitePass, revealPass, composer } = applyPostProcessing(renderer, scene, camera, outlinedMeshes)
 
     returnCameraRef.current = () => {
@@ -164,7 +174,8 @@ function ModelViewer() {
         : [];
       const reveal = revealRef.current;
       if (reveal.phase === 'on') {
-        revealPass.selectedObjects = outlinedMeshes;
+        if (!revealMeshes.length) collectRevealMeshes(); // the room has loaded by now
+        revealPass.selectedObjects = revealMeshes;
         revealPass.edgeStrength = REVEAL_STRENGTH;
       } else if (reveal.phase === 'fading') {
         const fade = 1 - (performance.now() - reveal.fadeStart) / REVEAL_FADE;
@@ -174,15 +185,6 @@ function ModelViewer() {
           reveal.phase = 'done';
           revealPass.selectedObjects = [];
         }
-      }
-      // pin the title menu just under the title's lower-right corner
-      const menu = titleMenuRef.current;
-      if (menu) {
-        anchorOnScreen.copy(titleMenuAnchor).project(camera);
-        const behind = anchorOnScreen.z > 1;
-        menu.style.left = `${(anchorOnScreen.x + 1) / 2 * window.innerWidth}px`;
-        menu.style.top = `${(1 - anchorOnScreen.y) / 2 * window.innerHeight}px`;
-        menu.style.visibility = behind ? 'hidden' : '';
       }
       composer.render();
     };
@@ -224,6 +226,7 @@ function ModelViewer() {
     const onPointerDown = (event) => {
       pointerDownAt = { x: event.clientX, y: event.clientY };
       setHintGone(true);
+      setShelfTip(false);
     };
     document.querySelector("canvas").addEventListener('pointerdown', onPointerDown);
 
@@ -267,6 +270,12 @@ function ModelViewer() {
       startCameraTween(cameraTweenRef, camera, controls, position, target, CAMERA_PAN_DURATION, () => {
         controls.enabled = true;
         shelfFocusedRef.current = true;
+        let seen = false;
+        try { seen = localStorage.getItem('shelfTipSeen') === '1'; } catch { /* private mode */ }
+        if (!seen) {
+          setShelfTip(true);
+          try { localStorage.setItem('shelfTipSeen', '1'); } catch { /* private mode */ }
+        }
       });
     };
     window.addEventListener('focusShelf', focusShelf);
@@ -295,6 +304,14 @@ function ModelViewer() {
           return;
         }
 
+        // The 3D menu words by the left wall.
+        if (MENU_TEXT_ACTIONS[effectiveName]) {
+          const action = MENU_TEXT_ACTIONS[effectiveName];
+          if (action.focusShelf) focusShelf();
+          else openPanel(action.panel, 'scene-menu');
+          return;
+        }
+
         // Records on the wall play in the music player instead of a panel.
         if (RECORD_KEYS.includes(effectiveName)) {
           window.dispatchEvent(new CustomEvent('playRecord', { detail: effectiveName }));
@@ -304,6 +321,7 @@ function ModelViewer() {
         }
 
         if (LABELS[effectiveName]) {
+          markEggFound(effectiveName);
           openPanel(effectiveName, 'scene');
         }
       }
@@ -336,7 +354,11 @@ function ModelViewer() {
     <>
       {loading && <LoadingScreen />}
       {!loading && <HamburgerMenu />}
-      {!loading && <TitleMenu ref={titleMenuRef} />}
+      {shelfTip && (
+        <div className="shelf-tip" role="status">
+          Click anywhere (but on a glowing project) to exit!
+        </div>
+      )}
       {!loading && (
         <div style={{
           position: 'fixed',

@@ -8,6 +8,8 @@ import RECORDS from './nowPlaying';
 //   name    shown once found
 //   hint    shown until then
 //   replay  what clicking a found egg in the key does
+const openPanel = (key) => () => window.dispatchEvent(new CustomEvent('openInfoPanel', { detail: key }));
+
 const EASTER_EGGS = [
   ...RECORDS.map((record) => ({
     key: record.key,
@@ -15,6 +17,10 @@ const EASTER_EGGS = [
     hint: record.wall === 'left' ? 'Something spins on the left wall' : 'Something spins behind the plant',
     replay: () => window.dispatchEvent(new CustomEvent('playRecord', { detail: record.key })),
   })),
+  { key: 'ix_magazines', name: 'With Friends Magazine', hint: 'Some reading left on the floor', replay: openPanel('ix_magazines') },
+  { key: 'ix_current_read', name: 'Currently Reading', hint: 'Someone left a book on their seat', replay: openPanel('ix_current_read') },
+  { key: 'ix_progress_plant', name: 'Budding Projects', hint: 'Something is growing in here', replay: openPanel('ix_progress_plant') },
+  { key: 'ix_frames', name: 'Photo Gallery', hint: 'The walls have memories', replay: openPanel('ix_frames') },
 ];
 
 const STORAGE_KEY = 'easterEggsFound';

@@ -14,6 +14,7 @@ import addShelfDecor from './ShelfDecor';
 import addCurrentReading from './CurrentReading';
 import addWallRecords from './WallRecord';
 import addTitleText from './TitleText';
+import addMenuText from './MenuText';
 
 // Opacity of the navy wash over the background wallpaper (0 = raw photo, 1 = solid navy).
 const BACKGROUND_TINT = 0.55;
@@ -280,7 +281,9 @@ function setupScene(mountRef, setLoading) {
   },
     undefined, (error) => console.error('Error loading exterior:', error));
 
-  const { menuAnchor: titleMenuAnchor } = addTitleText(scene, camera);
+  addTitleText(scene);
+  // the main menu as 3D words by the left wall
+  addMenuText(scene, outlinedMeshes).forEach((word) => registerInteractive(word, outlinedMeshes, navigationMeshes, outlinePairs));
   addRug(scene);
   addLanternLamp(scene);
   const frcRobot = addFrcRobot(scene); // joins ix_FRC once the room has loaded
@@ -306,7 +309,7 @@ function setupScene(mountRef, setLoading) {
   directionalLight2.position.set(-5, 8, -5);
   scene.add(directionalLight2);
 
-  return { scene, camera, renderer, navigationMeshes, outlinedMeshes, outlinePairs, defaultOutlines, titleMenuAnchor };
+  return { scene, camera, renderer, navigationMeshes, outlinedMeshes, outlinePairs, defaultOutlines };
 }
 
 export default setupScene;

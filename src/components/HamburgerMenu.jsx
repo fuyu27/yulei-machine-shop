@@ -15,15 +15,14 @@ const WORK_ITEMS = [
     children: ['ix_mbot', 'ix_embedded', 'ix_FRC', 'ix_grocery_getter', 'ix_rombah'],
   },
   { key: 'ix_toolbench' },
-  { key: 'ix_progress_plant' },
 ];
 
-// the not-so-serious stuff, in its own section
-const FUN_ITEMS = ['ix_frames', 'ix_magazines', 'ix_current_read'];
+// Everything else (records, magazine, book, plant, photos) is an easter egg:
+// listed under Easter Eggs with only a hint until it's found in the room.
 
 export default function HamburgerMenu() {
   const [isOpen, setIsOpen] = useState(false);
-  const [showEggs, setShowEggs] = useState(false);
+  const [showEggs, setShowEggs] = useState(true);
   const [found, setFound] = useState(getFoundEggs);
 
   useEffect(() => {
@@ -85,11 +84,6 @@ export default function HamburgerMenu() {
             ))}
             <div className="menu-divider" />
             <div className="menu-section-label">Just for fun</div>
-            {FUN_ITEMS.map((key) => (
-              <button key={key} className="menu-item" onClick={() => openPanel(key)}>
-                {LABELS[key]}
-              </button>
-            ))}
             {/* easter egg key: hints until found, then the name (click to replay) */}
             <button className="menu-item" onClick={() => setShowEggs((v) => !v)} aria-expanded={showEggs}>
               Easter Eggs <span className="menu-egg-count">{found.length}/{EASTER_EGGS.length} found</span>
