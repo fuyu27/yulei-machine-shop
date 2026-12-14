@@ -17,7 +17,8 @@ const SKILL_GRAPH = {
     { id: "mbot",     kind: "proj", name: "MBot",             sub: "Hand-written SLAM and A* planning", when: "2025" },
     { id: "site",     kind: "proj", name: "Machine Shop site", sub: "3D portfolio in three.js",        when: "2024" },
     { id: "frc",      kind: "exp",  name: "FRC 3322",         sub: "Captain, CAD and build",            when: "HS" },
-    { id: "rob201",   kind: "exp",  name: "ROB 201",          sub: "Lead Instructional Assistant",      when: "2024" }
+    { id: "rob201",   kind: "exp",  name: "ROB 201",          sub: "Lead Instructional Assistant",      when: "2024" },
+    { id: "rsc",      kind: "exp",  name: "Robotics Student Council", sub: "Professional Development Chair, Robotics Institute" }
   ],
   skills: [
     // Software
@@ -77,8 +78,8 @@ const SKILL_GRAPH = {
     { id: "mfg",    name: "Manufacturing",  d: "mech", lv: 3, used: ["frc"] },
     // Leadership
     { id: "teach",  name: "Teaching",       d: "lead", lv: 4, used: ["rob201"] },
-    { id: "capt",   name: "Team leadership", d: "lead", lv: 4, used: ["frc", "h3d"] },
-    { id: "pm",     name: "Project management", d: "lead", lv: 3, used: ["frc", "h3d"] }
+    { id: "capt",   name: "Team leadership", d: "lead", lv: 4, used: ["frc", "h3d", "rsc"] },
+    { id: "pm",     name: "Project management", d: "lead", lv: 3, used: ["frc", "h3d", "rsc"] }
   ]
 };
 

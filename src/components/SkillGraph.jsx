@@ -213,7 +213,7 @@ function Detail({ id, layout, data, color, onPick }) {
     const used = data.skills.filter((s) => s.used.includes(n.item.id)).sort((a, b) => b.lv - a.lv);
     return (
       <div className="sg-detail">
-        <h4>{n.item.name} <span>{n.item.sub} · {n.item.when}</span></h4>
+        <h4>{n.item.name} <span>{n.item.sub}{n.item.when ? ` · ${n.item.when}` : ''}</span></h4>
         <div className="sg-tags">
           {used.map((s) => (
             <button type="button" key={s.id} style={{ borderColor: color[s.d] }} onClick={() => onPick(`skill:${s.id}`)}>{s.name}</button>

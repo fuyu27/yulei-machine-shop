@@ -22,6 +22,9 @@ export const CONTENT = {
     ],
     sections: [
       {
+        intro: "Robotics Software Engineer · Professional Development Chair, Robotics Institute Robotics Student Council"
+      },
+      {
         heading: "About Me",
         intro: "I'm currently a junior at the University of Michigan studying Robotics Engineering and Computer Science, graduating in May 2027.",
         bullets: [
