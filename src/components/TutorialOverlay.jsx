@@ -1,8 +1,24 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import './TutorialOverlay.css';
 
+// Touch-first devices (phones, tablets) get a single pinch-and-pan hint
+// instead of the mouse/trackpad cheat sheet.
+const TOUCH_QUERY = '(hover: none) and (pointer: coarse)';
+
+function useIsTouch() {
+  const [isTouch, setIsTouch] = useState(() => window.matchMedia(TOUCH_QUERY).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(TOUCH_QUERY);
+    const onChange = (e) => setIsTouch(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  return isTouch;
+}
+
 const TutorialOverlay = ({ isVisible, onDismiss }) => {
+  const isTouch = useIsTouch();
   const handleDismiss = () => {
     onDismiss();
   };
@@ -25,6 +41,12 @@ const TutorialOverlay = ({ isVisible, onDismiss }) => {
             exit={{ scale: 0.9, opacity: 0, y: -20 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
           >
+            {isTouch ? (
+              <div className="tutorial-touch">
+                <span className="pinch-emoji" role="img" aria-label="Pinching hand">🤏</span>
+                <p className="tutorial-touch-text">Pinch and pan to navigate</p>
+              </div>
+            ) : (
             <div className="tutorial-sections">
               {/* Mouse Section */}
               <div className="tutorial-section">
@@ -84,8 +106,9 @@ const TutorialOverlay = ({ isVisible, onDismiss }) => {
                 </div>
               </div>
             </div>
+            )}
             <div className="tutorial-footer">
-              Click anywhere to dismiss
+              {isTouch ? 'Tap anywhere to dismiss' : 'Click anywhere to dismiss'}
             </div>
           </motion.div>
         </motion.div>
