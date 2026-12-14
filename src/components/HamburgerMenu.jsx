@@ -3,21 +3,23 @@ import { LABELS } from '../data/resumeContent';
 import EASTER_EGGS, { getFoundEggs } from '../data/easterEggs';
 import './HamburgerMenu.css';
 
-// Order of items in the dropdown; keys must match ix_ hotspot names in resumeContent.js.
-const MENU_ITEMS = [
-  'ix_yuleibot',
-  'ix_resume',
-  'ix_mbot',
-  'ix_embedded',
-  'ix_FRC',
-  'ix_grocery_getter',
-  'ix_rombah',
-  'ix_toolbench',
-  'ix_progress_plant',
-  'ix_frames',
-  'ix_magazines',
-  'ix_current_read',
+// Items in the dropdown, top to bottom; keys must match ix_ hotspot names in
+// resumeContent.js. `children` are listed indented under their heading, and
+// a heading with `focusShelf` pans the camera to the project shelf.
+const WORK_ITEMS = [
+  { key: 'ix_yuleibot' },
+  { key: 'ix_resume' },
+  {
+    label: 'Projects',
+    focusShelf: true,
+    children: ['ix_mbot', 'ix_embedded', 'ix_FRC', 'ix_grocery_getter', 'ix_rombah'],
+  },
+  { key: 'ix_toolbench' },
+  { key: 'ix_progress_plant' },
 ];
+
+// the not-so-serious stuff, in its own section
+const FUN_ITEMS = ['ix_frames', 'ix_magazines', 'ix_current_read'];
 
 export default function HamburgerMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -55,12 +57,39 @@ export default function HamburgerMenu() {
         <>
           <div className="menu-backdrop" onClick={() => setIsOpen(false)} />
           <nav className="menu-dropdown">
-            {MENU_ITEMS.map((key) => (
+            {WORK_ITEMS.map((item) => (
+              <React.Fragment key={item.key || item.label}>
+                <button
+                  className="menu-item"
+                  onClick={() => {
+                    if (item.focusShelf) {
+                      setIsOpen(false);
+                      window.dispatchEvent(new CustomEvent('focusShelf'));
+                    } else {
+                      openPanel(item.key);
+                    }
+                  }}
+                >
+                  {item.label || LABELS[item.key]}
+                </button>
+                {item.children && (
+                  <div className="menu-sub">
+                    {item.children.map((key) => (
+                      <button key={key} className="menu-item menu-sub-item" onClick={() => openPanel(key)}>
+                        {LABELS[key]}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </React.Fragment>
+            ))}
+            <div className="menu-divider" />
+            <div className="menu-section-label">Just for fun</div>
+            {FUN_ITEMS.map((key) => (
               <button key={key} className="menu-item" onClick={() => openPanel(key)}>
                 {LABELS[key]}
               </button>
             ))}
-            <div className="menu-divider" />
             {/* easter egg key: hints until found, then the name (click to replay) */}
             <button className="menu-item" onClick={() => setShowEggs((v) => !v)} aria-expanded={showEggs}>
               Easter Eggs <span className="menu-egg-count">{found.length}/{EASTER_EGGS.length} found</span>

@@ -18,8 +18,8 @@ const LINE_GAP = 0.11;
 // On desktop the room spans roughly x -0.33..0.35 of the starting view, so the
 // text (about 0.4 wide) sits clear of it.
 const isNarrow = () => window.innerWidth <= 768;
-const TITLE_NDC_X = () => (isNarrow() ? 0.95 : 0.85); // right edge of the text block
-const TITLE_NDC_Y = () => (isNarrow() ? -0.8 : -0.3); // bottom edge of the text block
+const TITLE_NDC_X = () => (isNarrow() ? 0.95 : 0.78); // right edge of the text block
+const TITLE_NDC_Y = () => (isNarrow() ? -0.62 : -0.22); // bottom edge of the text block
 const TITLE_MIN_NDC_X = 0.92; // text may reach to NDC x = -0.92 at most
 const TITLE_DISTANCE = 6; // world units in front of the initial camera, about the room's depth
 // Keep the text's bottom edge above the floor slab's underside (y = 0); its
@@ -98,7 +98,11 @@ function addTitleText(scene, camera) {
   group.quaternion.copy(camera.quaternion);
 
   scene.add(group);
-  return group;
+  // World point just under the title's lower-right corner, where the small
+  // menu below it (TitleMenu.jsx) is pinned on screen.
+  group.updateMatrixWorld();
+  const menuAnchor = group.localToWorld(new THREE.Vector3(0, -0.06, 0));
+  return { group, menuAnchor };
 }
 
 export default addTitleText;

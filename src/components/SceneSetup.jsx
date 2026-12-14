@@ -280,7 +280,7 @@ function setupScene(mountRef, setLoading) {
   },
     undefined, (error) => console.error('Error loading exterior:', error));
 
-  addTitleText(scene, camera);
+  const { menuAnchor: titleMenuAnchor } = addTitleText(scene, camera);
   addRug(scene);
   addLanternLamp(scene);
   const frcRobot = addFrcRobot(scene); // joins ix_FRC once the room has loaded
@@ -306,7 +306,7 @@ function setupScene(mountRef, setLoading) {
   directionalLight2.position.set(-5, 8, -5);
   scene.add(directionalLight2);
 
-  return { scene, camera, renderer, navigationMeshes, outlinedMeshes, outlinePairs, defaultOutlines };
+  return { scene, camera, renderer, navigationMeshes, outlinedMeshes, outlinePairs, defaultOutlines, titleMenuAnchor };
 }
 
 export default setupScene;

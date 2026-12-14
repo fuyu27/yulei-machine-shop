@@ -9,6 +9,7 @@ import { applyOutlineEffect } from './OutlineEffect';
 import LoadingScreen from './LoadingScreen';
 import HoverLabel from './HoverLabel';
 import HamburgerMenu from './HamburgerMenu';
+import TitleMenu from './TitleMenu';
 import TutorialOverlay from './TutorialOverlay';
 import ContactForm from './ContactForm';
 import SocialButtons from './SocialButtons';
@@ -115,6 +116,8 @@ function ModelViewer() {
   // One-time reveal glow: 'pending' until the first tutorial closes, then
   // 'on' until the next click/tap, then fading from fadeStart, then 'done'.
   const revealRef = useRef({ phase: 'pending', fadeStart: 0 });
+  // the small menu under the 3D title; follows the title's corner on screen
+  const titleMenuRef = useRef(null);
 
   const [isPanelOpen, setIsPanelOpen] = useState(false);
   const [panelContent, setPanelContent] = useState('');
@@ -130,7 +133,8 @@ function ModelViewer() {
     raycaster.current.params.Line.threshold = 0.5;
     raycaster.current.params.Points.threshold = 0.5;
 
-    const { scene, camera, renderer, navigationMeshes, outlinedMeshes, defaultOutlines, outlinePairs } = setupScene(mountRef, setLoading)
+    const { scene, camera, renderer, navigationMeshes, outlinedMeshes, defaultOutlines, outlinePairs, titleMenuAnchor } = setupScene(mountRef, setLoading)
+    const anchorOnScreen = new THREE.Vector3();
     const controls = applyOrbitControls(camera, renderer)
     const { outlinePass, invitePass, revealPass, composer } = applyPostProcessing(renderer, scene, camera, outlinedMeshes)
 
@@ -170,6 +174,15 @@ function ModelViewer() {
           reveal.phase = 'done';
           revealPass.selectedObjects = [];
         }
+      }
+      // pin the title menu just under the title's lower-right corner
+      const menu = titleMenuRef.current;
+      if (menu) {
+        anchorOnScreen.copy(titleMenuAnchor).project(camera);
+        const behind = anchorOnScreen.z > 1;
+        menu.style.left = `${(anchorOnScreen.x + 1) / 2 * window.innerWidth}px`;
+        menu.style.top = `${(1 - anchorOnScreen.y) / 2 * window.innerHeight}px`;
+        menu.style.visibility = behind ? 'hidden' : '';
       }
       composer.render();
     };
@@ -222,6 +235,42 @@ function ModelViewer() {
       track('hotspot_open', { hotspot: name, source });
     };
 
+    // Pan to a front-on view of the project shelf (clicking the shelf, or
+    // "Projects" in the menus via a 'focusShelf' window event).
+    const focusShelf = () => {
+      if (cameraTweenRef.current || shelfFocusedRef.current) return;
+      const shelfBounds = computeGroupBounds(navigationMeshes[SHELF_GROUP_KEY]);
+      if (!shelfBounds) return;
+      // Slide the view sideways to center the shelf together with its
+      // items, so Grocery Getter on the floor beside it stays in frame.
+      // Distance and height still come from the shelf alone.
+      const groupBounds = computeGroupBounds([
+        ...navigationMeshes[SHELF_GROUP_KEY],
+        ...SHELF_ITEM_KEYS.flatMap((key) => navigationMeshes[key] || []),
+      ]);
+      shelfBounds.center.z = groupBounds.center.z;
+
+      if (!originalCameraStateRef.current) {
+        originalCameraStateRef.current = {
+          position: camera.position.clone(),
+          target: controls.target.clone(),
+        };
+      }
+
+      const frontNormal = getShelfFrontNormal();
+      const { position, target } = getShelfCameraTarget(shelfBounds, frontNormal);
+      // Look a little further down so Grocery Getter on the floor is
+      // fully in view, not cut off at the bottom of the screen.
+      position.y += SHELF_VIEW_RAISE;
+      target.y -= SHELF_VIEW_DROP;
+      controls.enabled = false;
+      startCameraTween(cameraTweenRef, camera, controls, position, target, CAMERA_PAN_DURATION, () => {
+        controls.enabled = true;
+        shelfFocusedRef.current = true;
+      });
+    };
+    window.addEventListener('focusShelf', focusShelf);
+
     const onClick = (event) => {
       const wasDrag = pointerDownAt &&
         Math.hypot(event.clientX - pointerDownAt.x, event.clientY - pointerDownAt.y) > 5;
@@ -242,35 +291,7 @@ function ModelViewer() {
         }
 
         if (effectiveName === SHELF_GROUP_KEY) {
-          const shelfBounds = computeGroupBounds(navigationMeshes[SHELF_GROUP_KEY]);
-          if (!shelfBounds) return;
-          // Slide the view sideways to center the shelf together with its
-          // items, so Grocery Getter on the floor beside it stays in frame.
-          // Distance and height still come from the shelf alone.
-          const groupBounds = computeGroupBounds([
-            ...navigationMeshes[SHELF_GROUP_KEY],
-            ...SHELF_ITEM_KEYS.flatMap((key) => navigationMeshes[key] || []),
-          ]);
-          shelfBounds.center.z = groupBounds.center.z;
-
-          if (!originalCameraStateRef.current) {
-            originalCameraStateRef.current = {
-              position: camera.position.clone(),
-              target: controls.target.clone(),
-            };
-          }
-
-          const frontNormal = getShelfFrontNormal();
-          const { position, target } = getShelfCameraTarget(shelfBounds, frontNormal);
-          // Look a little further down so Grocery Getter on the floor is
-          // fully in view, not cut off at the bottom of the screen.
-          position.y += SHELF_VIEW_RAISE;
-          target.y -= SHELF_VIEW_DROP;
-          controls.enabled = false;
-          startCameraTween(cameraTweenRef, camera, controls, position, target, CAMERA_PAN_DURATION, () => {
-            controls.enabled = true;
-            shelfFocusedRef.current = true;
-          });
+          focusShelf();
           return;
         }
 
@@ -306,6 +327,7 @@ function ModelViewer() {
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('openContactForm', handleOpenContactForm);
       window.removeEventListener('openInfoPanel', handleOpenInfoPanel);
+      window.removeEventListener('focusShelf', focusShelf);
       scene.userData.disposeBackground?.();
     };
   }, []);
@@ -314,6 +336,7 @@ function ModelViewer() {
     <>
       {loading && <LoadingScreen />}
       {!loading && <HamburgerMenu />}
+      {!loading && <TitleMenu ref={titleMenuRef} />}
       {!loading && (
         <div style={{
           position: 'fixed',
