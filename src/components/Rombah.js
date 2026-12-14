@@ -3,7 +3,7 @@ import makePlacard from './Placard';
 
 // Mockup of Rombah, the first robot (a knockoff Roomba): a VEX steel chassis
 // patched with duct tape, wheels with hot-glue treads, a decapitated broom
-// head skewered on a VEX square shaft, and a popsicle-stick bumper frame with
+// head skewered on a VEX square shaft, and a barbecue-stick bumper frame with
 // red bumper switches. Sits on top of the shelf.
 // Built in code at roughly real size (meters); local +x is the front.
 const POSITION = [0.27, 0.955, 1.6]; // top of the shelf: room x, y, z (front pokes past the edge)
@@ -202,7 +202,7 @@ export default function addRombah(scene) {
   // the square shaft skewering it, out to bearings on both rails
   robot.add(box([0.0064, 0.0064, W + 0.02], shaftSteel, [0.02, railY + 0.055, 0], [0, 0, Math.PI / 4]));
 
-  // popsicle-stick bumper frame out front, glued together
+  // barbecue-stick bumper frame out front, hot-glued together
   const fx = L / 2 + 0.04;
   const sticks = [
     [[L / 2 - 0.01, railY, -W / 2], [fx, railY - 0.005, -W / 2 - 0.015]],

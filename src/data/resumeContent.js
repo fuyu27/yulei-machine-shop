@@ -338,15 +338,21 @@ export const CONTENT = {
     title: "Rombah",
     sections: [
       {
-        heading: "",
-        intro: "",
-        bullets: []
+        heading: "My first robot (6th grade)",
+        intro: "A knockoff Roomba, and a really janky one, built in my PLTW class, where we were allowed to \"destroy\" as much material as we wanted in the name of creative engineering.",
+        bullets: [
+          "Decapitated the revered shop broom and welded a VEX square shaft into it for the sweeper. The most exciting thing I could have done in 6th grade, and the thing that got me into design and mechanical engineering",
+          "Bumpers made from hot glue and barbecue sticks",
+          "Tracks made from hot glue (side note, thanks Mr. Centivany and Mr. Campbell)",
+          "Fully autonomous and bumper-sensor activated, running code by my friend Sam (absolute whiz)",
+          "Held together with a lot of duct tape"
+        ]
       }
     ],
     photos: [
       { src: "/images/first_ever_robot.jpeg", caption: "" }
     ],
-    chips: []
+    chips: ["VEX", "PLTW", "Autonomous", "Bumper sensors"]
   },
 
   ix_grocery_getter: {
