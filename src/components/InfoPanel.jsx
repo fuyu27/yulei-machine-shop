@@ -378,9 +378,11 @@ export default function InfoPanel({ onClose, contentKey }) {
                 gap: '0.5rem',
               }}>
                 {group.name}
-                <span style={{ color: '#94a3b8', fontSize: '0.8rem', fontWeight: '500' }}>
-                  {group.photos.length}
-                </span>
+                {content.photoGroups && (
+                  <span style={{ color: '#94a3b8', fontSize: '0.8rem', fontWeight: '500' }}>
+                    {group.photos.length}
+                  </span>
+                )}
               </h3>
               <div style={{
                 display: 'grid',
