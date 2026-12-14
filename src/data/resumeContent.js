@@ -288,6 +288,7 @@ export const CONTENT = {
 
   ix_toolbench: {
     title: "Dev Skills, Tools & Core Competencies",
+    skillGraph: true, // draws the skill graph on the clipboard (SkillGraph.jsx, data in skills.js)
     sections: [
       {
         heading: "Programming Languages",

@@ -252,6 +252,7 @@ function ModelViewer() {
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('openContactForm', handleOpenContactForm);
       window.removeEventListener('openInfoPanel', handleOpenInfoPanel);
+      scene.userData.disposeBackground?.();
     };
   }, []);
 
