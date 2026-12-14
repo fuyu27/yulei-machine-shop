@@ -283,8 +283,10 @@ function ModelViewer() {
       {isPanelOpen && (
         <InfoPanel
           onClose={() => {
+            // Leave the camera where it is: if the panel came from a shelf
+            // item, stay in the shelf view so another item can be opened
+            // directly. Clicking empty space there is what exits the shelf.
             setIsPanelOpen(false);
-            returnCameraRef.current();
           }}
           contentKey={panelContent}
         />
