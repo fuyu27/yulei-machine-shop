@@ -10,6 +10,7 @@ const MENU_ITEMS = [
   'ix_embedded',
   'ix_FRC',
   'ix_grocery_getter',
+  'ix_rombah',
   'ix_toolbench',
   'ix_progress_plant',
   'ix_frames',

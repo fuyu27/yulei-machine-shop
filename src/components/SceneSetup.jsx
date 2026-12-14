@@ -8,6 +8,7 @@ import applyFloorPlanks from './FloorPlanks';
 import addFramePhotos from './FramePhotos';
 import addLanternLamp from './LanternLamp';
 import addMagazines from './Magazines';
+import addRombah from './Rombah';
 import addTitleText from './TitleText';
 
 // Opacity of the navy wash over the background wallpaper (0 = raw photo, 1 = solid navy).
@@ -241,6 +242,8 @@ function setupScene(mountRef, setLoading) {
   addTitleText(scene, camera);
   addRug(scene);
   addLanternLamp(scene);
+  const rombah = addRombah(scene);
+  registerInteractive(rombah, outlinedMeshes, navigationMeshes, outlinePairs);
   const magazines = addMagazines(scene);
   registerInteractive(magazines, outlinedMeshes, navigationMeshes, outlinePairs);
   dimEnvironment(scene);
