@@ -4,6 +4,7 @@ import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader';
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader';
 import { LABELS } from '../data/resumeContent';
 import addRug from './Rug';
+import applyFloorPlanks from './FloorPlanks';
 import addTitleText from './TitleText';
 
 // Opacity of the navy wash over the background wallpaper (0 = raw photo, 1 = solid navy).
@@ -140,6 +141,8 @@ function setupScene(mountRef, setLoading) {
       scene.add(gltf.scene);
       gltf.scene.scale.set(1, 1, 1);
       gltf.scene.position.set(0, 0, 0);
+
+      applyFloorPlanks(gltf.scene);
 
       // Swap the plant from the Fusion export for the detailed one. The stand
       // (MeshBody2) stays; MeshBody1 is the old pot and leaves.
