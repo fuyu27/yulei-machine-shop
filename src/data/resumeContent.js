@@ -418,8 +418,8 @@ export const CONTENT = {
       { src: "/images/OtherMoves/Other/gatekeepin_this_spot.jpeg", caption: "Yum..." },
       { src: "/images/Bio/gross_fish.jpeg", caption: "Fish Whisperah" },
       { src: "/images/OtherMoves/Other/beloved_fish_bowl.jpeg", caption: "Beloved Fish Bowl" },
-      { src: "/images/umich_pied_piper.png", caption: "" },
-      { src: "/images/first_ever_robot.jpeg", caption: "" },
+      { src: "/images/umich_pied_piper.png", caption: "telling my kids this was the pied piper on umich campus" },
+      { src: "/images/first_ever_robot.jpeg", caption: "Rombah (Knockoff iRobot Roomba): My First Ever Robot from 6th Grade" },
       // With Friends magazine
       { src: "/images/OtherMoves/WithFriendsMagazine/0DCD1E19-90E8-4141-9638-2065E2278246_1_105_c.jpeg", caption: "Article: Left Right - With Friends magazine" },
       { src: "/images/OtherMoves/WithFriendsMagazine/40B559C7-755D-42A2-A22D-595E4DB0FBCD_1_105_c.jpeg", caption: "With Friends - Pipe Dream issue" },
