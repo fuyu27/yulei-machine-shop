@@ -1,12 +1,15 @@
 import * as THREE from 'three';
 
-// A little pile of With Friends magazine on the rug by the humanoid robot's
-// front foot: the "Pipe Dream" issue, a copy lying open at the "Left Right" spread,
-// and the sticker sheet. Covers are painted on canvases (mockups, not scans).
-// The group is the ix_magazines hotspot; clicking it opens the magazine photos.
-const PILE_CENTER = [1.95, 2.68]; // room x, z (meters)
-const PILE_YAW = 0.35;
-const RUG_TOP = 0.1524 + 0.003;
+// With Friends magazine by the humanoid robot's front foot, at the front edge
+// of the room: a copy open at the "Left Right" spread with its spine on the
+// edge and one half hanging over the side, plus the closed "Pipe Dream" issue
+// and the sticker sheet on the floor. Covers are painted on canvases (mockups,
+// not scans). The group is the ix_magazines hotspot; clicking it opens the
+// magazine photos.
+const EDGE_X = 1.78; // room x where the open magazine's spine sits on the floor's front edge
+const FLOOR_EDGE_Z = 2.921; // the floor's front edge
+const FLOOR_Y = 0.1524;
+const DROOP = 1.25; // how far the hanging half bends down over the edge (radians)
 const SCALE = 1; // life size, so they stay a small detail
 const ISSUE = [0.21 * SCALE, 0.28 * SCALE]; // width, height of a closed issue
 
@@ -172,32 +175,39 @@ function slab(w, d, thickness, topTexture, edgeColor) {
 export default function addMagazines(scene) {
   const pile = new THREE.Group();
   pile.name = 'ix_magazines';
-  pile.position.set(PILE_CENTER[0], RUG_TOP, PILE_CENTER[1]);
-  pile.rotation.y = PILE_YAW;
+  pile.position.set(EDGE_X, FLOOR_Y, FLOOR_EDGE_Z);
+  pile.rotation.y = -Math.PI / 2; // local +x points off the edge (room +z)
 
   const [iw, ih] = ISSUE;
 
-  // open copy on the bottom
+  // open copy: left page flat on the floor, right page hanging over the edge
   const spread = canvasTexture(1024, 680, drawSpread);
-  ['left', 'right'].forEach((side) => {
+  const pageTexture = (offset) => {
     const tex = spread.clone();
     tex.repeat.set(0.5, 1);
-    tex.offset.set(side === 'left' ? 0 : 0.5, 0);
-    const page = slab(iw, ih, 0.004, tex, '#E9E4D8');
-    page.position.set((side === 'left' ? -1 : 1) * iw / 2, 0.002, 0);
-    pile.add(page);
-  });
+    tex.offset.set(offset, 0);
+    return tex;
+  };
+  const left = slab(iw, ih, 0.004, pageTexture(0), '#E9E4D8');
+  left.position.set(-iw / 2, 0.002, 0);
+  pile.add(left);
+  const hinge = new THREE.Group();
+  hinge.rotation.z = -DROOP;
+  const right = slab(iw, ih, 0.004, pageTexture(0.5), '#E9E4D8');
+  right.position.set(iw / 2, 0.002, 0);
+  hinge.add(right);
+  pile.add(hinge);
 
-  // closed Pipe Dream issue, partly on top of the open one
+  // closed Pipe Dream issue on the floor next to it
   const cover = slab(iw, ih, 0.006, canvasTexture(512, 683, drawPipeDream), '#F1EEE6');
-  cover.position.set(iw * 0.45, 0.007, ih * 0.5);
-  cover.rotation.y = -0.5;
+  cover.position.set(-iw * 1.05, 0.0065, ih * 0.55);
+  cover.rotation.y = 0.35;
   pile.add(cover);
 
   // sticker sheet tossed on the cover
   const sheet = slab(0.15 * SCALE, 0.2 * SCALE, 0.0015, canvasTexture(384, 512, drawStickers), '#F3E6F2');
-  sheet.position.set(iw * 0.7, 0.011, ih * 0.62);
-  sheet.rotation.y = 0.3;
+  sheet.position.set(-iw * 0.95, 0.011, ih * 0.62);
+  sheet.rotation.y = -0.25;
   pile.add(sheet);
 
   scene.add(pile);

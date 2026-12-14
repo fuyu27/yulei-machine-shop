@@ -1,13 +1,16 @@
 import * as THREE from 'three';
+import makePlacard from './Placard';
 
 // Mockup of Rombah, the first robot (a knockoff Roomba): a VEX steel chassis
 // patched with duct tape, wheels with hot-glue treads, a decapitated broom
 // head skewered on a VEX square shaft, and a popsicle-stick bumper frame with
-// red bumper switches. Sits in the top-row cubby nearest the back wall.
+// red bumper switches. Sits on top of the shelf.
 // Built in code at roughly real size (meters); local +x is the front.
-const POSITION = [0.22, 0.562, 1.105]; // cubby floor: room x, y, z
-const YAW = -0.3; // angled toward the shelf close-up camera so the broom shows
-const SCALE = 0.8;
+const POSITION = [0.27, 0.955, 1.6]; // top of the shelf: room x, y, z (front pokes past the edge)
+const PLACARD_AT = [0.35, 1.9]; // room x, z of its placard, on the shelf's front edge
+const PLACARD_YAW = -0.4;
+const YAW = -0.45; // angled toward the shelf close-up camera so the broom shows
+const SCALE = 1.25; // a bit bigger than life so it reads from the room view
 
 // deterministic randomness so the robot looks the same on every load
 function rng(seed) {
@@ -227,6 +230,14 @@ export default function addRombah(scene) {
       robot.add(box([0.004, 0.012, 0.004], black, [x + 0.008, railY + 0.03, z]));
     });
 
+  // placard on the shelf beside it; part of the hotspot, unscaled, in room
+  // coordinates
   scene.add(robot);
+  robot.updateMatrixWorld(true);
+  const placard = makePlacard(['ROMBAH', 'my first robot \u00b7 6th grade']);
+  placard.position.copy(robot.worldToLocal(new THREE.Vector3(PLACARD_AT[0], POSITION[1], PLACARD_AT[1])));
+  placard.rotation.y = PLACARD_YAW - YAW;
+  placard.scale.setScalar(1 / SCALE);
+  robot.add(placard);
   return robot;
 }

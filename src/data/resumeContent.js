@@ -7,6 +7,7 @@ export const LABELS = {
   ix_FRC: "FIRST Robotics",
   ix_grocery_getter: "Grocery Getter",
   ix_rombah: "Rombah",
+  ix_current_read: "Currently Reading",
   ix_toolbench: "Dev Skills & Tools",
   ix_progress_plant: "Budding Projects",
   ix_frames: "Photo Gallery",
@@ -314,6 +315,18 @@ export const CONTENT = {
       { src: "/images/OtherMoves/WithFriendsMagazine/40B559C7-755D-42A2-A22D-595E4DB0FBCD_1_105_c.jpeg", caption: "With Friends - Pipe Dream issue" },
       { src: "/images/OtherMoves/WithFriendsMagazine/56D7E94B-CADD-4526-9B11-4213B04E9E58_1_105_c.jpeg", caption: "Pipe Dream zine and stickers" }
     ],
+    chips: []
+  },
+
+  ix_current_read: {
+    title: "Currently Reading",
+    sections: [
+      {
+        heading: "Catch-22",
+        intro: "Joseph Heller"
+      }
+    ],
+    photos: [],
     chips: []
   },
 

@@ -9,6 +9,9 @@ import addFramePhotos from './FramePhotos';
 import addLanternLamp from './LanternLamp';
 import addMagazines from './Magazines';
 import addRombah from './Rombah';
+import addFrcRobot from './FrcRobot';
+import addShelfDecor from './ShelfDecor';
+import addCurrentReading from './CurrentReading';
 import addTitleText from './TitleText';
 
 // Opacity of the navy wash over the background wallpaper (0 = raw photo, 1 = solid navy).
@@ -41,6 +44,30 @@ function dimEnvironment(scene) {
     });
   });
 }
+
+// From outside the room (camera behind the back wall) the round window turns
+// partly see-through so you can look in; from inside it stays as it is.
+const WINDOW_OUTSIDE_OPACITY = 0.45;
+
+function setupWindow(root) {
+  root.updateMatrixWorld(true);
+  const box = new THREE.Box3();
+  root.traverse((child) => {
+    if (!child.isMesh) return;
+    box.setFromObject(child);
+    // the window pane: about 1.27 m across, set into the back wall behind z = 0
+    if (box.max.z > 0 || box.min.z < -0.2 || box.max.x - box.min.x < 1 || box.min.y < 0.5) return;
+    const planeZ = (box.min.z + box.max.z) / 2;
+    child.material = child.material.clone();
+    child.material.transparent = true; // drawn after the room so it can blend over it
+    child.onBeforeRender = (renderer, scene, camera) => {
+      child.material.opacity = camera.position.z < planeZ ? WINDOW_OUTSIDE_OPACITY : 1;
+    };
+  });
+}
+
+// Top surface of the project shelf (room y, meters)
+const SHELF_TOP_Y = 0.955;
 
 // Gives the two walls their own copy of the shared palette material (frames
 // and the floor use it too) and darkens it.
@@ -185,7 +212,20 @@ function setupScene(mountRef, setLoading) {
       const plantGroup = gltf.scene.getObjectByName('ix_progress_plant');
       plantGroup?.getObjectByName('MeshBody1')?.removeFromParent();
 
+      // Only one MBot on the shelf: keep the one in the cubby, drop the one
+      // that sat on top (its parts are the ix_mbot children above the shelf top).
+      const mbot = gltf.scene.getObjectByName('ix_mbot');
+      if (mbot) {
+        gltf.scene.updateMatrixWorld(true);
+        [...mbot.children]
+          .filter((part) => new THREE.Box3().setFromObject(part).min.y > SHELF_TOP_Y - 0.01)
+          .forEach((part) => part.removeFromParent());
+      }
+      setupWindow(gltf.scene);
+
       const interactiveGroups = registerInteractive(gltf.scene, outlinedMeshes, navigationMeshes, outlinePairs);
+      // The 25% scale FRC robot model on top of the shelf opens the FIRST Robotics panel.
+      addMeshesToHotspot('ix_FRC', frcRobot, outlinedMeshes, navigationMeshes, outlinePairs);
 
       // Photos inside the picture frames; they join the frames' hotspot.
       gltf.scene.updateMatrixWorld(true);
@@ -242,8 +282,12 @@ function setupScene(mountRef, setLoading) {
   addTitleText(scene, camera);
   addRug(scene);
   addLanternLamp(scene);
+  const frcRobot = addFrcRobot(scene); // joins ix_FRC once the room has loaded
+  addShelfDecor(scene);
   const rombah = addRombah(scene);
   registerInteractive(rombah, outlinedMeshes, navigationMeshes, outlinePairs);
+  const currentRead = addCurrentReading(scene);
+  registerInteractive(currentRead, outlinedMeshes, navigationMeshes, outlinePairs);
   const magazines = addMagazines(scene);
   registerInteractive(magazines, outlinedMeshes, navigationMeshes, outlinePairs);
   dimEnvironment(scene);
