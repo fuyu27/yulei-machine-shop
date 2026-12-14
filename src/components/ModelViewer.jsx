@@ -18,10 +18,9 @@ import { SHELF_GROUP_KEY, SHELF_ITEM_KEYS, resolveShelfInteraction } from './she
 import { REVEAL_STRENGTH } from './PostProcessing';
 
 const CAMERA_PAN_DURATION = 900; // ms
-// One-time glow on every clickable object after the first tutorial closes:
-// held at full strength, then faded out once.
-const REVEAL_HOLD = 1800; // ms
-const REVEAL_FADE = 900; // ms
+// One-time glow on every clickable object after the first tutorial closes.
+// It stays on until the next click or tap anywhere, then fades out quickly.
+const REVEAL_FADE = 300; // ms
 // Extra yaw applied to the shelf-facing camera, rotating it toward its own
 // right (positive angle around world Y rotates the view direction rightward).
 // 0 = dead-on front view of the shelf.
@@ -106,8 +105,9 @@ function ModelViewer() {
   // pans to a front-on view of the whole shelf. Once focused, a second click
   // on an item opens its panel directly.
   const shelfFocusedRef = useRef(false);
-  // performance.now() when the one-time reveal glow started; null = not yet.
-  const revealStartRef = useRef(null);
+  // One-time reveal glow: 'pending' until the first tutorial closes, then
+  // 'on' until the next click/tap, then fading from fadeStart, then 'done'.
+  const revealRef = useRef({ phase: 'pending', fadeStart: 0 });
 
   const [isPanelOpen, setIsPanelOpen] = useState(false);
   const [panelContent, setPanelContent] = useState('');
@@ -149,14 +149,18 @@ function ModelViewer() {
         ? SHELF_ITEM_KEYS.flatMap((key) => navigationMeshes[key] || [])
             .filter((mesh) => !outlinePass.selectedObjects.includes(mesh))
         : [];
-      const revealStart = revealStartRef.current;
-      const revealAge = revealStart === null ? Infinity : performance.now() - revealStart;
-      if (revealAge < REVEAL_HOLD + REVEAL_FADE) {
-        const fade = Math.min(1, Math.max(0, (REVEAL_HOLD + REVEAL_FADE - revealAge) / REVEAL_FADE));
+      const reveal = revealRef.current;
+      if (reveal.phase === 'on') {
         revealPass.selectedObjects = outlinedMeshes;
-        revealPass.edgeStrength = REVEAL_STRENGTH * fade;
-      } else if (revealPass.selectedObjects.length) {
-        revealPass.selectedObjects = [];
+        revealPass.edgeStrength = REVEAL_STRENGTH;
+      } else if (reveal.phase === 'fading') {
+        const fade = 1 - (performance.now() - reveal.fadeStart) / REVEAL_FADE;
+        if (fade > 0) {
+          revealPass.edgeStrength = REVEAL_STRENGTH * fade;
+        } else {
+          reveal.phase = 'done';
+          revealPass.selectedObjects = [];
+        }
       }
       composer.render();
     };
@@ -319,7 +323,14 @@ function ModelViewer() {
       {!loading && <LicenseBadge />}
       {!loading && <TutorialOverlay isVisible={isTutorialVisible} onDismiss={() => {
         setIsTutorialVisible(false);
-        if (revealStartRef.current === null) revealStartRef.current = performance.now();
+        if (revealRef.current.phase === 'pending') {
+          revealRef.current.phase = 'on';
+          // The click that closed the tutorial has already fired its
+          // pointerdown, so this catches the next one.
+          window.addEventListener('pointerdown', () => {
+            revealRef.current = { phase: 'fading', fadeStart: performance.now() };
+          }, { once: true, capture: true });
+        }
       }} />}
 
       {/* Help Button */}
