@@ -13,6 +13,7 @@ const MENU_ITEMS = [
   'ix_toolbench',
   'ix_progress_plant',
   'ix_frames',
+  'ix_magazines',
 ];
 
 export default function HamburgerMenu() {

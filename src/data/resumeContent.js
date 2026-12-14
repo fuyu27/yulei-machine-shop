@@ -8,7 +8,8 @@ export const LABELS = {
   ix_grocery_getter: "Grocery Getter",
   ix_toolbench: "Dev Skills & Tools",
   ix_progress_plant: "Budding Projects",
-  ix_frames: "Photo Gallery"
+  ix_frames: "Photo Gallery",
+  ix_magazines: "With Friends Magazine"
 };
 
 export const CONTENT = {
@@ -296,6 +297,23 @@ export const CONTENT = {
       "Manufacturing",
       "Mentorship"
     ]
+  },
+
+  ix_magazines: {
+    title: "With Friends Magazine",
+    sections: [
+      {
+        heading: "",
+        intro: "",
+        bullets: []
+      }
+    ],
+    photos: [
+      { src: "/images/OtherMoves/WithFriendsMagazine/0DCD1E19-90E8-4141-9638-2065E2278246_1_105_c.jpeg", caption: "Article: Left Right - With Friends magazine" },
+      { src: "/images/OtherMoves/WithFriendsMagazine/40B559C7-755D-42A2-A22D-595E4DB0FBCD_1_105_c.jpeg", caption: "With Friends - Pipe Dream issue" },
+      { src: "/images/OtherMoves/WithFriendsMagazine/56D7E94B-CADD-4526-9B11-4213B04E9E58_1_105_c.jpeg", caption: "Pipe Dream zine and stickers" }
+    ],
+    chips: []
   },
 
   ix_grocery_getter: {
