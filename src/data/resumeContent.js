@@ -13,7 +13,7 @@ export const LABELS = {
 export const CONTENT = {
   ix_yuleibot: {
     title: "Hi, I'm Yulei (yoo-lay) :)",
-    headshot: "/images/Bio/2025headshot.jpeg",
+    headshot: "/images/Bio/bio_new_headshot.jpg",
     photos: [
       {
         src: "/images/Bio/guitar.png",
@@ -288,6 +288,7 @@ export const CONTENT = {
 
   ix_toolbench: {
     title: "Dev Skills, Tools & Core Competencies",
+    skillGraph: true, // draws the skill graph on the clipboard (SkillGraph.jsx, data in skills.js)
     sections: [
       {
         heading: "Programming Languages",

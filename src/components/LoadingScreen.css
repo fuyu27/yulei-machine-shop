@@ -4,7 +4,8 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: #1e3356;
+  /* same blurred shop wallpaper as the 3D scene; navy shows until it loads */
+  background: #1e3356 url(/images/background/blurred_shop.png) center / cover no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;

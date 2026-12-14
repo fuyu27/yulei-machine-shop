@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { CONTENT } from '../data/resumeContent';
+import SkillGraph from './SkillGraph';
 
 export default function InfoPanel({ onClose, contentKey }) {
   const content = CONTENT[contentKey];
   const [fullscreenImage, setFullscreenImage] = useState(null);
 
   if (!content) return null;
+
 
   // Special handling for resume display
   if (content.isResume) {
@@ -204,8 +206,8 @@ export default function InfoPanel({ onClose, contentKey }) {
           backgroundColor: '#6F4D38',
           borderRadius: '8px',
           padding: '2rem 1.5rem 1.5rem 1.5rem',
-          maxWidth: '700px',
-          width: '90%',
+          maxWidth: content.skillGraph ? '980px' : '700px',
+          width: content.skillGraph ? '94%' : '90%',
           maxHeight: '90vh',
           boxShadow: '0 20px 60px rgba(0, 0, 0, 0.4)',
         }}
@@ -250,7 +252,8 @@ export default function InfoPanel({ onClose, contentKey }) {
         <div style={{
           backgroundColor: '#fffef8',
           borderRadius: '4px',
-          padding: '2.5rem',
+          // the skill graph needs the paper's full width on phones
+          padding: content.skillGraph && window.innerWidth < 700 ? '1.25rem 0.9rem' : '2.5rem',
           maxHeight: '82vh',
           overflowY: 'auto',
           boxShadow: 'inset 0 0 10px rgba(0, 0, 0, 0.05)',
@@ -267,6 +270,9 @@ export default function InfoPanel({ onClose, contentKey }) {
         }}>
           {content.title}
         </h2>
+
+        {/* Skill graph drawn on the paper (ix_toolbench) */}
+        {content.skillGraph && <SkillGraph />}
         
         {/* Headshot image */}
         {content.headshot && (

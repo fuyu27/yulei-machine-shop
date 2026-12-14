@@ -5,6 +5,9 @@ import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader';
 import { LABELS } from '../data/resumeContent';
 import addTitleText from './TitleText';
 
+// Opacity of the navy wash over the background wallpaper (0 = raw photo, 1 = solid navy).
+const BACKGROUND_TINT = 0.55;
+
 function setupScene(mountRef, setLoading) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 1000);
@@ -29,14 +32,43 @@ function setupScene(mountRef, setLoading) {
   const defaultOutlines = [];
   const navigationMeshes = {};
   const outlinePairs = {};
+  // Navy shows until the blurred shop wallpaper loads, then the wallpaper becomes the
+  // background, cropped like CSS background-size: cover so it never stretches.
   const backgroundColor = new THREE.Color(0x233C67);
   scene.background = backgroundColor;
+  new THREE.ImageLoader().load('/images/background/blurred_shop.png', (image) => {
+    // Lay a navy wash over the wallpaper so it reads as one tone with the floor.
+    const canvas = document.createElement('canvas');
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(image, 0, 0);
+    ctx.globalAlpha = BACKGROUND_TINT;
+    ctx.fillStyle = '#233C67';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    const fitCover = () => {
+      const imageAspect = texture.image.width / texture.image.height;
+      const screenAspect = window.innerWidth / window.innerHeight;
+      if (screenAspect > imageAspect) {
+        texture.repeat.set(1, imageAspect / screenAspect);
+        texture.offset.set(0, (1 - texture.repeat.y) / 2);
+      } else {
+        texture.repeat.set(screenAspect / imageAspect, 1);
+        texture.offset.set((1 - texture.repeat.x) / 2, 0);
+      }
+    };
+    fitCover();
+    window.addEventListener('resize', fitCover);
+    scene.userData.disposeBackground = () => window.removeEventListener('resize', fitCover);
+    scene.background = texture;
+  });
 
   const rgbeLoader = new RGBELoader();
   rgbeLoader.load('https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/studio_small_09_1k.hdr', (texture) => {
     texture.mapping = THREE.EquirectangularReflectionMapping;
     scene.environment = texture;
-    scene.background = backgroundColor;
   });
 
   // Setup DRACO loader for compressed GLB files

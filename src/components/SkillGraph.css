@@ -1,0 +1,169 @@
+/* Skill graph drawn on the clipboard paper (#fffef8). Matches InfoPanel: navy #233C67
+   pills like the chips, slate text, #e2e8f0 rules. */
+.sg {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+.sg-hint {
+  color: #475569;
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+.sg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.sg-chip {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  color: #334155;
+  cursor: pointer;
+}
+.sg-chip i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.sg-chip.off {
+  opacity: 0.4;
+}
+
+.sg-graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.5rem;
+}
+.sg-node {
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.sg-node.dim {
+  opacity: 0.15;
+}
+.sg-item rect {
+  fill: #233C67;
+}
+.sg-item.sel rect {
+  stroke: #f87171;
+  stroke-width: 3;
+}
+.sg-skill.sel circle {
+  stroke: #233C67;
+  stroke-width: 3;
+}
+.sg-t-item {
+  font: 600 15px Poppins, 'Segoe UI', sans-serif;
+  fill: #ffffff;
+}
+.sg-t-hub {
+  font: 700 15px Poppins, 'Segoe UI', sans-serif;
+  paint-order: stroke;
+  stroke: #fffef8;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.sg-t-skill {
+  font: 500 13px Poppins, 'Segoe UI', sans-serif;
+  fill: #475569;
+  paint-order: stroke;
+  stroke: #fffef8;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.sg-t-skill.strong {
+  font-weight: 600;
+  fill: #1e293b;
+}
+
+.sg-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+.sg-legend span {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.sg-legend i {
+  display: inline-block;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.sg-detail {
+  margin-top: 0.9rem;
+  padding: 0.9rem 1rem;
+  background: #ffffff;
+  border: 1px solid #e8e5d8;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.sg-detail h4 {
+  color: #233C67;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+.sg-detail h4 span {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #64748b;
+  margin-left: 0.5rem;
+}
+.sg-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.sg-tags button {
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  cursor: pointer;
+}
+.sg-note {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+/* Phones: the graph takes almost the whole clipboard and starts zoomed in. */
+.sg-zoomhint {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 0.6rem;
+}
+.sg-graph.sg-mobile {
+  height: 68vh;
+  border: 1px solid #e8e5d8;
+  border-radius: 8px;
+  background: #ffffff;
+  margin-top: 0.4rem;
+}
+.sg-graph.zoomed {
+  touch-action: none;
+  cursor: grab;
+}
+@media (max-width: 700px) {
+  .sg-chip { font-size: 0.72rem; padding: 0.2rem 0.6rem; }
+  .sg-hint { display: none; }
+  .sg-legend { display: none; }
+}
