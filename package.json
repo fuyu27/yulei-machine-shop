@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
+    "d3-force": "^3.0.1",
     "framer-motion": "^11.0.0",
     "ldrs": "^1.0.1",
     "react": "^18.2.0",
