@@ -22,6 +22,7 @@ import { SHELF_GROUP_KEY, SHELF_ITEM_KEYS, resolveShelfInteraction } from './she
 import { REVEAL_STRENGTH } from './PostProcessing';
 
 // hotspots the post-tutorial glow highlights (plus the shelf's items)
+const EGG_HINT_SECONDS = 4;
 const PROFESSIONAL_KEYS = ['ix_yuleibot', 'ix_resume', 'ix_shelf', 'ix_toolbench'];
 
 const CAMERA_PAN_DURATION = 900; // ms
@@ -160,6 +161,17 @@ function ModelViewer() {
       }
     };
 
+    // Clicking an unfound easter egg's hint in the menu makes that egg pulse
+    // in the room (a 'hintEasterEgg' window event with the egg's hotspot key).
+    let eggHint = null;
+    const onHintEgg = (event) => {
+      const meshes = navigationMeshes[event.detail];
+      if (!meshes?.length) return;
+      if (shelfFocusedRef.current) returnCameraRef.current();
+      eggHint = { meshes, start: performance.now() };
+    };
+    window.addEventListener('hintEasterEgg', onHintEgg);
+
     const animate = () => {
       requestAnimationFrame(animate);
       stepCameraTween(cameraTweenRef, camera, controls);
@@ -183,6 +195,16 @@ function ModelViewer() {
           revealPass.edgeStrength = REVEAL_STRENGTH * fade;
         } else {
           reveal.phase = 'done';
+          revealPass.selectedObjects = [];
+        }
+      } else if (eggHint) {
+        // an easter egg hint from the menu: pulse that egg's outline a few times
+        const t = (performance.now() - eggHint.start) / 1000;
+        if (t < EGG_HINT_SECONDS) {
+          revealPass.selectedObjects = eggHint.meshes;
+          revealPass.edgeStrength = REVEAL_STRENGTH * (0.55 + 0.45 * Math.sin(t * Math.PI * 2));
+        } else {
+          eggHint = null;
           revealPass.selectedObjects = [];
         }
       }
@@ -346,6 +368,7 @@ function ModelViewer() {
       window.removeEventListener('openContactForm', handleOpenContactForm);
       window.removeEventListener('openInfoPanel', handleOpenInfoPanel);
       window.removeEventListener('focusShelf', focusShelf);
+      window.removeEventListener('hintEasterEgg', onHintEgg);
       scene.userData.disposeBackground?.();
     };
   }, []);

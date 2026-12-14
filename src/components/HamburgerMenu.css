@@ -206,13 +206,18 @@
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
 }
 
+.menu-egg {
+  cursor: pointer;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.menu-egg:hover {
+  color: #ffe07a;
+  transform: translateX(4px);
+}
+
 .menu-egg.is-found {
   font-style: normal;
   font-weight: 600;
   color: #ffffff;
-  cursor: pointer;
-}
-
-.menu-egg.is-found:hover {
-  text-decoration: underline;
 }

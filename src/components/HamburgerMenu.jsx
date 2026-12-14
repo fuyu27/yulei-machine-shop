@@ -84,7 +84,8 @@ export default function HamburgerMenu() {
             ))}
             <div className="menu-divider" />
             <div className="menu-section-label">Just for fun</div>
-            {/* easter egg key: hints until found, then the name (click to replay) */}
+            {/* easter egg key: hints until found (click one to make that egg glow in
+                the room), then the name (click to replay) */}
             <button className="menu-item" onClick={() => setShowEggs((v) => !v)} aria-expanded={showEggs}>
               Easter Eggs <span className="menu-egg-count">{found.length}/{EASTER_EGGS.length} found</span>
             </button>
@@ -102,7 +103,16 @@ export default function HamburgerMenu() {
                           {egg.name}
                         </button>
                       ) : (
-                        <span className="menu-egg">??? · {egg.hint}</span>
+                        <button
+                          className="menu-egg"
+                          title="Show me where"
+                          onClick={() => {
+                            setIsOpen(false);
+                            window.dispatchEvent(new CustomEvent('hintEasterEgg', { detail: egg.key }));
+                          }}
+                        >
+                          ??? · {egg.hint}
+                        </button>
                       )}
                     </li>
                   );
