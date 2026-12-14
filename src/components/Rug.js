@@ -2,8 +2,8 @@ import * as THREE from 'three';
 
 // Round lime-green rug on the floor between the laptop and the humanoid.
 // The pattern is painted on a canvas, so there's no image file to load.
-const RUG_CENTER = [1.65, 1.85]; // room x, z (meters)
-const RUG_RADIUS = 0.85;
+const RUG_CENTER = [1.55, 1.55]; // room x, z (meters)
+const RUG_RADIUS = 1.125;
 const FLOOR_Y = 0.1524; // top of the room's floor slab
 const RUG_THICKNESS = 0.003;
 
