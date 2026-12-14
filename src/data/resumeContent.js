@@ -13,7 +13,7 @@ export const LABELS = {
 export const CONTENT = {
   ix_yuleibot: {
     title: "Hi, I'm Yulei (yoo-lay) :)",
-    headshot: "/images/Bio/2025headshot.jpeg",
+    headshot: "/images/Bio/bio_new_headshot.jpg",
     photos: [
       {
         src: "/images/Bio/guitar.png",
