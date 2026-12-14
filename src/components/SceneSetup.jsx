@@ -5,6 +5,7 @@ import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader';
 import { LABELS } from '../data/resumeContent';
 import addRug from './Rug';
 import applyFloorPlanks from './FloorPlanks';
+import addLanternLamp from './LanternLamp';
 import addTitleText from './TitleText';
 
 // Opacity of the navy wash over the background wallpaper (0 = raw photo, 1 = solid navy).
@@ -194,6 +195,7 @@ function setupScene(mountRef, setLoading) {
 
   addTitleText(scene, camera);
   addRug(scene);
+  addLanternLamp(scene);
 
   const ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
   scene.add(ambientLight);
