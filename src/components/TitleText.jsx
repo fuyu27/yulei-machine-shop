@@ -13,13 +13,16 @@ const LINE_GAP = 0.11;
 
 // Where the title sits in the *initial* view, in normalized device coords
 // (-1..1). The group is billboarded to the starting camera, so on load it
-// reads as flat 2D text pinned to the lower-left of the screen; orbiting
-// then reveals it as extruded 3D text floating in space.
-const TITLE_NDC_X = -0.9; // left edge of the text block
-const TITLE_NDC_Y = -0.55; // bottom edge of the text block
-const TITLE_DISTANCE = 7; // desired world units in front of the initial camera
-// The title must stay above the floor plane (y = 0) or the Reflector hides
-// it; its distance is automatically capped to keep its bottom edge above this.
+// reads as flat 2D text pinned to the lower-right of the screen, just right
+// of the room; orbiting then reveals it as extruded 3D text floating in space.
+// On desktop the room spans roughly x -0.33..0.35 of the starting view, so the
+// text (about 0.4 wide) sits clear of it.
+const isNarrow = () => window.innerWidth <= 768;
+const TITLE_NDC_X = () => (isNarrow() ? 0.95 : 0.85); // right edge of the text block
+const TITLE_NDC_Y = () => (isNarrow() ? -0.8 : -0.3); // bottom edge of the text block
+const TITLE_DISTANCE = 6; // world units in front of the initial camera, about the room's depth
+// Keep the text's bottom edge above the floor slab's underside (y = 0); its
+// distance is automatically capped to keep it above this.
 const TITLE_FLOOR_MARGIN = 0.1;
 
 function makeTextMesh(text, size, font, material) {
@@ -33,11 +36,11 @@ function makeTextMesh(text, size, font, material) {
     bevelSize: size * 0.02,
     bevelSegments: 2,
   });
-  // Left-align: shift so the line's left edge and baseline sit at the
+  // Right-align: shift so the line's right edge and baseline sit at the
   // group's local origin (x=0, y=0), centered in depth.
   geometry.computeBoundingBox();
   const bb = geometry.boundingBox;
-  geometry.translate(-bb.min.x, -bb.min.y, -(bb.min.z + bb.max.z) / 2);
+  geometry.translate(-bb.max.x, -bb.min.y, -(bb.min.z + bb.max.z) / 2);
   return new THREE.Mesh(geometry, material);
 }
 
@@ -52,7 +55,7 @@ function addTitleText(scene, camera) {
 
   const group = new THREE.Group();
 
-  // Stack bottom-up; every line shares the group's left edge (local x = 0).
+  // Stack bottom-up; every line shares the group's right edge (local x = 0).
   let baseline = 0;
   [...LINES].reverse().forEach(({ text, size }) => {
     const mesh = makeTextMesh(text, size, font, material);
@@ -65,7 +68,7 @@ function addTitleText(scene, camera) {
   camera.updateMatrixWorld();
   group.quaternion.copy(camera.quaternion);
 
-  // Anchor the group's lower-left corner at the requested NDC point of the
+  // Anchor the group's lower-right corner at the requested NDC point of the
   // initial view, TITLE_DISTANCE units out along the view direction.
   const forward = camera.getWorldDirection(new THREE.Vector3());
   const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
@@ -75,8 +78,8 @@ function addTitleText(scene, camera) {
   // (the NDC offsets scale linearly with distance, so this is constant).
   const tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   const anchorDir = forward.clone()
-    .addScaledVector(right, TITLE_NDC_X * tanHalf * camera.aspect)
-    .addScaledVector(up, TITLE_NDC_Y * tanHalf);
+    .addScaledVector(right, TITLE_NDC_X() * tanHalf * camera.aspect)
+    .addScaledVector(up, TITLE_NDC_Y() * tanHalf);
 
   // Cap the distance so the text's bottom edge never dips below the floor.
   let distance = TITLE_DISTANCE;
