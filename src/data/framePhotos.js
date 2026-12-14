@@ -6,9 +6,9 @@
 // side, so the room doesn't download full-size photos). Each photo is cropped
 // to fill its frame.
 //
-// Left wall frames still empty (free for album covers):
-//   tall  [0.864, 1.651]  [1.702, 1.727]  [1.550, 1.778]
-//   wide  [1.601, 1.499]
+// Left wall frames without a photo here are hidden; the left wall photos are
+// then re-hung in the rows of LEFT_WALL_LAYOUT below (so `at` for the left
+// wall is only how a photo finds its frame in the original model).
 
 const FRAME_PHOTOS = {
   left: [
@@ -34,6 +34,43 @@ const FRAME_PHOTOS = {
     { at: [2.407, 1.601], src: '/images/frames/grocery_getter.jpg' },
     { at: [2.687, 1.448], src: '/images/frames/frc_prototype_testing.jpg' },
     { at: [2.547, 1.867], src: '/images/frames/first_ever_robot.jpg' },
+  ],
+};
+
+// How the left wall photos are hung: rows of photos (by src, left to right as
+// seen from inside the room), each row centered on centerZ along the wall at
+// height y (meters), with about `gap` meters between neighbouring frames.
+// `jitter` (meters) nudges each frame up/down and spacing a little so the
+// wall looks hung by hand rather than ruler-straight.
+export const LEFT_WALL_LAYOUT = {
+  centerZ: 1.6,
+  gap: 0.07,
+  jitter: 0.04,
+  rows: [
+    {
+      y: 1.95,
+      photos: [
+        '/images/frames/gross_fish.jpg',
+        '/images/frames/headshot_2025.jpg',
+        '/images/frames/lab_couch.jpg',
+        '/images/frames/ar_desk.jpg',
+        '/images/frames/with_friends_zine_1.jpg',
+        '/images/frames/frc_captains.jpg',
+        '/images/frames/fish_bowl.jpg',
+      ],
+    },
+    {
+      y: 1.6,
+      photos: [
+        '/images/frames/with_friends_zine_2.jpg',
+        '/images/frames/winnie_yao.jpg',
+        '/images/frames/with_friends_essay.jpg',
+        '/images/frames/food.jpg',
+        '/images/frames/pied_piper.jpg',
+        '/images/frames/goofy_ar_activity.jpg',
+        '/images/frames/goofy_ar.jpg',
+      ],
+    },
   ],
 };
 
