@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import './TutorialOverlay.css';
 
-// Touch-first devices (phones, tablets) get a single pinch-and-pan hint
-// instead of the mouse/trackpad cheat sheet.
+// Touch-first devices (phones, tablets) get a short emoji hint (one finger
+// rotates, two fingers pan and zoom) instead of the mouse/trackpad cheat sheet.
 const TOUCH_QUERY = '(hover: none) and (pointer: coarse)';
 
 function useIsTouch() {
@@ -43,8 +43,16 @@ const TutorialOverlay = ({ isVisible, onDismiss }) => {
           >
             {isTouch ? (
               <div className="tutorial-touch">
-                <span className="pinch-emoji" role="img" aria-label="Pinching hand">🤏</span>
-                <p className="tutorial-touch-text">Pinch and pan to navigate</p>
+                <div className="touch-row">
+                  <span className="touch-emoji rotate-emoji" role="img" aria-label="One finger">☝️</span>
+                  <span className="touch-arrow" aria-hidden="true">🔄</span>
+                  <p className="tutorial-touch-text">One finger to rotate</p>
+                </div>
+                <div className="touch-row">
+                  <span className="touch-emoji pan-emoji" role="img" aria-label="Two fingers">✌️</span>
+                  <span className="touch-arrow" aria-hidden="true">↔️ 🔍</span>
+                  <p className="tutorial-touch-text">Two fingers to pan &amp; zoom</p>
+                </div>
               </div>
             ) : (
             <div className="tutorial-sections">
