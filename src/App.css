@@ -121,3 +121,31 @@ canvas {
     height: 44px;
   }
 }
+
+/* first hint, pinned under the room's front corner (positioned by ModelViewer) */
+.scene-hint {
+  position: fixed;
+  z-index: 1000;
+  transform: translateX(-50%);
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #233C67;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.scene-hint.is-gone {
+  opacity: 0;
+}
+
+@media (max-width: 768px) {
+  .scene-hint {
+    font-size: 0.8rem;
+    padding: 7px 12px;
+  }
+}

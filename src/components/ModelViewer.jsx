@@ -15,7 +15,7 @@ import ContactForm from './ContactForm';
 import SocialButtons from './SocialButtons';
 import MusicPlayer from './MusicPlayer';
 import { RECORD_KEYS } from '../data/nowPlaying';
-import { markEggFound } from '../data/easterEggs';
+import { markEggFound, isEasterEgg, isEggFound } from '../data/easterEggs';
 import LicenseBadge from './LicenseBadge';
 import { LABELS } from '../data/resumeContent';
 import { SHELF_GROUP_KEY, SHELF_ITEM_KEYS, resolveShelfInteraction } from './shelfInteraction';
@@ -23,6 +23,9 @@ import { REVEAL_STRENGTH } from './PostProcessing';
 
 // hotspots the post-tutorial glow highlights (plus the shelf's items)
 const EGG_HINT_SECONDS = 4;
+const HOVER_STRENGTH = 4;
+const EGG_HOVER_STRENGTH = 1.8;
+const ROOM_FRONT_CORNER = 2.921; // x and z of the floor's front corner (meters)
 const PROFESSIONAL_KEYS = ['ix_yuleibot', 'ix_resume', 'ix_shelf', 'ix_toolbench'];
 
 const CAMERA_PAN_DURATION = 900; // ms
@@ -126,8 +129,11 @@ function ModelViewer() {
   const [panelContent, setPanelContent] = useState('');
   // the "hover slowly" hint fades away once the visitor first clicks into the scene
   const [hintGone, setHintGone] = useState(false);
+  const hintRef = useRef(null);
   // first time the shelf view opens, explain how to get back out
   const [shelfTip, setShelfTip] = useState(false);
+  // mirrors shelfFocusedRef for rendering (the home button hides in the shelf view)
+  const [inShelfView, setInShelfView] = useState(false);
   const [loading, setLoading] = useState(true);
   const [hoverLabel, setHoverLabel] = useState(null);
   const [isContactFormOpen, setIsContactFormOpen] = useState(false);
@@ -159,6 +165,8 @@ function ModelViewer() {
         const origin = originalCameraStateRef.current;
         originalCameraStateRef.current = null;
         shelfFocusedRef.current = false;
+      setInShelfView(false);
+        setInShelfView(false);
         startCameraTween(cameraTweenRef, camera, controls, origin.position, origin.target, CAMERA_PAN_DURATION, () => {
           controls.enabled = true;
         });
@@ -189,12 +197,15 @@ function ModelViewer() {
     };
     window.addEventListener('hintEasterEgg', onHintEgg);
 
+    const hintAnchor = new THREE.Vector3();
     const animate = () => {
       requestAnimationFrame(animate);
       stepCameraTween(cameraTweenRef, camera, controls);
       controls.update();
       raycaster.current.setFromCamera(mouse.current, camera);
       applyOutlineEffect(raycaster, outlinePairs, outlinePass, navigationMeshes, hoveredMesh, outlinedMeshes, defaultOutlines, shelfFocusedRef);
+      // easter eggs get a dimmer hover glow than the career stuff
+      outlinePass.edgeStrength = isEasterEgg(hoveredMesh.current?.userData?.interactiveName) ? EGG_HOVER_STRENGTH : HOVER_STRENGTH;
       // Once zoomed in on the shelf, every item glows; the hovered one gets
       // the regular bright outline instead.
       invitePass.selectedObjects = shelfFocusedRef.current
@@ -232,6 +243,12 @@ function ModelViewer() {
           revealPass.selectedObjects = [];
         }
       }
+      // keep the first hint pinned under the room's front corner
+      if (hintRef.current) {
+        hintAnchor.set(ROOM_FRONT_CORNER, 0, ROOM_FRONT_CORNER).project(camera);
+        hintRef.current.style.left = `${(hintAnchor.x + 1) / 2 * window.innerWidth}px`;
+        hintRef.current.style.top = `${(1 - hintAnchor.y) / 2 * window.innerHeight + (window.innerWidth <= 768 ? 110 : 18)}px`;
+      }
       composer.render();
     };
     animate();
@@ -252,8 +269,11 @@ function ModelViewer() {
         const rawName = hoveredMesh.current.userData?.interactiveName || hoveredMesh.current.name;
         const effectiveName = resolveShelfInteraction(rawName, shelfFocusedRef.current);
         if (effectiveName && LABELS[effectiveName]) {
+          // easter eggs stay a mystery (a faint ???) until they've been found
+          const hidden = isEasterEgg(effectiveName) && !isEggFound(effectiveName);
           setHoverLabel({
-            text: LABELS[effectiveName],
+            text: hidden ? '???' : LABELS[effectiveName],
+            muted: hidden,
             x: event.clientX,
             y: event.clientY
           });
@@ -316,6 +336,7 @@ function ModelViewer() {
       startCameraTween(cameraTweenRef, camera, controls, position, target, CAMERA_PAN_DURATION, () => {
         controls.enabled = true;
         shelfFocusedRef.current = true;
+        setInShelfView(true);
         let seen = false;
         try { seen = localStorage.getItem('shelfTipSeen') === '1'; } catch { /* private mode */ }
         if (!seen) {
@@ -407,28 +428,17 @@ function ModelViewer() {
           Click anywhere (but on a glowing project) to exit!
         </div>
       )}
+      {/* First hint, pinned just below the front corner of the room; fades
+          away on the first click into the scene. */}
       {!loading && (
-        <div style={{
-          position: 'fixed',
-          top: '20px',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          zIndex: 1000,
-          textAlign: 'center',
-          pointerEvents: 'none',
-          opacity: hintGone ? 0 : 1,
-          transition: 'opacity 0.6s ease',
-        }}>
-          <p style={{
-            fontSize: 'clamp(0.75rem, 1.5vw, 1rem)',
-            fontWeight: '400',
-            color: '#ffffffcc',
-            textShadow: '0 2px 6px rgba(0, 0, 0, 0.3)',
-            margin: 0,
-            letterSpacing: '0.01em',
-          }}>
-            Hover slowly to find interactive elements!
-          </p>
+        <div
+          ref={hintRef}
+          className={`scene-hint${hintGone ? ' is-gone' : ''}`}
+          aria-hidden={hintGone}
+        >
+          {window.matchMedia('(hover: none)').matches
+            ? 'Tap around to find interactive elements!'
+            : 'Hover slowly to find interactive elements!'}
         </div>
       )}
       {isPanelOpen && (
@@ -443,7 +453,7 @@ function ModelViewer() {
         />
       )}
       {isContactFormOpen && <ContactForm onClose={() => setIsContactFormOpen(false)} />}
-      {hoverLabel && <HoverLabel text={hoverLabel.text} x={hoverLabel.x} y={hoverLabel.y} />}
+      {hoverLabel && <HoverLabel text={hoverLabel.text} muted={hoverLabel.muted} x={hoverLabel.x} y={hoverLabel.y} />}
       {!loading && <SocialButtons />}
       {!loading && <MusicPlayer />}
       {!loading && <LicenseBadge />}
@@ -454,8 +464,9 @@ function ModelViewer() {
         }
       }} />}
 
-      {/* Home button: back to the starting view */}
-      {!loading && (
+      {/* Home button: back to the starting view. Pinned bottom-left while
+          exploring; hidden while a panel or the shelf view is open. */}
+      {!loading && !isPanelOpen && !isContactFormOpen && !inShelfView && (
         <button
           className="faq-button home-button"
           onClick={() => window.dispatchEvent(new CustomEvent('goHome'))}
