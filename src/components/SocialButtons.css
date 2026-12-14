@@ -1,6 +1,6 @@
 .social-buttons-container {
   position: fixed;
-  bottom: 30px;
+  bottom: 50px; /* room for the license line underneath */
   right: 30px;
   display: flex;
   align-items: center;
@@ -100,7 +100,7 @@
 /* Mobile responsive */
 @media (max-width: 768px) {
   .social-buttons-container {
-    bottom: 20px;
+    bottom: 38px;
     right: 20px;
     gap: 12px;
   }
