@@ -1,7 +1,7 @@
-// Records on the wall. The one marked playOnLoad starts as soon as the
-// browser allows sound (right away, or on the visitor's first click or key
-// press) and brings up the little music player next to the help button.
-// Clicking a record plays it and brings the player back if it was closed.
+// Records on the wall, an easter egg: nothing plays on load. Clicking a
+// record brings up the little music player next to the help button and plays
+// it. (Add `playOnLoad: true` to a record to start it on the visitor's first
+// click instead.)
 //   key        hotspot name of the record in the room
 //   wall/at    which wall and where: 'back' -> [x, y], 'left' -> [z, y] (meters)
 //   previewSrc Apple's 30-second preview clip of the track, from the iTunes
@@ -13,7 +13,6 @@ const RECORDS = [
     key: 'ix_record_puddles',
     title: 'Puddles (Zero 7 Remix)',
     artist: 'Not For Radio',
-    playOnLoad: true,
     wall: 'back',
     at: [0.42, 1.66],
     labelColor: '#E4572E',
