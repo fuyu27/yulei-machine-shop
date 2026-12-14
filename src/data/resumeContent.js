@@ -33,7 +33,7 @@ export const CONTENT = {
       },
       {
         src: "/images/Bio/gross_fish.jpeg",
-        caption: ""
+        caption: "Fishhh"
       }
     ],
     sections: [
@@ -353,7 +353,7 @@ export const CONTENT = {
       }
     ],
     photos: [
-      { src: "/images/first_ever_robot.jpeg", caption: "" }
+      { src: "/images/first_ever_robot.jpeg", caption: "Romba!" }
     ],
     chips: ["VEX", "PLTW", "Autonomous", "Bumper sensors"]
   },
@@ -438,7 +438,7 @@ export const CONTENT = {
     photos: [
       { src: "/images/GroceryGetter/CAD_walkthrough.jpeg", caption: "CAD Walkthrough" },
       { src: "/images/GroceryGetter/four_bar.jpeg", caption: "Four-Bar" },
-      { src: "/images/GroceryGetter/hardly_working.jpeg", caption: "Hardly Working" },
+      { src: "/images/GroceryGetter/hardly_working.jpeg", caption: "or Hardly Working" },
       { src: "/images/GroceryGetter/devious_lick.jpeg", caption: "Devious Lick" },
       { src: "/images/GroceryGetter/clanker.jpeg", caption: "Clanker" },
       { src: "/images/GroceryGetter/pizzabot.jpeg", caption: "Pizzabot" }
