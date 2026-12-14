@@ -5,7 +5,7 @@ import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass';
 import { GammaCorrectionShader } from 'three/examples/jsm/shaders/GammaCorrectionShader';
 import { OutlinePass } from 'three/examples/jsm/postprocessing/OutlinePass';
 
-export const REVEAL_STRENGTH = 6;
+export const REVEAL_STRENGTH = 4;
 
 function applyPostProcessing(renderer, scene, camera, outlinedMeshes) {
   const composer = new EffectComposer(renderer);
@@ -30,8 +30,8 @@ function applyPostProcessing(renderer, scene, camera, outlinedMeshes) {
     new THREE.Vector2(window.innerWidth, window.innerHeight), scene, camera);
   revealPass.selectedObjects = [];
   revealPass.edgeStrength = REVEAL_STRENGTH;
-  revealPass.edgeGlow = 2.5;
-  revealPass.edgeThickness = 6;
+  revealPass.edgeGlow = 1.5;
+  revealPass.edgeThickness = 3.5;
   revealPass.visibleEdgeColor.set('#ffffff');
   revealPass.hiddenEdgeColor.set('#ffffff');
   composer.addPass(revealPass);
