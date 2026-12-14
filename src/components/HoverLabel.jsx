@@ -1,6 +1,7 @@
 import React from 'react';
 
-export default function HoverLabel({ text, x, y }) {
+// muted: a faint label (used for undiscovered easter eggs)
+export default function HoverLabel({ text, x, y, muted = false }) {
   return (
     <div
       style={{
@@ -17,7 +18,8 @@ export default function HoverLabel({ text, x, y }) {
         zIndex: 9000,
         boxShadow: '0 4px 12px rgba(255, 255, 255, 0.3)',
         border: '2px solid #ffffff',
-        whiteSpace: 'nowrap'
+        whiteSpace: 'nowrap',
+        opacity: muted ? 0.55 : 1,
       }}
     >
       {text}

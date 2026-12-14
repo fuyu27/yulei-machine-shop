@@ -2,7 +2,7 @@ import RECORDS from './nowPlaying';
 
 // The easter egg key in the hamburger menu. Each egg is something hidden in
 // the room that isn't in the menu. Until a visitor finds it, the key shows
-// only the hint; once found (remembered in this browser), it shows the name
+// only the hint; once found (until the page is reloaded), it shows the name
 // and clicking it replays the egg.
 //   key     the hotspot name that counts as finding it
 //   name    shown once found
@@ -23,23 +23,17 @@ const EASTER_EGGS = [
   { key: 'ix_frames', name: 'Photo Gallery', hint: 'The walls have memories', replay: openPanel('ix_frames') },
 ];
 
-const STORAGE_KEY = 'easterEggsFound';
+// Found eggs last until the page is reloaded (kept in memory only).
+const found = new Set();
 
-export function getFoundEggs() {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-  } catch {
-    return [];
-  }
-}
+export const isEasterEgg = (key) => EASTER_EGGS.some((egg) => egg.key === key);
+export const isEggFound = (key) => found.has(key);
+export const getFoundEggs = () => [...found];
 
 // Call when a visitor triggers an egg in the room.
 export function markEggFound(key) {
-  if (!EASTER_EGGS.some((egg) => egg.key === key)) return;
-  const found = getFoundEggs();
-  if (found.includes(key)) return;
-  found.push(key);
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(found)); } catch { /* private mode */ }
+  if (!isEasterEgg(key) || found.has(key)) return;
+  found.add(key);
   window.dispatchEvent(new CustomEvent('easterEggFound', { detail: key }));
 }
 
