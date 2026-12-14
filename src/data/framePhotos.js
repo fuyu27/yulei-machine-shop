@@ -8,6 +8,7 @@
 //
 // Left wall frames still empty (free for album covers):
 //   tall  [0.864, 1.651]  [1.702, 1.727]  [1.550, 1.778]
+//   wide  [1.601, 1.499]
 
 const FRAME_PHOTOS = {
   left: [
@@ -15,7 +16,6 @@ const FRAME_PHOTOS = {
     { at: [1.067, 1.651], src: '/images/frames/headshot_2025.jpg' },
     { at: [1.207, 1.321], src: '/images/frames/with_friends_zine_1.jpg' },
     { at: [1.016, 1.372], src: '/images/frames/winnie_yao.jpg' },
-    { at: [1.601, 1.499], src: '/images/frames/guitar.jpg' },
     { at: [1.905, 1.727], src: '/images/frames/food.jpg' },
     { at: [2.045, 1.397], src: '/images/frames/with_friends_zine_2.jpg' },
     { at: [1.855, 1.448], src: '/images/frames/goofy_ar_activity.jpg' },

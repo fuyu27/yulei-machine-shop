@@ -17,10 +17,6 @@ export const CONTENT = {
     headshot: "/images/Bio/bio_new_headshot.jpg",
     photos: [
       {
-        src: "/images/OtherMoves/Other/larp.jpeg",
-        caption: "Kilby Girl - No Video Attached (sry)"
-      },
-      {
         src: "/images/Bio/WinnieYao.jpeg",
         caption: "Ft. Winnie Yao"
       },
@@ -417,12 +413,11 @@ export const CONTENT = {
     photos: [
       // Bio
       { src: "/images/Bio/2025headshot.jpeg", caption: "2025 Headshot" },
-      { src: "/images/OtherMoves/Other/larp.jpeg", caption: "Kilby Girl - No Video Included" },
       { src: "/images/Bio/bio_new.png", caption: "Bums on the Couch" },
       { src: "/images/Bio/WinnieYao.jpeg", caption: "Ft. Winnie Yao" },
       { src: "/images/OtherMoves/Other/gatekeepin_this_spot.jpeg", caption: "Yum..." },
-      { src: "/images/Bio/gross_fish.jpeg", caption: "" },
-      { src: "/images/OtherMoves/Other/beloved_fish_bowl.jpeg", caption: "" },
+      { src: "/images/Bio/gross_fish.jpeg", caption: "Fish Whisperah" },
+      { src: "/images/OtherMoves/Other/beloved_fish_bowl.jpeg", caption: "Beloved Fish Bowl" },
       { src: "/images/umich_pied_piper.png", caption: "" },
       { src: "/images/first_ever_robot.jpeg", caption: "" },
       // With Friends magazine
