@@ -392,6 +392,7 @@ export const CONTENT = {
       // Bio
       { src: "/images/Bio/2025headshot.jpeg", caption: "2025 Headshot" },
       { src: "/images/Bio/guitar.png", caption: "Kilby Girl - No Video Included" },
+      { src: "/images/Bio/bio_new.png", caption: "Couch Crew at the Lab" },
       // FRC 3322
       { src: "/images/FRC3322/cover_img.jpg", caption: "FRC 3322" },
       { src: "/images/FRC3322/captains.jpeg", caption: "Team Captains" },
@@ -417,6 +418,9 @@ export const CONTENT = {
       // AR
       { src: "/images/AR/goofy_AR_activity.JPG", caption: "AR Activity" },
       { src: "/images/AR/goofy_ar.JPG", caption: "Goofing Around in AR" },
+      { src: "/images/AR/AR_Activity.png", caption: "AR Activity Setup" },
+      // HSR
+      { src: "/images/HSR/HSR_BRG.png", caption: "Toyota HSR (Human Support Robot)" },
       // Portfolio / this site
       { src: "/images/Portfolio/updated_model_blender_final_render.png", caption: "Machine Shop - Final Render" },
       { src: "/images/Portfolio/fusion_prototype.png", caption: "Fusion Prototype" },
