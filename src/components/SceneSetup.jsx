@@ -53,7 +53,7 @@ const WINDOW_OUTSIDE_OPACITY = 0.45;
 
 // The photo frames on the left wall sit a bit close to the corner (and the
 // record hung there), so slide them toward the front of the room.
-const LEFT_WALL_FRAMES_SHIFT_Z = 0.3; // meters
+const LEFT_WALL_FRAMES_SHIFT_Z = 0.2; // meters
 
 function shiftLeftWallFrames(root) {
   const frames = root.getObjectByName('ix_frames');
