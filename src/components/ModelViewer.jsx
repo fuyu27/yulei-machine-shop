@@ -84,7 +84,14 @@ function computeGroupBounds(meshes) {
 const SHELF_FRONT_DIRECTION = new THREE.Vector3(1, 0, 0);
 // How far back from the shelf the camera stops, as a multiple of the shelf's
 // largest dimension. Smaller = tighter zoom.
-const SHELF_ZOOM_FACTOR = 1.0;
+const SHELF_ZOOM_FACTOR = 1.2;
+// On narrow screens, back off until the shelf's width fits with this much
+// room to spare (1 = edge to edge).
+const SHELF_WIDTH_MARGIN = 1.1;
+// How far above the shelf's center the shelf-view camera sits, as a downward
+// viewing angle (degrees). 0 = level with the shelf's center; higher looks
+// down over anything on the floor in front of it.
+const SHELF_VIEW_PITCH_DEG = 22;
 // Shelf view camera raise and aim drop (meters), tilting the view down so the
 // floor in front of the shelf (where Grocery Getter sits) is in frame.
 const SHELF_VIEW_RAISE = 0.085;
@@ -96,15 +103,26 @@ function getShelfFrontNormal() {
 }
 
 // Frames the whole shelf front-on, standing off far enough to fit its
-// largest dimension in view with a little margin.
-function getShelfCameraTarget(shelfBounds, frontNormal) {
+// largest dimension in view with a little margin, and on narrow (portrait)
+// screens far enough back that the shelf's full width fits across the screen.
+function getShelfCameraTarget(shelfBounds, frontNormal, camera) {
   const { center, size } = shelfBounds;
   const direction = frontNormal || SHELF_FRONT_DIRECTION;
 
   const maxDim = Math.max(size.x, size.y, size.z) || 1;
-  const distance = maxDim * SHELF_ZOOM_FACTOR;
-  const position = center.clone().add(direction.clone().multiplyScalar(distance));
-  position.y = center.y + size.y * 0.2; // slightly above center, mild downward tilt
+  // shelf width = its extent across the view (perpendicular to the front normal)
+  const width = Math.abs(direction.x) > Math.abs(direction.z) ? size.z : size.x;
+  const depth = Math.abs(direction.x) > Math.abs(direction.z) ? size.x : size.z;
+  const halfHFov = Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * camera.aspect);
+  const fitWidth = (width / 2) * SHELF_WIDTH_MARGIN / Math.tan(halfHFov) + depth / 2;
+  const distance = Math.max(maxDim * SHELF_ZOOM_FACTOR, fitWidth);
+  // Come in from above, looking down at the shelf at SHELF_VIEW_PITCH_DEG,
+  // keeping the same distance from its center.
+  const pitch = THREE.MathUtils.degToRad(SHELF_VIEW_PITCH_DEG);
+  const offset = direction.clone().setY(0).normalize().multiplyScalar(Math.cos(pitch))
+    .add(new THREE.Vector3(0, Math.sin(pitch), 0))
+    .multiplyScalar(distance);
+  const position = center.clone().add(offset);
 
   return { position, target: center.clone() };
 }
@@ -327,7 +345,7 @@ function ModelViewer() {
       }
 
       const frontNormal = getShelfFrontNormal();
-      const { position, target } = getShelfCameraTarget(shelfBounds, frontNormal);
+      const { position, target } = getShelfCameraTarget(shelfBounds, frontNormal, camera);
       // Look a little further down so Grocery Getter on the floor is
       // fully in view, not cut off at the bottom of the screen.
       position.y += SHELF_VIEW_RAISE;

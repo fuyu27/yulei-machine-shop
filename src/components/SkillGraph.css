@@ -38,52 +38,90 @@
   opacity: 0.4;
 }
 
-.sg-graph {
+.sg-chip.sel {
+  border-color: #233C67;
+}
+.sg-chip.dim,
+.sg-pill.dim {
+  opacity: 0.35;
+}
+
+/* the tree: square, as wide as the paper allows; vertical swipes scroll the page */
+.sg-tree {
   display: block;
   width: 100%;
+  max-width: 720px;
   height: auto;
-  margin-top: 0.5rem;
+  margin: 0.25rem auto 0;
+  touch-action: pan-y;
 }
 .sg-node {
   cursor: pointer;
   transition: opacity 0.15s;
 }
 .sg-node.dim {
-  opacity: 0.15;
+  opacity: 0.18;
 }
-.sg-item rect {
-  fill: #233C67;
-}
-.sg-item.sel rect {
-  stroke: #f87171;
-  stroke-width: 3;
-}
-.sg-skill.sel circle {
+.sg-node.sel circle + circle,
+.sg-hub.sel rect {
   stroke: #233C67;
-  stroke-width: 3;
-}
-.sg-t-item {
-  font: 600 15px Poppins, 'Segoe UI', sans-serif;
-  fill: #ffffff;
+  stroke-width: 2.5;
 }
 .sg-t-hub {
-  font: 700 15px Poppins, 'Segoe UI', sans-serif;
-  paint-order: stroke;
-  stroke: #fffef8;
-  stroke-width: 5px;
-  stroke-linejoin: round;
+  font-family: Poppins, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  fill: #ffffff;
 }
 .sg-t-skill {
   font: 500 13px Poppins, 'Segoe UI', sans-serif;
   fill: #475569;
-  paint-order: stroke;
-  stroke: #fffef8;
-  stroke-width: 4px;
-  stroke-linejoin: round;
 }
 .sg-t-skill.strong {
   font-weight: 600;
   fill: #1e293b;
+}
+
+/* names whatever is hovered/tapped, above the tree */
+.sg-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.15rem 0.6rem;
+  min-height: 2.6rem;
+  margin-top: 0.75rem;
+  text-align: center;
+}
+.sg-readout strong {
+  font-size: 1.1rem;
+}
+.sg-readout span {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+/* jobs and projects, under the tree */
+.sg-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+.sg-pill {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  border-radius: 20px;
+  border: 2px solid #233C67;
+  background: #233C67;
+  color: #ffffff;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.sg-pill.sel {
+  border-color: #f87171;
 }
 
 .sg-legend {
@@ -145,23 +183,6 @@
   color: #64748b;
 }
 
-/* Phones: the graph takes almost the whole clipboard and starts zoomed in. */
-.sg-zoomhint {
-  font-size: 0.75rem;
-  color: #64748b;
-  margin-top: 0.6rem;
-}
-.sg-graph.sg-mobile {
-  height: 68vh;
-  border: 1px solid #e8e5d8;
-  border-radius: 8px;
-  background: #ffffff;
-  margin-top: 0.4rem;
-}
-.sg-graph.zoomed {
-  touch-action: none;
-  cursor: grab;
-}
 @media (max-width: 700px) {
   .sg-chip { font-size: 0.72rem; padding: 0.2rem 0.6rem; }
   .sg-hint { display: none; }

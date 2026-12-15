@@ -1,7 +1,8 @@
-import { SHELF_GROUP_KEY, SHELF_ITEM_KEYS, resolveShelfInteraction } from './shelfInteraction';
+import { SHELF_GROUP_KEY, SHELF_ITEM_KEYS, resolveShelfInteraction, shelfItemMeshes } from './shelfInteraction';
 
 export function applyOutlineEffect(raycaster, outlinePairs, outlinePass, navigationMeshes, hoveredMesh, outlinedMeshes, defaultOutlines, shelfFocusedRef) {
-  const intersects = raycaster.current.intersectObjects(outlinedMeshes);
+  const targets = shelfFocusedRef?.current ? shelfItemMeshes(outlinedMeshes) : outlinedMeshes;
+  const intersects = raycaster.current.intersectObjects(targets);
 
   if (intersects.length > 0) {
     const intersectedObject = intersects[0].object;

@@ -44,10 +44,10 @@ export const CONTENT = {
         heading: "About Me",
         intro: "I'm currently a senior at the University of Michigan studying Robotics Engineering and Computer Science, graduating in May 2027.",
         bullets: [
-          "I'm interested in anything novel (this website fitting my definition of novel).My curiosities range from RF Engineering (I dabble in doomsday preparation through the UMich radio club -- W8UM, when I get a chance I'll be taking the official exam, or at least that's what I've been saying for two semesters) to robotics engineering and everything that comes with the territory. SLAM/perception, design, and mostly middleware.",
+          "I'm interested in anything novel (this website fitting my definition). My curiosities range from RF Engineering (I dabble in doomsday preparation through the UMich radio club -- W8UM, when I get a chance I'll be taking the official exam, or at least that's what I've been saying for two semesters) to robotics engineering and everything that comes with the territory. SLAM/perception, design, and mostly middleware.",
           "I enjoy indulging in challenging problems, whether it be stalking research papers, tinkering with \"jank\" (favorite FRC term) robots, or experimenting with relevant software",
           "Some of my favorite projects I keep private or are under NDA altogether, but I'm always excited to share what I can about my work in robotics and embedded systems. Hate to admit it, but I apparently still (secretly) enjoy CADing in my retirement as a design team member on my FRC team, this website as well as Grocery Getter (a recent project) as byproducts.",
-          "Outside of robotics, I juggle hobbies aplenty (LARPer of all trades). I play electric guitar and would like to pick up drums soon (if Facebook Marketplace allows...), and have reached my two year anniversary of being an indulgent espresso snob with Ann Arbor being something of a coffee mecca (excluding Seattle, Portland, or Melbourne as benchmarks). I love messing around with artistic mediums in my free time, tattooing being the next... very possibly"
+          "Outside of robotics, I juggle hobbies aplenty (LARPer of all trades). I play electric guitar (mediocrely) and would like to pick up drums soon (if Facebook Marketplace allows...), though I often forget that as an alternative, I've also been classically trained in violin for 12 years. I've also reached my two year anniversary of being an indulgent espresso snob with Ann Arbor being something of a coffee mecca (excluding Seattle, Portland, or Melbourne as benchmarks). I love messing around with artistic mediums in my free time, tattooing being the next... very possibly"
         ]
       },
       {
@@ -302,6 +302,9 @@ export const CONTENT = {
 
   ix_magazines: {
     title: "With Friends Magazine",
+    // InfoPanel shows WithFriendsHeader (zine branding + Instagram link) in place of the title
+    brand: "withFriends",
+    instagram: { handle: "@withfriendsmagazine", href: "https://www.instagram.com/withfriendsmagazine/" },
     sections: [
       {
         heading: "",

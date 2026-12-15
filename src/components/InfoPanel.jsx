@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { CONTENT } from '../data/resumeContent';
 import SkillGraph from './SkillGraph';
+import WithFriendsHeader from './WithFriendsHeader';
 
 export default function InfoPanel({ onClose, contentKey }) {
   const content = CONTENT[contentKey];
@@ -285,6 +286,10 @@ export default function InfoPanel({ onClose, contentKey }) {
           position: 'relative',
         }}
         >
+        {/* a branded header stands in for the plain title (ix_magazines) */}
+        {content.brand === 'withFriends' ? (
+          <WithFriendsHeader instagram={content.instagram} />
+        ) : (
         <h2 style={{
           color: '#1e293b', 
           fontSize: '2rem', 
@@ -294,6 +299,7 @@ export default function InfoPanel({ onClose, contentKey }) {
         }}>
           {content.title}
         </h2>
+        )}
 
         {/* Skill graph drawn on the paper (ix_toolbench) */}
         {content.skillGraph && <SkillGraph />}
@@ -498,7 +504,8 @@ export default function InfoPanel({ onClose, contentKey }) {
           );
         })}
         
-        {content.chips && (
+        {/* skip the whole row (and its divider line) when there are no chips */}
+        {content.chips?.length > 0 && (
           <div style={{ 
             display: 'flex', 
             flexWrap: 'wrap', 

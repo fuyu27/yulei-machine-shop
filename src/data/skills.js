@@ -14,6 +14,7 @@ const SKILL_GRAPH = {
     { id: "boeing",   kind: "exp",  name: "Boeing",           sub: "Isaac Sim digital twins",          when: "2026" },
     { id: "amazon",   kind: "exp",  name: "Amazon Robotics",  sub: "Embedded telemetry pipeline",      when: "2025" },
     { id: "stirling", kind: "exp",  name: "Stirling Research", sub: "EVA heart-rate wearable",         when: "2024" },
+    { id: "grocery",  kind: "proj", name: "Grocery Getter",   sub: "Tracked robot with a pneumatic four-bar intake", when: "2026" },
     { id: "mbot",     kind: "proj", name: "MBot",             sub: "Hand-written SLAM and A* planning", when: "2025" },
     { id: "site",     kind: "proj", name: "Machine Shop site", sub: "3D portfolio in three.js",        when: "2024" },
     { id: "frc",      kind: "exp",  name: "FRC 3322",         sub: "Captain, CAD and build",            when: "HS" },
@@ -71,15 +72,21 @@ const SKILL_GRAPH = {
     { id: "riscv",  name: "RISC-V assembly", d: "emb", lv: 2, used: [] },
     { id: "arch",   name: "Computer architecture", d: "emb", lv: 3, used: [] },
     // Mechanical
-    { id: "f360",   name: "Fusion 360",     d: "mech", lv: 4, used: ["frc", "site"] },
+    { id: "f360",   name: "Fusion 360",     d: "mech", lv: 4, used: ["frc", "site", "grocery"] },
     { id: "blender", name: "Blender",       d: "mech", lv: 3, used: ["site"] },
-    { id: "machining", name: "Machining",   d: "mech", lv: 3, used: ["frc"] },
-    { id: "proto",  name: "Prototyping",    d: "mech", lv: 4, used: ["frc"] },
-    { id: "mfg",    name: "Manufacturing",  d: "mech", lv: 3, used: ["frc"] },
+    { id: "machining", name: "Machining",   d: "mech", lv: 3, used: ["frc", "grocery"] },
+    { id: "proto",  name: "Prototyping",    d: "mech", lv: 4, used: ["frc", "grocery"] },
+    { id: "mfg",    name: "Manufacturing",  d: "mech", lv: 3, used: ["frc", "grocery"] },
+    { id: "linkage", name: "Four-bar linkages", d: "mech", lv: 3, used: ["grocery"] },
+    { id: "pneu",   name: "Pneumatics",     d: "mech", lv: 3, used: ["grocery"] },
+    { id: "fdm",    name: "3D printing (FDM)", d: "mech", lv: 3, used: ["grocery"] },
+    { id: "cast",   name: "Mold making & casting", d: "mech", lv: 2, used: ["grocery"] },
+    { id: "triz",   name: "TRIZ & concept selection", d: "mech", lv: 2, used: ["grocery"] },
     // Leadership
     { id: "teach",  name: "Teaching",       d: "lead", lv: 4, used: ["rob201"] },
     { id: "capt",   name: "Team leadership", d: "lead", lv: 4, used: ["frc", "h3d", "rsc"] },
-    { id: "pm",     name: "Project management", d: "lead", lv: 3, used: ["frc", "h3d", "rsc"] }
+    { id: "pm",     name: "Project management", d: "lead", lv: 3, used: ["frc", "h3d", "rsc", "grocery"] },
+    { id: "jira",   name: "Jira / Scrum",   d: "lead", lv: 3, used: ["grocery"] }
   ]
 };
 
