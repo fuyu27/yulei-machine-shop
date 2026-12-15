@@ -38,16 +38,16 @@ export const CONTENT = {
     ],
     sections: [
       {
-        intro: "Robotics Software Engineer · Professional Development Chair, UMich Robotics Institute Student Council"
+        intro: "Robotics Software Engineer · Prev @ H3D (Robotics Engineering Intern), Amazon Robotics (Embedded Firmware) · Professional Development Chair, UMich Robotics Institute Undergraduate Student Council"
       },
       {
         heading: "About Me",
         intro: "I'm currently a senior at the University of Michigan studying Robotics Engineering and Computer Science, graduating in May 2027.",
         bullets: [
-          "I'm interested in novel topics (robots I guess...), and everything that comes with the territory (SLAM/perception, design, and mostly middleware (torture))",
+          "I'm interested in anything novel (this website fitting my definition of novel).My curiosities range from RF Engineering (I dabble in doomsday preparation through the UMich radio club -- W8UM, when I get a chance I'll be taking the official exam, or at least that's what I've been saying for two semesters) to robotics engineering and everything that comes with the territory. SLAM/perception, design, and mostly middleware.",
           "I enjoy indulging in challenging problems, whether it be stalking research papers, tinkering with \"jank\" (favorite FRC term) robots, or experimenting with relevant software",
-          "Some of my favorite projects I keep private (be moving on the dl) or are NDA altogether, but I'm always excited to share what I can about my work in robotics and embedded systems. Hate to admit it, but I apparently still (secretly) enjoy CADing in my retirement as a design team member on my FRC team.",
-          "Outside of robotics, I play electric guitar (mediocre-ly) and would like to pick up drums soon (if Facebook Marketplace allows...). I love messing around with artistic mediums in my free time, tattooing being the next."
+          "Some of my favorite projects I keep private or are under NDA altogether, but I'm always excited to share what I can about my work in robotics and embedded systems. Hate to admit it, but I apparently still (secretly) enjoy CADing in my retirement as a design team member on my FRC team, this website as well as Grocery Getter (a recent project) as byproducts.",
+          "Outside of robotics, I juggle hobbies aplenty (LARPer of all trades). I play electric guitar and would like to pick up drums soon (if Facebook Marketplace allows...), and have reached my two year anniversary of being an indulgent espresso snob with Ann Arbor being something of a coffee mecca (excluding Seattle, Portland, or Melbourne as benchmarks). I love messing around with artistic mediums in my free time, tattooing being the next... very possibly"
         ]
       },
       {
@@ -91,11 +91,11 @@ export const CONTENT = {
     sections: [
       {
         heading: "The Bookshelf",
-        intro: "Each item on this shelf represents a chapter of my work — the MBot covers SLAM & perception, the circuit board covers my embedded systems experience, and the trophy covers FIRST Robotics. Click them individually for the full story. Below are the projects that don't live on the shelf (yet).",
+        intro: "Each item on this shelf represents a chapter of my work (holy cornball) - the MBot covers SLAM & perception, the circuit board covers my embedded systems experience, and a scale replica of my high school FRC robot + a corresponding trophy covers FIRST Robotics. My all-time favorite is still Romba, my first ever robot from 7th grade, hoping to replace the shop vacuum. More to come! Click them individually for the full story. Below are the projects that don't live on the shelf (yet).",
         bullets: []
       },
       {
-        heading: "Stirling Research Group - Research Intern",
+        heading: "Stirling Research Group - Wearable Technology Research Intern",
         subheading: "Nov 2024 - Jan 2025 | Ann Arbor, MI",
         bullets: [
           "Implemented the Keytel metabolic-rate model in JavaScript to convert real-time heart-rate data into energy-expenditure estimates, enabling accurate British Thermal Unit (BTU) tracking for 4+ hour extravehicular activity (EVA) simulations",
@@ -109,10 +109,9 @@ export const CONTENT = {
         heading: "Interactive 3D Portfolio Website (React, Three.js)",
         subheading: "Dec 2024 | Personal Project",
         bullets: [
-          "Built an immersive 3D portfolio using React and Three.js, transforming traditional resume into an explorable virtual machine shop",
-          "Implemented object-based navigation system with raycasting for interactive resume sections, hover effects, and smooth animations",
-          "Integrated custom 3D models created in Blender (305MB GLB file) with Git LFS for version control",
-          "Designed responsive UI components including contact forms, animated social buttons, and tutorial overlays for optimal UX"
+          "CAD modeled this room in Fusion 360 (poison of choice, I will forever be a Fusion purist) before exporting to Blender for further rendering. Initial iterations of the room were based on my middle school/high school machine shop (my happy place and also where I lost some hearing), and has now deviated into what more closely resembles my off-campus apartment from years past.",
+          "Built this immersive 3D portfolio using React and Three.js, transforming traditional resume into an explorable virtual machine shop",
+          "Implemented object-based navigation system with raycasting for interactive resume sections, hover effects, and smooth animations"
         ]
       }
     ],
@@ -130,7 +129,7 @@ export const CONTENT = {
     title: "SLAM & Perception",
     sections: [
       {
-        heading: "Radiation Mapping SLAM (Current)",
+        heading: "Radiation Mapping SLAM",
         bullets: [
           "Extending SLAM-based mapping to fuse radiation sensor data into spatial maps — details coming soon"
         ]
@@ -521,9 +520,8 @@ export const CONTENT = {
       {
         heading: "Technologies I'd Love to Explore",
         bullets: [
-          "Advanced control theory and model predictive control",
+          "Reinforcement learning... if GPU prices weren't diabolical as of now",
           "Deep learning for robotics perception and planning",
-          "Hardware acceleration (FPGAs, custom ASICs) for real-time processing",
           "Novel sensor fusion techniques for robust state estimation"
         ]
       }
