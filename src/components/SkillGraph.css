@@ -50,7 +50,7 @@
 .sg-tree {
   display: block;
   width: 100%;
-  max-width: 720px;
+  max-width: 1100px;
   height: auto;
   margin: 0.25rem auto 0;
   touch-action: pan-y;
@@ -72,6 +72,16 @@
   font-weight: 700;
   fill: #ffffff;
 }
+.sg-t-group {
+  font: 600 12px Poppins, 'Segoe UI', sans-serif;
+  paint-order: stroke;
+  stroke: #fffef8;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.sg-group.sel circle {
+  stroke-width: 3.5;
+}
 .sg-t-skill {
   font: 500 13px Poppins, 'Segoe UI', sans-serif;
   fill: #475569;
@@ -81,23 +91,86 @@
   fill: #1e293b;
 }
 
-/* names whatever is hovered/tapped, above the tree */
+/* phones: the tree drawn small, disciplines named around the rim */
+.sg-wheel {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  margin: 0 auto;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.sg-t-rim {
+  font-family: Poppins, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.sg-t-wgroup {
+  font: 600 8.5px Poppins, 'Segoe UI', sans-serif;
+  paint-order: stroke;
+  stroke: #fffef8;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.sg-t-core {
+  font: 700 11px Poppins, 'Segoe UI', sans-serif;
+  fill: #ffffff;
+}
+
+/* names whatever is hovered/tapped, above the tree. The row has a fixed size
+   and the ‹ › buttons sit at its ends, so they stay put while the text changes. */
+.sg-readout-row {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) 2.25rem;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 640px;
+  height: 3.6rem;
+  margin: 0.75rem auto 0;
+}
 .sg-readout {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 0.15rem 0.6rem;
-  min-height: 2.6rem;
-  margin-top: 0.75rem;
+  gap: 0.1rem;
+  height: 100%;
+  overflow: hidden;
   text-align: center;
 }
 .sg-readout strong {
   font-size: 1.1rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 .sg-readout span {
   font-size: 0.85rem;
+  line-height: 1.25;
   color: #64748b;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.sg-step {
+  font: inherit;
+  font-size: 1.3rem;
+  line-height: 1;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #233C67;
+  cursor: pointer;
+}
+.sg-step:hover {
+  border-color: #233C67;
 }
 
 /* jobs and projects, under the tree */
@@ -181,6 +254,170 @@
 .sg-note {
   font-size: 0.8rem;
   color: #64748b;
+}
+
+/* small caption above a section */
+.sg-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin: 0 0 0.5rem;
+}
+.sg-items + .sg-label,
+.sgm .sg-label {
+  margin-top: 1.25rem;
+}
+
+/* Phones: the tree as an indented list. --c is the discipline's color. */
+.sgm-disc {
+  border: 1.5px solid #e8e5d8;
+  border-radius: 10px;
+  background: #ffffff;
+  margin-bottom: 0.6rem;
+  overflow: hidden;
+  transition: opacity 0.15s;
+}
+.sgm-disc-head {
+  font: inherit;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 0.9rem;
+  border: none;
+  background: none;
+  color: var(--c);
+  cursor: pointer;
+  text-align: left;
+}
+.sgm-disc-head i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c);
+  flex: none;
+}
+.sgm-disc-name {
+  font-weight: 700;
+  font-size: 1rem;
+  flex: 1;
+}
+.sgm-count {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+.sgm-caret {
+  font-size: 1.2rem;
+  font-weight: 600;
+  width: 1rem;
+  text-align: center;
+}
+/* each group hangs off the discipline on a branch line */
+.sgm-group {
+  margin: 0 0.9rem 0.6rem 1.45rem;
+  padding-left: 0.9rem;
+  border-left: 2px solid color-mix(in srgb, var(--c) 45%, transparent);
+  transition: opacity 0.15s;
+}
+.sgm-group-name {
+  position: relative;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--c);
+  padding: 0.15rem 0;
+}
+.sgm-group-name::before {
+  content: '';
+  position: absolute;
+  left: -0.9rem;
+  top: 50%;
+  width: 0.6rem;
+  border-top: 2px solid color-mix(in srgb, var(--c) 45%, transparent);
+}
+.sgm-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 0.75rem;
+  border-left: 1.5px dashed color-mix(in srgb, var(--c) 35%, transparent);
+}
+.sgm-skill {
+  transition: opacity 0.15s;
+}
+.sgm-skill > button {
+  font: inherit;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: #334155;
+}
+.sgm-dot {
+  width: 20px;
+  display: flex;
+  justify-content: center;
+  flex: none;
+}
+.sgm-dot i {
+  border-radius: 50%;
+  background: var(--c);
+}
+.sgm-name {
+  flex: 1;
+  font-size: 0.9rem;
+}
+/* level as five pips */
+.sgm-lv {
+  display: flex;
+  gap: 2px;
+  flex: none;
+}
+.sgm-lv b {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: #e8e5d8;
+}
+.sgm-lv b.on {
+  background: var(--c);
+}
+.sgm-skill.sel .sgm-name {
+  font-weight: 700;
+  color: #1e293b;
+}
+.sgm-used {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0 0 0.5rem 1.9rem;
+}
+.sgm-used button,
+.sgm-used span {
+  font: inherit;
+  font-size: 0.75rem;
+}
+.sgm-used button {
+  padding: 0.2rem 0.65rem;
+  border-radius: 20px;
+  border: none;
+  background: #233C67;
+  color: #ffffff;
+  cursor: pointer;
+}
+.sgm-used span {
+  color: #64748b;
+}
+.sgm-disc {
+  scroll-margin-top: 0.75rem;
+}
+.sgm .dim {
+  opacity: 0.35;
 }
 
 @media (max-width: 700px) {

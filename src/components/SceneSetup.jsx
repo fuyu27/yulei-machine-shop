@@ -11,6 +11,7 @@ import addMagazines from './Magazines';
 import addRombah from './Rombah';
 import addFrcRobot from './FrcRobot';
 import addShelfDecor from './ShelfDecor';
+import addToolChestDecor from './ToolChestDecor';
 import addCurrentReading from './CurrentReading';
 import addWallRecords from './WallRecord';
 import addTitleText from './TitleText';
@@ -228,6 +229,8 @@ function setupScene(mountRef, setLoading) {
       const interactiveGroups = registerInteractive(gltf.scene, outlinedMeshes, navigationMeshes, outlinePairs);
       // The 25% scale FRC robot model on top of the shelf opens the FIRST Robotics panel.
       addMeshesToHotspot('ix_FRC', frcRobot, outlinedMeshes, navigationMeshes, outlinePairs);
+      // The tools on the tool chest's side and the clamp on its lid are part of it.
+      addMeshesToHotspot('ix_toolbench', toolChestDecor, outlinedMeshes, navigationMeshes, outlinePairs);
 
       // Photos inside the picture frames; they join the frames' hotspot.
       gltf.scene.updateMatrixWorld(true);
@@ -293,6 +296,7 @@ function setupScene(mountRef, setLoading) {
   addLanternLamp(scene);
   const frcRobot = addFrcRobot(scene); // joins ix_FRC once the room has loaded
   addShelfDecor(scene);
+  const toolChestDecor = addToolChestDecor(scene); // joins ix_toolbench once the room has loaded
   const rombah = addRombah(scene);
   registerInteractive(rombah, outlinedMeshes, navigationMeshes, outlinePairs);
   // records on the walls: clicking one plays it in the music player

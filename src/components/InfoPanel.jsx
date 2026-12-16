@@ -231,7 +231,7 @@ export default function InfoPanel({ onClose, contentKey }) {
           backgroundColor: '#6F4D38',
           borderRadius: '8px',
           padding: '2rem 1.5rem 1.5rem 1.5rem',
-          maxWidth: content.skillGraph ? '980px' : '700px',
+          maxWidth: content.skillGraph ? '1200px' : '700px',
           width: content.skillGraph ? '94%' : '90%',
           maxHeight: '90vh',
           boxShadow: '0 20px 60px rgba(0, 0, 0, 0.4)',
