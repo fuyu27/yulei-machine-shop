@@ -421,6 +421,9 @@
 }
 
 @media (max-width: 700px) {
+  .sg-readout-row { height: 4.2rem; margin-bottom: 0.4rem; }
+  .sg-readout strong { font-size: 0.98rem; }
+  .sg-readout span { font-size: 0.8rem; }
   .sg-chip { font-size: 0.72rem; padding: 0.2rem 0.6rem; }
   .sg-hint { display: none; }
   .sg-legend { display: none; }

@@ -291,14 +291,20 @@ export default function InfoPanel({ onClose, contentKey }) {
           <WithFriendsHeader instagram={content.instagram} />
         ) : (
         <h2 style={{
-          color: '#1e293b', 
-          fontSize: '2rem', 
-          marginBottom: '1.5rem',
+          color: '#1e293b',
+          fontSize: '2rem',
+          marginBottom: content.subtitle ? '0.35rem' : '1.5rem',
           fontWeight: '700',
           marginTop: '0.5rem'
         }}>
           {content.title}
         </h2>
+        )}
+        {/* optional smaller line under the title */}
+        {content.subtitle && (
+          <p style={{ color: '#64748b', fontSize: '1rem', fontWeight: '500', margin: '0 0 1.5rem' }}>
+            {content.subtitle}
+          </p>
         )}
 
         {/* Skill graph drawn on the paper (ix_toolbench) */}
