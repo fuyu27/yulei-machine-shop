@@ -51,7 +51,7 @@ export const CONTENT = {
     ],
     sections: [
       {
-        intro: "Robotics Software Engineer · Prev @ H3D (Robotics Engineering Intern), Amazon Robotics (Embedded Firmware) · Professional Development Chair, UMich Robotics Institute Undergraduate Student Council"
+        intro: "Robotics Software Engineer · Prev @ H3D (Sensor Fusion Robotics Engineering Intern), Amazon Robotics (Embedded Firmware) · Professional Development Chair, UMich Robotics Institute Undergraduate Student Council"
       },
       {
         heading: "About Me",
@@ -199,7 +199,8 @@ export const CONTENT = {
       { src: "/images/SlamAndPerception/SLAM_pose_particle_particle_filter.png", caption: "SLAM Pose & Particles" },
       { src: "/images/SlamAndPerception/checkerboard_detection.png", caption: "Camera Calibration" },
       { src: "/images/SlamAndPerception/frontiers.png", caption: "Frontier Detection" },
-      { src: "/images/SlamAndPerception/perception_and_mapping_casualty.png", caption: "Perception & Mapping Blooper" }
+      { src: "/images/SlamAndPerception/perception_and_mapping_casualty.png", caption: "Perception & Mapping Blooper" },
+      { src: "/images/SlamAndPerception/mbot_break_dance_poster.jpg", video: "/images/SlamAndPerception/mbot_break_dance.mp4", caption: "MBot break dancing" }
     ],
     chips: [
       "SLAM",
@@ -350,7 +351,7 @@ export const CONTENT = {
     subtitle: "(H3D, Inc. - autonomous radiation-mapping UGV)",
     sections: [
       {
-        heading: "Robotics Engineering Intern @ H3D, Inc.",
+        heading: "Sensor Fusion Robotics Engineering Intern @ H3D, Inc.",
         subheading: "June 2026 - August 2026 | Ann Arbor, MI",
         intro: "A little ackermann-drive rover that drives itself around nuclear plants mapping radiation, so people don't have to go stand in it. Not its official name (it's a federal SBIR program, it doesn't get a fun one), and the scale model on the shelf is as close as you'll get to a photo of it.",
         bullets: [
@@ -363,6 +364,22 @@ export const CONTENT = {
           "Stopped silent LiDAR message loss and clock-drift costmap dropouts by raising CycloneDDS socket buffers to 30 MB (~150x the Linux default) and making the Orin a PTP grandmaster (ptp4l + phc2sys) so ROS and sensor timestamps share one clock",
           "Wrote RobotNav, a Python wrapper over Nav2's Simple Commander (go_to, multi-waypoint visit sweeps), so a detected radiation-source coordinate becomes a single autonomous-drive call"
         ]
+      },
+      {
+        heading: "The LiDAR: Ouster OS0-128",
+        intro: "The robot's main sensor, a spinning 360\u00b0 LiDAR (and yes, it's 128 channels).",
+        bullets: [
+          "128 vertical channels (beams), from a lineup sold in 32, 64 and 128",
+          "Ultra-wide 90\u00b0 vertical field of view (+45\u00b0 to -45\u00b0) and a full 360\u00b0 horizontal sweep",
+          "About 35 m range on a dark 10%-reflective target and 75 m on an 80% one (1024 columns at 10 Hz)",
+          "Zero minimum range (configurable; set to 0 cm here so it sees right up next to the robot)",
+          "Configurable horizontal resolution (columns per spin) and spin rate",
+          "865 nm laser, built-in IMU, UDP over gigabit Ethernet, and IEEE 1588 PTP time sync (what lets the Orin act as the clock for it)"
+        ]
+      },
+      {
+        heading: "About the video",
+        intro: "Heads up: this is only a semi-successful mapping run, and there's a debugging story in it. The Ouster sees in 3D, but SLAM and Nav2 work on a flat 2D scan, so a node slices a horizontal band out of the point cloud and flattens it. That band was landing too close to the ground: the floor got flattened into the scan as obstacles all around the robot (and when it sat too high, the robot could only see a ring at a distance with nothing inside it). I traced it to the slice being measured in the sensor's own frame, so every change in mount height moved it. Re-referencing it to the ground-based chassis frame, tuning the band to 0.30-0.45 m, and layering a crop box filter onto the scan (a box-shaped cutout around the robot that throws away its own body's returns, run before SLAM so those self-hits never get baked into the map) got a clean, accurate map for navigation."
       }
     ],
     photos: [
@@ -600,7 +617,17 @@ export const CONTENT = {
       {
         name: "Robotics Department",
         photos: [
-          { src: "/images/robotics_department/me_and_anandi_hosting_companies.jpeg", caption: "Me and Anandi hosting companies for the department" }
+          { src: "/images/robotics_department/me_and_anandi_hosting_companies.jpeg", caption: "Me and Anandi hosting companies for the department" },
+          { src: "/images/robotics_department/humanoid_in_the_robotics_building_window.jpeg", caption: "A humanoid on display in the Robotics Building window" },
+          { src: "/images/robotics_department/clash_of_clans_on_the_atrium_screen.jpeg", caption: "Clash of Clans on the atrium's big screen" },
+          { src: "/images/robotics_department/turkeys_outside_the_robotics_building.jpeg", caption: "The resident turkeys outside the Robotics Building" },
+          { src: "/images/robotics_department/turkeys_outside_the_robotics_building_2.jpeg", caption: "More turkeys" },
+          { src: "/images/robotics_department/turkey_by_the_m_air_drone_cage.jpeg", caption: "Turkey by the M-Air drone cage" },
+          { src: "/images/robotics_department/m_air_drone_cage.jpeg", caption: "M-Air, the outdoor drone cage" },
+          { src: "/images/robotics_department/m_air_drone_cage_2.jpeg", caption: "M-Air from the garden" },
+          { src: "/images/robotics_department/robotics_garden_steps.jpeg", caption: "The garden steps in the fall" },
+          { src: "/images/robotics_department/robotics_garden_steps_2.jpeg", caption: "Garden steps, round two" },
+          { src: "/images/robotics_department/robotics_garden_fall_colors.jpeg", caption: "Fall colors around the Robotics Building" }
         ]
       },
       {
@@ -641,29 +668,38 @@ export const CONTENT = {
           { src: "/images/SlamAndPerception/SLAM_pose_particle_particle_filter.png", caption: "SLAM Pose & Particles" },
           { src: "/images/SlamAndPerception/checkerboard_detection.png", caption: "Camera Calibration" },
           { src: "/images/SlamAndPerception/frontiers.png", caption: "Frontier Detection" },
-          { src: "/images/SlamAndPerception/perception_and_mapping_casualty.png", caption: "Perception & Mapping Blooper" }
+          { src: "/images/SlamAndPerception/perception_and_mapping_casualty.png", caption: "Perception & Mapping Blooper" },
+          { src: "/images/SlamAndPerception/mbot_break_dance_poster.jpg", video: "/images/SlamAndPerception/mbot_break_dance.mp4", caption: "MBot break dancing" }
         ]
       },
       {
-        name: "AR",
+        name: "Amazon Robotics",
         photos: [
-          { src: "/images/AR/goofy_AR_activity.JPG", caption: "AR Activity" },
-          { src: "/images/AR/goofy_ar.JPG", caption: "Joy of 6 DOF Robot Arm + White Board Marker" },
-          { src: "/images/AR/AR_Activity.png", caption: "EE Lab Camera..." }
+          { src: "/images/AmazonRobotics/goofy_AR_activity.JPG", caption: "AR Activity" },
+          { src: "/images/AmazonRobotics/goofy_ar.JPG", caption: "Joy of 6 DOF Robot Arm + White Board Marker" },
+          { src: "/images/AmazonRobotics/AR_Activity.png", caption: "EE Lab Camera..." }
+        ]
+      },
+      {
+        name: "Boeing (Simulation Research Intern)",
+        photos: [
+          { src: "/images/BoeingSimulationIntern/robotics_lab_workcells.jpeg", caption: "The robotics lab and its workcells" },
+          { src: "/images/HSR/HSR_BRG.png", caption: "Toyota HSR (Human Support Robot), one of the robots I built a digital twin of" }
         ]
       },
       {
         name: "Other Robots",
         photos: [
-          { src: "/images/first_ever_robot.jpeg", caption: "Rombah (Knockoff iRobot Roomba): My First Ever Robot from 6th Grade" },
-          { src: "/images/HSR/HSR_BRG.png", caption: "Toyota HSR (Human Support Robot)" }
+          { src: "/images/first_ever_robot.jpeg", caption: "Rombah (Knockoff iRobot Roomba): My First Ever Robot from 6th Grade" }
         ]
       },
       {
         name: "This Site",
         photos: [
+          { src: "/images/Portfolio/sketch_ideation.jpeg", caption: "Where it started: the first sketch" },
+          { src: "/images/Portfolio/rev1_prototype_fusion.png", caption: "Rev 1 prototype in Fusion 360" },
+          { src: "/images/Portfolio/rev2_prototype_fusion.png", caption: "Rev 2 prototype in Fusion 360" },
           { src: "/images/Portfolio/updated_model_blender_final_render.png", caption: "Machine Shop - Final Render" },
-          { src: "/images/Portfolio/fusion_prototype.png", caption: "Fusion Prototype" },
           { src: "/images/Portfolio/nuked_robot_cad.png", caption: "Nuked Robot CAD" }
         ]
       }

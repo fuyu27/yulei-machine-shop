@@ -9,13 +9,27 @@ import './HamburgerMenu.css';
 const WORK_ITEMS = [
   { key: 'ix_yuleibot' },
   { key: 'ix_resume' },
+  { key: 'ix_toolbench' },
   {
     label: 'Projects',
     focusShelf: true,
-    children: ['ix_geiger_guzzler', 'ix_mbot', 'ix_embedded', 'ix_FRC', 'ix_grocery_getter', 'ix_rombah'],
+    children: ['ix_geiger_guzzler', 'ix_grocery_getter', 'ix_mbot', 'ix_embedded', 'ix_FRC', 'ix_rombah'],
   },
-  { key: 'ix_toolbench' },
 ];
+
+// A few words after each project's name in the menu, so the dropdown says
+// what each one is (and gives search engines something to read).
+// Menu names that differ from the hover labels in resumeContent.js.
+const MENU_NAMES = { ix_mbot: 'General SLAM & Perception' };
+
+const DESCRIPTORS = {
+  ix_geiger_guzzler: 'autonomous radiation-mapping UGV (ROS 2, Nav2, SLAM)',
+  ix_mbot: 'SLAM, particle filter localization and A* planning on the MBot',
+  ix_embedded: 'embedded firmware at Amazon Robotics and research',
+  ix_FRC: 'FRC Team 3322 captain and design lead',
+  ix_grocery_getter: 'grocery-fetching robot: intake, flywheel and CAD',
+  ix_rombah: 'my first robot, a homemade Roomba',
+};
 
 // Everything else (records, magazine, book, plant, photos) is an easter egg:
 // listed under Easter Eggs with only a hint until it's found in the room.
@@ -75,7 +89,8 @@ export default function HamburgerMenu() {
                   <div className="menu-sub">
                     {item.children.map((key) => (
                       <button key={key} className="menu-item menu-sub-item" onClick={() => openPanel(key)}>
-                        {LABELS[key]}
+                        {MENU_NAMES[key] || LABELS[key]}
+                        {DESCRIPTORS[key] && <span className="menu-sub-desc"> — {DESCRIPTORS[key]}</span>}
                       </button>
                     ))}
                   </div>

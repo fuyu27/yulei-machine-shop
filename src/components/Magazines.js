@@ -1,13 +1,13 @@
 import * as THREE from 'three';
 
-// With Friends magazine by the humanoid robot's front foot, at the front edge
-// of the room: a copy open at the "Left Right" spread with its spine on the
+// With Friends magazine beside the humanoid robot's arm, at the right edge of
+// the room (the tool chest side): a copy open at the "Left Right" spread with its spine on the
 // edge and one half hanging over the side, plus the closed "Pipe Dream" issue
 // and the sticker sheet on the floor. Covers are painted on canvases (mockups,
 // not scans). The group is the ix_magazines hotspot; clicking it opens the
 // magazine photos.
-const EDGE_X = 1.78; // room x where the open magazine's spine sits on the floor's front edge
-const FLOOR_EDGE_Z = 2.921; // the floor's front edge
+const EDGE_Z = 1.62; // room z where the open magazine's spine sits on the floor's right edge
+const FLOOR_EDGE_X = 2.921; // the floor's right edge (tool chest side)
 const FLOOR_Y = 0.1524;
 const DROOP = 1.25; // how far the hanging half bends down over the edge (radians)
 const SCALE = 1; // life size, so they stay a small detail
@@ -175,8 +175,8 @@ function slab(w, d, thickness, topTexture, edgeColor) {
 export default function addMagazines(scene) {
   const pile = new THREE.Group();
   pile.name = 'ix_magazines';
-  pile.position.set(EDGE_X, FLOOR_Y, FLOOR_EDGE_Z);
-  pile.rotation.y = -Math.PI / 2; // local +x points off the edge (room +z)
+  pile.position.set(FLOOR_EDGE_X, FLOOR_Y, EDGE_Z);
+  pile.rotation.y = 0; // local +x points off the edge (room +x)
 
   const [iw, ih] = ISSUE;
 
@@ -200,13 +200,13 @@ export default function addMagazines(scene) {
 
   // closed Pipe Dream issue on the floor next to it
   const cover = slab(iw, ih, 0.006, canvasTexture(512, 683, drawPipeDream), '#F1EEE6');
-  cover.position.set(-iw * 1.05, 0.0065, ih * 0.55);
+  cover.position.set(-iw * 1.05, 0.0065, -ih * 0.55); // toward the tool chest
   cover.rotation.y = 0.35;
   pile.add(cover);
 
   // sticker sheet tossed on the cover
   const sheet = slab(0.15 * SCALE, 0.2 * SCALE, 0.0015, canvasTexture(384, 512, drawStickers), '#F3E6F2');
-  sheet.position.set(-iw * 0.95, 0.011, ih * 0.62);
+  sheet.position.set(-iw * 0.95, 0.011, -ih * 0.62);
   sheet.rotation.y = -0.25;
   pile.add(sheet);
 

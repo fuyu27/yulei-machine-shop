@@ -8,6 +8,7 @@ import { cubbyFloorPoint, CUBBY_WIDTH } from './ShelfLayout';
 // space (meters) once the shelf has been enlarged.
 const EMBEDDED_CUBBY = ['top', 2];
 const TOOLBOX_CUBBY = ['bottom', 1];
+const MBOT_CUBBY = ['top', 1];
 
 function mesh(geometry, material, pos, rot = [0, 0, 0]) {
   const m = new THREE.Mesh(geometry, material);
@@ -193,4 +194,79 @@ export function addTinToolbox(scene) {
   toolbox.rotation.y = 0.12;
   scene.add(toolbox);
   return toolbox;
+}
+
+// A hardcover book: cover art on +x, spine on +z, page edges elsewhere.
+// Size: t thick (x), h tall (y), w wide (z).
+function book({ title, subtitle, author, cover, ink, band, t = 0.032, h = 0.21, w = 0.16 }) {
+  const coverTex = canvasTexture(320, 420, (ctx, cw, ch) => {
+    ctx.fillStyle = cover;
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = band;
+    ctx.fillRect(0, 0, cw, 26);
+    ctx.fillRect(0, ch - 70, cw, 70);
+    ctx.fillStyle = ink;
+    ctx.textAlign = 'left';
+    ctx.font = 'bold 40px Georgia, serif';
+    title.forEach((line, k) => ctx.fillText(line, 22, 96 + k * 46));
+    ctx.font = 'italic 18px Georgia, serif';
+    subtitle.forEach((line, k) => ctx.fillText(line, 22, 112 + title.length * 46 + k * 22));
+    ctx.fillStyle = cover;
+    ctx.font = 'bold 18px Helvetica, Arial, sans-serif';
+    ctx.fillText(author, 22, ch - 28);
+  });
+  const spineTex = canvasTexture(420, 64, (ctx, cw, ch) => {
+    ctx.fillStyle = band;
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = cover;
+    ctx.font = 'bold 24px Georgia, serif';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(title.join(' ').toUpperCase(), 16, ch / 2);
+  });
+  spineTex.center.set(0.5, 0.5);
+  spineTex.rotation = -Math.PI / 2;
+  const pages = new THREE.MeshStandardMaterial({ color: '#F3EEDF', roughness: 0.9 });
+  const board = new THREE.MeshStandardMaterial({ color: band, roughness: 0.7 });
+  return new THREE.Mesh(new THREE.BoxGeometry(t, h, w), [
+    new THREE.MeshStandardMaterial({ map: coverTex, roughness: 0.6 }), // +x cover
+    board, // -x back cover
+    pages, pages, // top, bottom edges
+    new THREE.MeshStandardMaterial({ map: spineTex, roughness: 0.6 }), // +z spine
+    pages, // -z fore edge
+  ]);
+}
+
+// "Making Embedded Systems" standing against the back of the embedded
+// cubby, and "Design Patterns" standing beside the MBot.
+export function addShelfBooks(scene) {
+  const group = new THREE.Group();
+  group.name = 'shelf_books_extra';
+
+  const embedded = book({
+    title: ['Making', 'Embedded', 'Systems'],
+    subtitle: ['Design Patterns for', 'Great Software'],
+    author: 'ELECIA WHITE',
+    cover: '#F4F1EA', ink: '#1F2A44', band: '#B3261E',
+  });
+  const [er, ei] = EMBEDDED_CUBBY;
+  const e = cubbyFloorPoint(er, ei, 0.03);
+  embedded.position.set(e.x, e.y + 0.105, e.z - 0.095);
+  embedded.rotation.set(0, 0, -0.08); // leaning back on the wall
+  group.add(embedded);
+
+  const patterns = book({
+    title: ['Design', 'Patterns'],
+    subtitle: ['Elements of Reusable', 'Object-Oriented Software'],
+    author: 'GAMMA · HELM · JOHNSON · VLISSIDES',
+    cover: '#1E3A5F', ink: '#F4F1EA', band: '#C9A227', t: 0.036, h: 0.23, w: 0.18,
+  });
+  const [mr, mi] = MBOT_CUBBY;
+  const m = cubbyFloorPoint(mr, mi, 0.2);
+  // upright against the cubby's left wall, spine out to the front
+  patterns.position.set(m.x, m.y + 0.115, m.z + CUBBY_WIDTH / 2 - 0.03);
+  patterns.rotation.set(0.06, Math.PI / 2, 0);
+  group.add(patterns);
+
+  scene.add(group);
+  return group;
 }

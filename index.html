@@ -29,9 +29,42 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="canonical" href="https://yulei-machine-shop.com/" />
+    <!-- who this site is about, for search results -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Yulei Fu",
+        "url": "https://yulei-machine-shop.com/",
+        "description": "Robotics Engineering and Computer Science student at the University of Michigan.",
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Michigan" },
+        "sameAs": ["https://linkedin.com/in/yulei-fu", "https://github.com/fuyu27"],
+        "knowsAbout": ["Robotics", "ROS 2", "Nav2", "SLAM", "Embedded Systems", "Autonomous Navigation", "C++", "CAD"]
+      }
+    </script>
+    <style>
+      /* plain-text summary for search engines, link previews and screen
+         readers; kept off screen so the 3D room is all you see */
+      .site-summary { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <main class="site-summary">
+      <h1>Yulei Fu - Robotics Engineering Portfolio</h1>
+      <p>Robotics Engineering and Computer Science student at the University of Michigan. An interactive 3D machine shop: click the robots and objects in the room to read about each project.</p>
+      <h2>Projects</h2>
+      <ul>
+        <li><strong>Geiger Guzzler</strong> - autonomous radiation-mapping UGV (ROS 2, Nav2, SLAM), built as a Sensor Fusion Robotics Engineering Intern at H3D, Inc.</li>
+        <li><strong>Grocery Getter</strong> - grocery-fetching robot: intake, flywheel and CAD</li>
+        <li><strong>General SLAM &amp; Perception</strong> - SLAM, particle filter localization and A* planning on the MBot (ROS 2, C++)</li>
+        <li><strong>Embedded Systems</strong> - embedded firmware at Amazon Robotics and research</li>
+        <li><strong>FIRST Robotics</strong> - FRC Team 3322 captain and design lead</li>
+        <li><strong>Rombah</strong> - my first robot, a homemade Roomba</li>
+      </ul>
+      <p><a href="/yulei_resume.pdf">Resume (PDF)</a></p>
+    </main>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

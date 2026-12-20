@@ -124,6 +124,12 @@
   padding: 2px;
 }
 
+.menu-sub-desc {
+  font-size: 0.8rem;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
 .menu-section-label {
   margin: 0 2px 2px;
   font-size: 0.72rem;

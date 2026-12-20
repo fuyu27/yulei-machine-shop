@@ -291,6 +291,20 @@ function ModelViewer() {
     };
     window.addEventListener('resize', handleResize);
 
+    // On touch screens a tap leaves the "hover" stuck where the finger
+    // lifted, so its label would hang around until the next tap: there,
+    // each label fades out on its own after a couple of seconds.
+    const TOUCH_LABEL_MS = 2200;
+    let lastPointerType = 'mouse';
+    let labelTimer = null;
+    const showLabel = (label) => {
+      clearTimeout(labelTimer);
+      setHoverLabel(label);
+      if (label && lastPointerType !== 'mouse') {
+        labelTimer = setTimeout(() => setHoverLabel(null), TOUCH_LABEL_MS);
+      }
+    };
+
     const onMouseMove = (event) => {
       mouse.current.x = (event.clientX / window.innerWidth) * 2 - 1;
       mouse.current.y = -(event.clientY / window.innerHeight) * 2 + 1;
@@ -301,17 +315,17 @@ function ModelViewer() {
         if (effectiveName && LABELS[effectiveName]) {
           // easter eggs stay a mystery (a faint ???) until they've been found
           const hidden = isEasterEgg(effectiveName) && !isEggFound(effectiveName);
-          setHoverLabel({
+          showLabel({
             text: hidden ? '???' : LABELS[effectiveName],
             muted: hidden,
             x: event.clientX,
             y: event.clientY
           });
         } else {
-          setHoverLabel(null);
+          showLabel(null);
         }
       } else {
-        setHoverLabel(null);
+        showLabel(null);
       }
     };
     document.querySelector("canvas").addEventListener('mousemove', onMouseMove);
@@ -320,6 +334,7 @@ function ModelViewer() {
     // orbit drag, so rotating the view while zoomed in doesn't exit the zoom.
     let pointerDownAt = null;
     const onPointerDown = (event) => {
+      lastPointerType = event.pointerType || 'mouse';
       pointerDownAt = { x: event.clientX, y: event.clientY };
       setHintGone(true);
       setShelfTip(false);
@@ -441,6 +456,7 @@ function ModelViewer() {
     window.addEventListener('openInfoPanel', handleOpenInfoPanel);
 
     return () => {
+      clearTimeout(labelTimer);
       mountRef.current.removeChild(renderer.domElement);
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', onMouseMove);

@@ -13,13 +13,14 @@ import addGeigerGuzzler from './GeigerGuzzler';
 import enlargeShelf, { layoutShelfTop } from './ShelfLayout';
 import poseHandsBehindHead from './RobotPose';
 import makePlacard from './Placard';
-import { addElectronicsClutter, addTinToolbox } from './ShelfClutter';
+import { addElectronicsClutter, addShelfBooks, addTinToolbox } from './ShelfClutter';
 import addFrcRobot from './FrcRobot';
 import addShelfDecor from './ShelfDecor';
 import addToolChestDecor from './ToolChestDecor';
 import addGroceryGetterTracks from './GroceryGetterTracks';
 import decorateLaptop from './LaptopDecor';
 import addCurrentReading from './CurrentReading';
+import addCompanyPennants from './CompanyPennants';
 import addWallRecords from './WallRecord';
 import addTitleText from './TitleText';
 import addMenuText from './MenuText';
@@ -285,6 +286,7 @@ function setupScene(mountRef, setLoading) {
       // and a red tin toolbox in the bottom row
       addElectronicsClutter(scene);
       addTinToolbox(scene);
+      addShelfBooks(scene);
       // placard for the MBot, at the front of its cubby beside it
       if (mbot) {
         const box = new THREE.Box3().setFromObject(mbot);
@@ -400,6 +402,7 @@ function setupScene(mountRef, setLoading) {
   // records on the walls: clicking one plays it in the music player
   addWallRecords(scene).forEach((record) => registerInteractive(record, outlinedMeshes, navigationMeshes, outlinePairs));
   const currentRead = addCurrentReading(scene);
+  addCompanyPennants(scene);
   registerInteractive(currentRead, outlinedMeshes, navigationMeshes, outlinePairs);
   const magazines = addMagazines(scene);
   registerInteractive(magazines, outlinedMeshes, navigationMeshes, outlinePairs);
