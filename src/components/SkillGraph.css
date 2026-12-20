@@ -200,6 +200,7 @@
 .sg-legend {
   display: flex;
   align-items: center;
+  margin-top: 1.4rem; /* clear of the last row of project pills */
   gap: 0.9rem;
   font-size: 0.75rem;
   color: #64748b;

@@ -76,10 +76,14 @@ export default function SkillGraph() {
   // Left/right arrow keys (and the ‹ › buttons) step to the previous/next
   // thing of the same kind, in the order the tree shows them: skill to skill
   // around the rim, group to group, discipline to discipline, project to
-  // project. With nothing picked, they start on the skills.
+  // project. With nothing picked, they start on the skills. The tree is laid
+  // out clockwise, so on its lower half the next node is to the LEFT; there
+  // the step is flipped so ← always moves left on screen and → moves right.
   const order = useMemo(() => {
     const t = layoutSkillTree(data, TREE);
+    const lower = new Set([...t.skills, ...t.groups, ...t.hubs].filter((n) => n.y > t.c + 1).map((n) => n.id));
     return {
+      lower,
       skill: t.skills.map((n) => n.id),
       group: t.groups.map((n) => n.id),
       hub: t.hubs.map((n) => n.id),
@@ -90,8 +94,9 @@ export default function SkillGraph() {
     setHover(null);
     setSelected((cur) => {
       const list = order[cur ? cur.split(':')[0] : 'skill'];
-      const i = cur ? list.indexOf(cur) : delta > 0 ? -1 : 0;
-      return list[(i + delta + list.length) % list.length];
+      const dir = cur && order.lower.has(cur) ? -delta : delta;
+      const i = cur ? list.indexOf(cur) : dir > 0 ? -1 : 0;
+      return list[(i + dir + list.length) % list.length];
     });
   };
   const stepRef = useRef(step);
