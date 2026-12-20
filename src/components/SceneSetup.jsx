@@ -22,6 +22,7 @@ import decorateLaptop from './LaptopDecor';
 import addCurrentReading from './CurrentReading';
 import addCompanyPennants from './CompanyPennants';
 import addWallRecords from './WallRecord';
+import addSeasonalDecor from './Seasonal';
 import addTitleText from './TitleText';
 import addMenuText from './MenuText';
 
@@ -263,6 +264,9 @@ function setupScene(mountRef, setLoading) {
       });
       // the humanoid lounging with its hands behind its head
       poseHandsBehindHead(gltf.scene.getObjectByName('ix_yuleibot'));
+      // whatever's in season (a Santa hat at Christmas, etc.); a hat joins the
+      // humanoid's hotspot once it's registered below
+      const seasonalHat = addSeasonalDecor(scene, gltf.scene.getObjectByName('ix_yuleibot'));
       // MBot's plates in Michigan maize and blue
       if (mbot) {
         const maize = new THREE.MeshStandardMaterial({ color: '#FFCB05', roughness: 0.45 });
@@ -302,6 +306,7 @@ function setupScene(mountRef, setLoading) {
       if (laptop) decorateLaptop(laptop);
 
       const interactiveGroups = registerInteractive(gltf.scene, outlinedMeshes, navigationMeshes, outlinePairs);
+      if (seasonalHat) addMeshesToHotspot('ix_yuleibot', seasonalHat, outlinedMeshes, navigationMeshes, outlinePairs);
       // The 25% scale FRC robot model on top of the shelf opens the FIRST Robotics panel.
       addMeshesToHotspot('ix_FRC', frcRobot, outlinedMeshes, navigationMeshes, outlinePairs);
       // The tools on the tool chest's side and the clamp on its lid are part of it.
