@@ -11,6 +11,7 @@ export const LABELS = {
   ix_FRC: "FIRST Robotics",
   ix_grocery_getter: "Grocery Getter",
   ix_rombah: "Rombah",
+  ix_geiger_guzzler: "Geiger Guzzler",
   ix_current_read: "Currently Reading",
   ix_toolbench: "Dev Skills & Tools",
   ix_progress_plant: "Budding Projects",
@@ -334,6 +335,25 @@ export const CONTENT = {
     ],
     photos: [],
     chips: []
+  },
+
+  ix_geiger_guzzler: {
+    title: "Geiger Guzzler (UGV)",
+    subtitle: "(H3D, Inc. - autonomous radiation-mapping UGV)",
+    sections: [
+      {
+        heading: "Robotics Engineering Intern @ H3D, Inc.",
+        subheading: "June 2026 - August 2026 | Ann Arbor, MI",
+        intro: "A little ackermann-drive rover that drives itself around nuclear plants mapping radiation, so people don't have to go stand in it. Not its official name (it's a federal SBIR program, it doesn't get a fun one), and the scale model on the shelf is as close as you'll get to a photo of it.",
+        bullets: [
+          "Owned an autonomous radiation-mapping UGV project for nuclear plant surveys to reduce human exposure to radioactive medium on a federal SBIR Phase I program, securing a Phase II award exceeding $1M as of July 2026",
+          "Built and integrated the full sensor stack using an NVIDIA Jetson AGX Orin on a ConnectTech Rogue carrier (dual 10GbE), fusing an Ouster OS0-128 LiDAR over ethernet, a RealSense D455 depth camera, and an STM32F103RC ackermann-drive base",
+          "Deployed Nav2 autonomous navigation with waypoint following on the UGV, tuning global and local planner parameters (costmap inflation, controller lookahead, goal tolerances) to achieve 95% waypoint success over 80 runs in cluttered indoor environments while cutting recovery behavior triggers by 97%"
+        ]
+      }
+    ],
+    photos: [],
+    chips: ["ROS 2", "Nav2", "NVIDIA Jetson AGX Orin", "Ouster LiDAR", "RealSense", "STM32", "Ackermann Drive", "SBIR"]
   },
 
   ix_rombah: {

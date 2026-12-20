@@ -48,7 +48,7 @@ export const LEFT_WALL_LAYOUT = {
   jitter: 0.04,
   rows: [
     {
-      y: 1.95,
+      y: 2.05,
       photos: [
         '/images/frames/gross_fish.jpg',
         '/images/frames/headshot_2025.jpg',
@@ -60,7 +60,7 @@ export const LEFT_WALL_LAYOUT = {
       ],
     },
     {
-      y: 1.6,
+      y: 1.72,
       photos: [
         '/images/frames/with_friends_zine_2.jpg',
         '/images/frames/winnie_yao.jpg',

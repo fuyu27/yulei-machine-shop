@@ -12,7 +12,7 @@ const WORK_ITEMS = [
   {
     label: 'Projects',
     focusShelf: true,
-    children: ['ix_mbot', 'ix_embedded', 'ix_FRC', 'ix_grocery_getter', 'ix_rombah'],
+    children: ['ix_geiger_guzzler', 'ix_mbot', 'ix_embedded', 'ix_FRC', 'ix_grocery_getter', 'ix_rombah'],
   },
   { key: 'ix_toolbench' },
 ];
