@@ -11,6 +11,7 @@ import addMagazines from './Magazines';
 import addRombah from './Rombah';
 import addGeigerGuzzler from './GeigerGuzzler';
 import enlargeShelf, { layoutShelfTop } from './ShelfLayout';
+import poseHandsBehindHead from './RobotPose';
 import makePlacard from './Placard';
 import { addElectronicsClutter, addTinToolbox } from './ShelfClutter';
 import addFrcRobot from './FrcRobot';
@@ -259,6 +260,8 @@ function setupScene(mountRef, setLoading) {
         node.position.copy(node.parent.worldToLocal(at));
         node.updateMatrixWorld(true);
       });
+      // the humanoid lounging with its hands behind its head
+      poseHandsBehindHead(gltf.scene.getObjectByName('ix_yuleibot'));
       // MBot's plates in Michigan maize and blue
       if (mbot) {
         const maize = new THREE.MeshStandardMaterial({ color: '#FFCB05', roughness: 0.45 });
