@@ -7,6 +7,7 @@ import { OutlinePass } from 'three/examples/jsm/postprocessing/OutlinePass';
 
 export const REVEAL_STRENGTH = 4;
 export const PASSIVE_STRENGTH = 1.4;
+export const FEATURE_STRENGTH = 1.9;
 
 function applyPostProcessing(renderer, scene, camera, outlinedMeshes) {
   const composer = new EffectComposer(renderer);
@@ -24,6 +25,18 @@ function applyPostProcessing(renderer, scene, camera, outlinedMeshes) {
   passivePass.visibleEdgeColor.set('#ffffff');
   passivePass.hiddenEdgeColor.set('#000000'); // no glow through walls
   composer.addPass(passivePass);
+
+  // Soft gold glow on the featured project (Geiger Guzzler) until it's first
+  // opened, so it's the first thing people click. ModelViewer breathes it.
+  const featurePass = new OutlinePass(
+    new THREE.Vector2(window.innerWidth, window.innerHeight), scene, camera);
+  featurePass.selectedObjects = [];
+  featurePass.edgeStrength = FEATURE_STRENGTH;
+  featurePass.edgeGlow = 1;
+  featurePass.edgeThickness = 2.2;
+  featurePass.visibleEdgeColor.set('#E8C872'); // soft warm gold
+  featurePass.hiddenEdgeColor.set('#000000');
+  composer.addPass(featurePass);
 
   // Steady glow on every shelf item while the camera is zoomed in on the
   // shelf, so it's obvious they can be clicked. Drawn under the hover outline.
@@ -63,7 +76,7 @@ function applyPostProcessing(renderer, scene, camera, outlinedMeshes) {
   const gammaCorrectionPass = new ShaderPass(GammaCorrectionShader);
   composer.addPass(gammaCorrectionPass);
 
-  return { outlinePass, passivePass, invitePass, revealPass, composer };
+  return { outlinePass, passivePass, featurePass, invitePass, revealPass, composer };
 }
 
 export default applyPostProcessing;

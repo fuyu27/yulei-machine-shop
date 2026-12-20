@@ -3,7 +3,7 @@ import * as THREE from 'three';
 // The book currently being read, lying on the round white chair's seat
 // cushion. It's the ix_current_read hotspot. The cover is a simple made-up
 // design with the title and author, not the publisher's cover art.
-const POSITION = [1.5, 0.505, 0.66]; // top of the seat cushion: room x, y, z
+const POSITION = [1.5, 0.505, 0.54]; // top of the seat cushion: room x, y, z
 const YAW = 0.5;
 const TITLE = 'CATCH-22';
 const AUTHOR = 'JOSEPH HELLER';

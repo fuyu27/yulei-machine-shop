@@ -7,13 +7,18 @@ import makePlacard from './Placard';
 // aluminum decks on standoffs: the base with its battery and power button
 // below, the Jetson AGX Orin dev kit and the STM32 board on top, and the
 // Ouster OS0 LiDAR up on its own little tower in the middle.
-// Built at real size (meters, local +x is the front), shown at 0.9 scale in
-// the middle of the shelf's top (ShelfLayout.js places it).
-const POSITION = [0.2, 0.955, 1.15]; // top of the shelf: room x, y, z
-const YAW = -0.55; // front turned toward the shelf close-up camera
-const SCALE = 0.9;
-const PLACARD_AT = [0.37, 1.33]; // room x, z, on the shelf's front edge
-const PLACARD_YAW = -0.3;
+// Built at real size (meters, local +x is the front) and shown at real size
+// on the floor in front of the shelf, the most impactful project, facing the
+// room's default view. Its decks are painted in bright colors and it gets its
+// own yellow glow (see ModelViewer). Its placard stands on the floor beside it.
+const POSITION = [1.0, 0.155, 2.45]; // on the rug: room x, y, z
+const YAW = -Math.PI / 4; // front toward the default camera
+const SCALE = 1;
+const PLACARD_LOCAL = [0.33, 0, -0.17]; // in robot space: ahead and to its right
+const PLACARD_YAW = 0.35; // turned a little toward the camera
+const PLACARD_SIZE = 1.6; // bigger than the shelf placards, it's on the floor
+// deck colors, bottom to top
+const DECK_COLORS = { lower: '#3A86FF', upper: '#FFBE0B', lidar: '#FB5607' };
 
 const L = 0.44; // deck length
 const W = 0.27; // deck width
@@ -143,7 +148,12 @@ export default function addGeigerGuzzler(scene) {
   robot.rotation.y = YAW;
   robot.scale.setScalar(SCALE);
 
-  const plate = new THREE.MeshStandardMaterial({ map: plateTexture(), metalness: 0.55, roughness: 0.4 });
+  // drilled plates, each deck a different color (the texture tints)
+  const plateTex = plateTexture();
+  const deckMaterial = (color) => new THREE.MeshStandardMaterial({ map: plateTex, color, metalness: 0.3, roughness: 0.45 });
+  const lowerDeck = deckMaterial(DECK_COLORS.lower);
+  const upperDeck = deckMaterial(DECK_COLORS.upper);
+  const lidarDeck = deckMaterial(DECK_COLORS.lidar);
   const alu = new THREE.MeshStandardMaterial({ color: '#C7CBD0', metalness: 0.8, roughness: 0.3 });
   const black = new THREE.MeshStandardMaterial({ color: '#17171A', roughness: 0.55 });
   const rubber = new THREE.MeshStandardMaterial({ color: '#141415', roughness: 0.9 });
@@ -180,8 +190,8 @@ export default function addGeigerGuzzler(scene) {
   robot.add(ring);
 
   // two decks on standoffs
-  robot.add(box([L, PLATE_T, W], plate, [0, DECK1 - PLATE_T / 2, 0]));
-  robot.add(box([L - 0.02, PLATE_T, W], plate, [-0.01, DECK2 - PLATE_T / 2, 0]));
+  robot.add(box([L, PLATE_T, W], lowerDeck, [0, DECK1 - PLATE_T / 2, 0]));
+  robot.add(box([L - 0.02, PLATE_T, W], upperDeck, [-0.01, DECK2 - PLATE_T / 2, 0]));
   [[-1, -1], [-1, 1], [1, -1], [1, 1], [0, -1], [0, 1]].forEach(([fx, fz]) => {
     const x = fx * (L / 2 - 0.035);
     const z = fz * (W / 2 - 0.02);
@@ -210,7 +220,7 @@ export default function addGeigerGuzzler(scene) {
   [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(([a, b]) => {
     lidar.add(cylinder(0.0055, 0.075, alu, [a * 0.035, 0.0375, b * 0.035], 'y', 8));
   });
-  lidar.add(box([0.09, PLATE_T, 0.09], plate, [0, 0.075 + PLATE_T / 2, 0]));
+  lidar.add(box([0.09, PLATE_T, 0.09], lidarDeck, [0, 0.075 + PLATE_T / 2, 0]));
   const base = 0.075 + PLATE_T;
   lidar.add(cylinder(0.043, 0.035, black, [0, base + 0.0175, 0], 'y', 32));
   lidar.add(cylinder(0.043, 0.02, alu, [0, base + 0.045, 0], 'y', 32));
@@ -241,9 +251,9 @@ export default function addGeigerGuzzler(scene) {
   scene.add(robot);
   robot.updateMatrixWorld(true);
   const placard = makePlacard(['GEIGER GUZZLER', 'H3D radiation-mapping UGV']);
-  placard.position.copy(robot.worldToLocal(new THREE.Vector3(PLACARD_AT[0], POSITION[1], PLACARD_AT[1])));
-  placard.rotation.y = PLACARD_YAW - YAW;
-  placard.scale.setScalar(1 / SCALE);
+  placard.position.set(...PLACARD_LOCAL);
+  placard.rotation.y = PLACARD_YAW;
+  placard.scale.setScalar(PLACARD_SIZE / SCALE);
   robot.add(placard);
   return robot;
 }

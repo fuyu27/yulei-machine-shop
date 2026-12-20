@@ -1,5 +1,5 @@
 export const SHELF_GROUP_KEY = 'ix_shelf';
-export const SHELF_ITEM_KEYS = ['ix_mbot', 'ix_embedded', 'ix_FRC', 'ix_grocery_getter', 'ix_rombah', 'ix_geiger_guzzler'];
+export const SHELF_ITEM_KEYS = ['ix_mbot', 'ix_embedded', 'ix_FRC', 'ix_grocery_getter', 'ix_rombah'];
 
 // The shelf is a single unit until you've panned in on it: hovering/clicking
 // any individual item on it before that resolves to the shelf as a whole.

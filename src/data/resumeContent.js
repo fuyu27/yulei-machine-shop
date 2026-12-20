@@ -346,14 +346,19 @@ export const CONTENT = {
         subheading: "June 2026 - August 2026 | Ann Arbor, MI",
         intro: "A little ackermann-drive rover that drives itself around nuclear plants mapping radiation, so people don't have to go stand in it. Not its official name (it's a federal SBIR program, it doesn't get a fun one), and the scale model on the shelf is as close as you'll get to a photo of it.",
         bullets: [
-          "Owned an autonomous radiation-mapping UGV project for nuclear plant surveys to reduce human exposure to radioactive medium on a federal SBIR Phase I program, securing a Phase II award exceeding $1M as of July 2026",
-          "Built and integrated the full sensor stack using an NVIDIA Jetson AGX Orin on a ConnectTech Rogue carrier (dual 10GbE), fusing an Ouster OS0-128 LiDAR over ethernet, a RealSense D455 depth camera, and an STM32F103RC ackermann-drive base",
-          "Deployed Nav2 autonomous navigation with waypoint following on the UGV, tuning global and local planner parameters (costmap inflation, controller lookahead, goal tolerances) to achieve 95% waypoint success over 80 runs in cluttered indoor environments while cutting recovery behavior triggers by 97%"
+          "Owned end-to-end autonomy for an Ackermann-steered radiation-mapping UGV on a federal SBIR Phase I program, taking the platform from non-functional to autonomously mapping and navigating a full office floor; helped secure a Phase II award exceeding $1M (July 2026)",
+          "Built toward taking technicians out of high-dose survey work at nuclear plants, where U.S. plants value avoided dose at roughly $5k-$20k+ per person-rem and every hour of a ~1 GW unit's refueling outage costs ~$40-50k in lost generation",
+          "Deployed Nav2 waypoint navigation reaching 95% goal success over 80 runs in cluttered indoor environments, retuning 41 parameters across 7 Nav2 servers (DWB critics, costmap inflation, progress/goal checkers, behavior server) to cut recovery-behavior triggers by 97% and halve goal tolerance (0.5 m to 0.25 m)",
+          "Root-caused systematic corner-cutting to a DWB obstacle critic scaled ~500x too high (it sums cost over the whole trajectory) and moved clearance onto costmap inflation, using a logged one-parameter-per-run tuning method",
+          "Integrated the full sensor stack on an NVIDIA Jetson AGX Orin (ConnectTech Rogue carrier, dual 10GbE): Ouster OS0-128 LiDAR over ethernet, RealSense D455 depth camera, IMU and wheel encoders fused through a robot_localization EKF, and an STM32F103RC Ackermann-drive base; rebuilt the TF tree to REP-105",
+          "Tuned Cartographer 2D SLAM over 14 logged iterations, taking map quality from 1/5 to 5/5 (LiDAR-IMU tracking, submaps resized from 45 to 200 scans with matched pose-graph optimization, voxel filter 0.5 m to 0.2 m)",
+          "Stopped silent LiDAR message loss and clock-drift costmap dropouts by raising CycloneDDS socket buffers to 30 MB (~150x the Linux default) and making the Orin a PTP grandmaster (ptp4l + phc2sys) so ROS and sensor timestamps share one clock",
+          "Wrote RobotNav, a Python wrapper over Nav2's Simple Commander (go_to, multi-waypoint visit sweeps), so a detected radiation-source coordinate becomes a single autonomous-drive call"
         ]
       }
     ],
     photos: [],
-    chips: ["ROS 2", "Nav2", "NVIDIA Jetson AGX Orin", "Ouster LiDAR", "RealSense", "STM32", "Ackermann Drive", "SBIR"]
+    chips: ["ROS 2", "Nav2", "Cartographer SLAM", "EKF Sensor Fusion", "NVIDIA Jetson AGX Orin", "Ouster LiDAR", "RealSense", "STM32", "CycloneDDS", "PTP", "Ackermann Drive", "SBIR"]
   },
 
   ix_rombah: {

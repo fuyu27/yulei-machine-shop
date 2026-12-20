@@ -20,7 +20,7 @@ const LID = {
   acrossRange: [-0.1747, 0.1809],
 };
 // how far to slide the whole laptop, room x/z (toward the rug's center)
-const MOVE = [0.13, -0.11];
+const MOVE = [0.33, -0.06];
 // screen picture size (16:10-ish, inside the bezel) and how far above the
 // lid's middle it sits (the bottom bezel is a little taller)
 const SCREEN = { width: 0.33, height: 0.2145, raise: 0.006 };

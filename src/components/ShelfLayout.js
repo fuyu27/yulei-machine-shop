@@ -9,9 +9,10 @@ import * as THREE from 'three';
 // (now bigger) cubby, except for the moves below.
 //
 // Seen from the shelf view, left to right:
-//   top:        Rombah, Geiger Guzzler (spread evenly)
+//   top:        Rombah, Grocery Getter (spread evenly, layoutShelfTop)
 //   top row:    records, MBot, embedded board, (empty)
-//   bottom row: (empty), FRC trophy, FRC robot model, books
+//   bottom row: (empty), tin toolbox, FRC robot + trophy, books
+//   (plus electronics clutter behind the embedded board; ShelfClutter.js)
 const SCALE = 1.2;
 const PIVOT = new THREE.Vector3(0.005, 0.155, 2.393); // back, bottom, lamp-end corner
 // cubby centers along the original shelf (room z), left to right in the shelf view
@@ -20,7 +21,8 @@ const BOTTOM_FLOOR_Y = 0.195; // original bottom cubby floor
 const TOP_FLOOR_Y = 0.562; // original top-row cubby floor
 const CUBBY_HEADROOM = 0.03; // space kept above the FRC robot in its cubby
 const FRC_CUBBY = 2;
-const TROPHY_CUBBY = 1;
+const FRC_ROBOT_SHARE = 0.72; // of the cubby's width; the trophy gets the rest
+const TROPHY_SCALE = 0.6;
 
 const pivotMatrix = new THREE.Matrix4()
   .makeTranslation(PIVOT.x, PIVOT.y, PIVOT.z)
@@ -28,7 +30,7 @@ const pivotMatrix = new THREE.Matrix4()
   .multiply(new THREE.Matrix4().makeTranslation(-PIVOT.x, -PIVOT.y, -PIVOT.z));
 
 // where a room point ends up once the shelf is scaled
-const scaled = (point) => point.clone().applyMatrix4(pivotMatrix);
+export const scaled = (point) => point.clone().applyMatrix4(pivotMatrix);
 
 // applies a room-space transform to an object, whatever its parent's
 // transform (the GLB's groups are in inches and rotated)
@@ -53,7 +55,7 @@ function moveTo(item, target) {
   applyWorld(item, translate(target.clone().sub(anchor)));
 }
 
-export default function enlargeShelf(scene, { shelf, cubbyItems, books, trophy, frcRobot, rombah, geiger }) {
+export default function enlargeShelf(scene, { shelf, cubbyItems, books, trophy, frcRobot }) {
   if (!shelf) return;
   scene.updateMatrixWorld(true);
   const before = bounds(shelf);
@@ -76,27 +78,56 @@ export default function enlargeShelf(scene, { shelf, cubbyItems, books, trophy, 
   const cubbyFloor = (i, x) => scaled(new THREE.Vector3(x, BOTTOM_FLOOR_Y, CUBBY_Z[i]));
   const cubbyHeight = (TOP_FLOOR_Y - 0.015 - BOTTOM_FLOOR_Y) * SCALE;
 
-  // FRC robot model: shrunk to fit its bottom cubby, then set in it
+  // FRC robot model and trophy share one bottom cubby (they're one hotspot):
+  // the robot shrunk to leave room beside it, the trophy small up front
+  const cubbyWidth = (CUBBY_Z[0] - CUBBY_Z[1]) * SCALE - 0.03;
   if (frcRobot) {
     const size = bounds(frcRobot).getSize(new THREE.Vector3());
-    const k = Math.min(1, (cubbyHeight - CUBBY_HEADROOM) / size.y);
+    const k = Math.min(1, (cubbyHeight - CUBBY_HEADROOM) / size.y, FRC_ROBOT_SHARE * cubbyWidth / size.z);
     applyWorld(frcRobot, scaleAbout(bottomCenter(bounds(frcRobot)), k));
-    moveTo(frcRobot, cubbyFloor(FRC_CUBBY, 0.165)); // set back so its placard stays inside
+    moveTo(frcRobot, cubbyFloor(FRC_CUBBY, 0.165).add(new THREE.Vector3(0, 0, cubbyWidth * (1 - FRC_ROBOT_SHARE) / 2)));
   }
-  // the trophy gets the cubby beside it, at full size again
-  if (trophy) moveTo(trophy, cubbyFloor(TROPHY_CUBBY, 0.21));
+  if (trophy) {
+    applyWorld(trophy, scaleAbout(bottomCenter(bounds(trophy)), TROPHY_SCALE));
+    const width = bounds(trophy).getSize(new THREE.Vector3()).z;
+    moveTo(trophy, cubbyFloor(FRC_CUBBY, 0.3).add(new THREE.Vector3(0, 0, -cubbyWidth / 2 + width / 2 + 0.01)));
+  }
 
-  // the top: Rombah then Geiger Guzzler, spread out with equal gaps
-  // between the ends and each other; each keeps how far it sits into the
-  // top (wheels) and its depth
-  const top = [rombah, geiger].filter(Boolean);
-  const widths = top.map((item) => bounds(item).getSize(new THREE.Vector3()).z);
-  const gap = (after.max.z - after.min.z - widths.reduce((sum, w) => sum + w, 0)) / (top.length + 1);
-  let edge = after.max.z - gap;
-  top.forEach((item, i) => {
-    const box = bounds(item);
-    const anchor = bottomCenter(box);
-    moveTo(item, new THREE.Vector3(scaled(anchor).x, topY + (box.min.y - before.max.y), edge - widths[i] / 2));
-    edge -= widths[i] + gap;
+  resolveTop({ before, after });
+}
+
+// Ready once the shelf has been enlarged: { before, after } shelf bounds.
+let resolveTop;
+const shelfTop = new Promise((resolve) => { resolveTop = resolve; });
+
+// Lines up items on the shelf's top, left to right as seen from the shelf
+// view, with equal gaps between the ends and each other. Items that were
+// already standing on the old top keep how far they sit into it (wheels);
+// anything else is set down on it, centered front to back. Runs once the
+// shelf is enlarged, so models that load later (Grocery Getter) can wait.
+export function layoutShelfTop(items) {
+  return shelfTop.then(({ before, after }) => {
+    const top = items.filter(Boolean);
+    const topY = after.max.y;
+    const widths = top.map((item) => bounds(item).getSize(new THREE.Vector3()).z);
+    const gap = (after.max.z - after.min.z - widths.reduce((sum, w) => sum + w, 0)) / (top.length + 1);
+    let edge = after.max.z - gap;
+    top.forEach((item, i) => {
+      const box = bounds(item);
+      const anchor = bottomCenter(box);
+      const wasOnTop = Math.abs(box.min.y - before.max.y) < 0.05;
+      const x = wasOnTop ? scaled(anchor).x : (after.min.x + after.max.x) / 2;
+      const y = wasOnTop ? topY + (box.min.y - before.max.y) : topY;
+      moveTo(item, new THREE.Vector3(x, y, edge - widths[i] / 2));
+      edge -= widths[i] + gap;
+    });
+    return { topY, front: after.max.x };
   });
 }
+
+// Room-space point on a cubby's floor: row 'top' or 'bottom', cubby 0-3
+// left to right in the shelf view, x = depth (room x, original shelf).
+export function cubbyFloorPoint(row, i, x) {
+  return scaled(new THREE.Vector3(x, row === 'top' ? TOP_FLOOR_Y : BOTTOM_FLOOR_Y, CUBBY_Z[i]));
+}
+export const CUBBY_WIDTH = (CUBBY_Z[0] - CUBBY_Z[1]) * SCALE - 0.03;

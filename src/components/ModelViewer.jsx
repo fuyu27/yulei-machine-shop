@@ -19,14 +19,19 @@ import { markEggFound, isEasterEgg, isEggFound } from '../data/easterEggs';
 import LicenseBadge from './LicenseBadge';
 import { LABELS } from '../data/resumeContent';
 import { SHELF_GROUP_KEY, SHELF_ITEM_KEYS, resolveShelfInteraction } from './shelfInteraction';
-import { REVEAL_STRENGTH } from './PostProcessing';
+import { FEATURE_STRENGTH, REVEAL_STRENGTH } from './PostProcessing';
 
 // hotspots the post-tutorial glow highlights (plus the shelf's items)
 const EGG_HINT_SECONDS = 4;
 const HOVER_STRENGTH = 4;
 const EGG_HOVER_STRENGTH = 1.8;
 const ROOM_FRONT_CORNER = 2.921; // x and z of the floor's front corner (meters)
-const PROFESSIONAL_KEYS = ['ix_yuleibot', 'ix_resume', 'ix_shelf', 'ix_toolbench'];
+const PROFESSIONAL_KEYS = ['ix_yuleibot', 'ix_resume', 'ix_shelf', 'ix_toolbench', 'ix_geiger_guzzler'];
+// The featured project: a soft, slowly breathing gold glow instead of the
+// white one, until the visitor first opens it (remembered across visits).
+const FEATURED_KEY = 'ix_geiger_guzzler';
+const FEATURED_SEEN = 'featuredProjectSeen';
+const featuredSeen = () => { try { return localStorage.getItem(FEATURED_SEEN) === '1'; } catch { return false; } };
 
 const CAMERA_PAN_DURATION = 900; // ms
 // One-time glow on every clickable object after the first tutorial closes.
@@ -170,12 +175,14 @@ function ModelViewer() {
     // stuff (and the 3D menu words), not the easter eggs.
     const revealMeshes = [];
     let frame = 0;
+    // the featured project's gold glow shows until it's first opened
+    let showFeatured = !featuredSeen();
     const collectRevealMeshes = () => {
       revealMeshes.length = 0;
       [...MENU_TEXT_KEYS, ...PROFESSIONAL_KEYS, ...SHELF_ITEM_KEYS]
         .forEach((key) => revealMeshes.push(...(navigationMeshes[key] || [])));
     };
-    const { outlinePass, passivePass, invitePass, revealPass, composer } = applyPostProcessing(renderer, scene, camera, outlinedMeshes)
+    const { outlinePass, passivePass, featurePass, invitePass, revealPass, composer } = applyPostProcessing(renderer, scene, camera, outlinedMeshes)
 
     returnCameraRef.current = () => {
       if (originalCameraStateRef.current && !cameraTweenRef.current) {
@@ -234,7 +241,11 @@ function ModelViewer() {
       // (that gets the bright hover outline instead). Models load in over
       // time, so the list is refreshed now and then.
       if (frame++ % 60 === 0) collectRevealMeshes();
-      passivePass.selectedObjects = revealMeshes.filter((mesh) => !outlinePass.selectedObjects.includes(mesh));
+      const featured = navigationMeshes[FEATURED_KEY] || [];
+      const glowing = showFeatured && !shelfFocusedRef.current;
+      passivePass.selectedObjects = revealMeshes.filter((mesh) => !outlinePass.selectedObjects.includes(mesh) && !(showFeatured && featured.includes(mesh)));
+      featurePass.selectedObjects = glowing ? featured.filter((mesh) => !outlinePass.selectedObjects.includes(mesh)) : [];
+      featurePass.edgeStrength = FEATURE_STRENGTH * (0.8 + 0.2 * Math.sin(performance.now() / 900));
       const reveal = revealRef.current;
       if (reveal.phase === 'on') {
         revealPass.selectedObjects = revealMeshes;
@@ -317,6 +328,10 @@ function ModelViewer() {
     // Single entry point for opening a hotspot, so the analytics event fires
     // whether the panel was opened from the 3D scene or the hamburger menu.
     const openPanel = (name, source) => {
+      if (name === FEATURED_KEY && showFeatured) {
+        showFeatured = false;
+        try { localStorage.setItem(FEATURED_SEEN, '1'); } catch { /* private mode */ }
+      }
       setPanelContent(name);
       setIsPanelOpen(true);
       track('hotspot_open', { hotspot: name, source });
