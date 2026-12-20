@@ -34,6 +34,10 @@ export const CONTENT = {
       {
         src: "/images/Bio/gross_fish.jpeg",
         caption: "Fishhh"
+      },
+      {
+        src: "/images/Bio/laptop_stickers.jpg",
+        caption: "Laptop stickers (my pride and joy)"
       }
     ],
     sections: [
@@ -301,7 +305,7 @@ export const CONTENT = {
   },
 
   ix_magazines: {
-    title: "With Friends Magazine",
+    title: "With Friends Magazine (paywall for written content...)",
     // InfoPanel shows WithFriendsHeader (zine branding + Instagram link) in place of the title
     brand: "withFriends",
     instagram: { handle: "@withfriendsmagazine", href: "https://www.instagram.com/withfriendsmagazine/" },
@@ -554,6 +558,12 @@ export const CONTENT = {
           { src: "/images/Bio/gross_fish.jpeg", caption: "Fish Whisperah" },
           { src: "/images/OtherMoves/Other/beloved_fish_bowl.jpeg", caption: "Beloved Fish Bowl" },
           { src: "/images/umich_pied_piper.png", caption: "telling my kids this was the pied piper on umich campus" }
+        ]
+      },
+      {
+        name: "Robotics Department",
+        photos: [
+          { src: "/images/robotics_department/me_and_anandi_hosting_companies.jpeg", caption: "Me and Anandi hosting companies for the department" }
         ]
       },
       {
