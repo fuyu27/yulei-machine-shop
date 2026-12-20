@@ -37,6 +37,14 @@ export const CONTENT = {
         caption: "Fishhh"
       },
       {
+        src: "/images/Bio/fish_bowl.jpeg",
+        caption: "Painting the beloved fish bowl"
+      },
+      {
+        src: "/images/Bio/winnie.jpeg",
+        caption: "Winnie"
+      },
+      {
         src: "/images/Bio/laptop_stickers.jpg",
         caption: "Laptop stickers (my pride and joy)"
       }
@@ -357,7 +365,9 @@ export const CONTENT = {
         ]
       }
     ],
-    photos: [],
+    photos: [
+      { src: "/images/GeigerGuzzler/nav2_success_poster.jpg", video: "/images/GeigerGuzzler/nav2_success.mp4", caption: "Nav2 autonomous waypoint run in RViz (2x speed)" }
+    ],
     chips: ["ROS 2", "Nav2", "Cartographer SLAM", "EKF Sensor Fusion", "NVIDIA Jetson AGX Orin", "Ouster LiDAR", "RealSense", "STM32", "CycloneDDS", "PTP", "Ackermann Drive", "SBIR"]
   },
 
@@ -582,6 +592,8 @@ export const CONTENT = {
           { src: "/images/OtherMoves/Other/gatekeepin_this_spot.jpeg", caption: "Yum..." },
           { src: "/images/Bio/gross_fish.jpeg", caption: "Fish Whisperah" },
           { src: "/images/OtherMoves/Other/beloved_fish_bowl.jpeg", caption: "Beloved Fish Bowl" },
+          { src: "/images/Bio/fish_bowl.jpeg", caption: "Painting the beloved fish bowl" },
+          { src: "/images/Bio/winnie.jpeg", caption: "Winnie" },
           { src: "/images/umich_pied_piper.png", caption: "telling my kids this was the pied piper on umich campus" }
         ]
       },

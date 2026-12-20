@@ -18,7 +18,7 @@ import { RECORD_KEYS } from '../data/nowPlaying';
 import { markEggFound, isEasterEgg, isEggFound } from '../data/easterEggs';
 import LicenseBadge from './LicenseBadge';
 import { LABELS } from '../data/resumeContent';
-import { SHELF_GROUP_KEY, SHELF_ITEM_KEYS, resolveShelfInteraction } from './shelfInteraction';
+import { SHELF_GROUP_KEY, SHELF_ITEM_KEYS, SHELF_VIEW_KEYS, resolveShelfInteraction } from './shelfInteraction';
 import { FEATURE_STRENGTH, REVEAL_STRENGTH } from './PostProcessing';
 
 // hotspots the post-tutorial glow highlights (plus the shelf's items)
@@ -234,7 +234,7 @@ function ModelViewer() {
       // Once zoomed in on the shelf, every item glows; the hovered one gets
       // the regular bright outline instead.
       invitePass.selectedObjects = shelfFocusedRef.current
-        ? SHELF_ITEM_KEYS.flatMap((key) => navigationMeshes[key] || [])
+        ? SHELF_VIEW_KEYS.flatMap((key) => navigationMeshes[key] || [])
             .filter((mesh) => !outlinePass.selectedObjects.includes(mesh))
         : [];
       // Passive glow on the professional stuff, except whatever is hovered
@@ -243,7 +243,8 @@ function ModelViewer() {
       if (frame++ % 60 === 0) collectRevealMeshes();
       const featured = navigationMeshes[FEATURED_KEY] || [];
       const glowing = showFeatured && !shelfFocusedRef.current;
-      passivePass.selectedObjects = revealMeshes.filter((mesh) => !outlinePass.selectedObjects.includes(mesh) && !(showFeatured && featured.includes(mesh)));
+      // the featured project keeps the usual white glow too; the gold is extra
+      passivePass.selectedObjects = revealMeshes.filter((mesh) => !outlinePass.selectedObjects.includes(mesh));
       featurePass.selectedObjects = glowing ? featured.filter((mesh) => !outlinePass.selectedObjects.includes(mesh)) : [];
       featurePass.edgeStrength = FEATURE_STRENGTH * (0.8 + 0.2 * Math.sin(performance.now() / 900));
       const reveal = revealRef.current;
