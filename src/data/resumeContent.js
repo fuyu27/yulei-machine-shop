@@ -433,6 +433,8 @@ export const CONTENT = {
     photos: [
       { src: "/images/GroceryGetter/CAD_walkthrough.jpeg", caption: "CAD Walkthrough" },
       { src: "/images/GroceryGetter/four_bar.jpeg", caption: "Four-Bar" },
+      { src: "/images/GroceryGetter/terrain_traversal_poster.jpg", video: "/images/GroceryGetter/terrain_traversal.mp4", caption: "Terrain Traversal" },
+      { src: "/images/GroceryGetter/object_pickup.jpeg", caption: "Object Pickup" },
       { src: "/images/GroceryGetter/hardly_working.jpeg", caption: "or Hardly Working" },
       { src: "/images/GroceryGetter/devious_lick.jpeg", caption: "Devious Lick" },
       { src: "/images/GroceryGetter/clanker.jpeg", caption: "Clanker" },

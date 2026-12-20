@@ -13,6 +13,7 @@ import addFrcRobot from './FrcRobot';
 import addShelfDecor from './ShelfDecor';
 import addToolChestDecor from './ToolChestDecor';
 import addGroceryGetterTracks from './GroceryGetterTracks';
+import decorateLaptop from './LaptopDecor';
 import addCurrentReading from './CurrentReading';
 import addWallRecords from './WallRecord';
 import addTitleText from './TitleText';
@@ -227,6 +228,10 @@ function setupScene(mountRef, setLoading) {
           .forEach((part) => part.removeFromParent());
       }
       setupWindow(gltf.scene);
+      // Laptop: nudged toward the rug's center, stickers on the lid, resume on
+      // the screen (before registering, so they join its hotspot).
+      const laptop = gltf.scene.getObjectByName('ix_resume');
+      if (laptop) decorateLaptop(laptop);
 
       const interactiveGroups = registerInteractive(gltf.scene, outlinedMeshes, navigationMeshes, outlinePairs);
       // The 25% scale FRC robot model on top of the shelf opens the FIRST Robotics panel.
