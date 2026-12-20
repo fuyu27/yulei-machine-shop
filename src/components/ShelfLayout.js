@@ -9,7 +9,7 @@ import * as THREE from 'three';
 // (now bigger) cubby, except for the moves below.
 //
 // Seen from the shelf view, left to right:
-//   top:        Geiger Guzzler, Rombah (spread evenly)
+//   top:        Rombah, Geiger Guzzler (spread evenly)
 //   top row:    records, MBot, embedded board, (empty)
 //   bottom row: (empty), FRC trophy, FRC robot model, books
 const SCALE = 1.2;
@@ -86,10 +86,10 @@ export default function enlargeShelf(scene, { shelf, cubbyItems, books, trophy, 
   // the trophy gets the cubby beside it, at full size again
   if (trophy) moveTo(trophy, cubbyFloor(TROPHY_CUBBY, 0.21));
 
-  // the top: Geiger Guzzler then Rombah, spread out with equal gaps
+  // the top: Rombah then Geiger Guzzler, spread out with equal gaps
   // between the ends and each other; each keeps how far it sits into the
   // top (wheels) and its depth
-  const top = [geiger, rombah].filter(Boolean);
+  const top = [rombah, geiger].filter(Boolean);
   const widths = top.map((item) => bounds(item).getSize(new THREE.Vector3()).z);
   const gap = (after.max.z - after.min.z - widths.reduce((sum, w) => sum + w, 0)) / (top.length + 1);
   let edge = after.max.z - gap;
