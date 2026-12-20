@@ -12,6 +12,7 @@ import addRombah from './Rombah';
 import addFrcRobot from './FrcRobot';
 import addShelfDecor from './ShelfDecor';
 import addToolChestDecor from './ToolChestDecor';
+import addGroceryGetterTracks from './GroceryGetterTracks';
 import addCurrentReading from './CurrentReading';
 import addWallRecords from './WallRecord';
 import addTitleText from './TitleText';
@@ -24,7 +25,8 @@ const BACKGROUND_TINT = 0.55;
 // (y = 0.153) to the left of the laptop, by the end of the shelf, scaled up so
 // it stands out. It's grouped with the shelf items (see shelfInteraction.js).
 // Yaw turns its front (+Z in the model) toward the default camera.
-const GROCERY_GETTER_POSITION = [0.7, 0.153, 2.45];
+// y is lifted by the treads' cleats (~5 mm in the model, x1.6) so they sit on the floor.
+const GROCERY_GETTER_POSITION = [0.7, 0.161, 2.45];
 const GROCERY_GETTER_YAW = Math.PI / 4;
 const GROCERY_GETTER_SCALE = 1.6;
 
@@ -273,6 +275,7 @@ function setupScene(mountRef, setLoading) {
     const robot = new THREE.Group();
     robot.name = 'ix_grocery_getter';
     robot.add(gltf.scene);
+    addGroceryGetterTracks(robot); // the treads the CAD left out
     robot.position.set(...GROCERY_GETTER_POSITION);
     robot.rotation.y = GROCERY_GETTER_YAW;
     robot.scale.setScalar(GROCERY_GETTER_SCALE);
