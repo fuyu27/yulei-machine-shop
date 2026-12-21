@@ -56,7 +56,7 @@ export const CONTENT = {
           "I'm drawn to anything novel (this website included).",
           "My curiosities run from RF engineering to robotics and everything that comes with it: SLAM/perception, design, and mostly middleware. The RF side comes from W8UM, the UMich radio club, where I've been dabbling in doomsday prep. I'll take the official exam soon, or at least that's what I've been saying for two semesters.",
           "I love sinking my teeth into hard problems, whether that's stalking research papers, tinkering with \"jank\" robots (favorite FRC term), or experimenting with whatever software fits the job.",
-          "My robotics inspirations are Baymax from Big Hero 6, Zima Blue from Love, Death & Robots, and, closer to home, my mentor at UMich, Professor Jessy Grizzle (https://grizzle.robotics.umich.edu/).",
+          "My robotics inspirations are Baymax from Big Hero 6, Zima Blue from Love, Death & Robots, and, closer to home, a friend and mentor at UMich, Professor Jessy Grizzle (https://grizzle.robotics.umich.edu/).",
           "Some of my favorite projects are private or under NDA, but I'm always excited to share what I can about my work in robotics and embedded systems.",
           "I hate to admit it, but I still (secretly) enjoy CAD, even in retirement from my FRC team's design subteam. This website and Grocery Getter, a recent project, are both byproducts of that.",
           "Outside of robotics, I juggle hobbies aplenty (LARPer of all trades). I play electric guitar (mediocrely) and want to pick up drums soon, if Facebook Marketplace allows. I often forget I was also classically trained in violin for 12 years.",
