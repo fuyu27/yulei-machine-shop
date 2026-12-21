@@ -355,7 +355,7 @@ export const CONTENT = {
         subheading: "June 2026 - August 2026 | Ann Arbor, MI",
         intro: "A little ackermann-drive rover that drives itself around nuclear plants mapping radiation, so people don't have to go marinate in the radioactive sources. Not its official name (it's a federal SBIR program, it doesn't get a fun one), and the scale model on the shelf is as close as you'll get to a photo of it.",
         bullets: [
-          "Owned end-to-end autonomy for an Ackermann-steered radiation-mapping UGV on a federal SBIR Phase I program, taking the platform from non-functional to autonomously mapping and navigating a full office floor",
+          "Owned end-to-end autonomy for an Ackermann-steered radiation-mapping UGV on a federal program, taking the platform from non-functional to autonomously mapping and navigating a full office floor",
           "Built toward taking technicians out of high-dose survey work at nuclear plants, where U.S. plants value avoided dose at roughly $5k-$20k+ per person-rem and every hour of a ~1 GW unit's refueling outage costs ~$40-50k in lost generation",
           "Deployed Nav2 waypoint navigation reaching 95% goal success over 80 runs in cluttered indoor environments, retuning 41 parameters across 7 Nav2 servers (DWB critics, costmap inflation, progress/goal checkers, behavior server) to cut recovery-behavior triggers by 97% and halve goal tolerance (0.5 m to 0.25 m)",
           "Root-caused systematic corner-cutting to a DWB obstacle critic scaled ~500x too high (it sums cost over the whole trajectory) and moved clearance onto costmap inflation, using a logged one-parameter-per-run tuning method",
