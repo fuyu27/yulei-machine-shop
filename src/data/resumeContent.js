@@ -41,10 +41,6 @@ export const CONTENT = {
         caption: "Painting the beloved fish bowl"
       },
       {
-        src: "/images/Bio/winnie.jpeg",
-        caption: "Winnie"
-      },
-      {
         src: "/images/Bio/laptop_stickers.jpg",
         caption: "Laptop stickers (my pride and joy)"
       }
@@ -55,12 +51,16 @@ export const CONTENT = {
       },
       {
         heading: "About Me",
-        intro: "I'm currently a senior at the University of Michigan studying Robotics Engineering and Computer Science, graduating in May 2027.",
+        intro: "I'm a senior at the University of Michigan studying Robotics Engineering and Computer Science, graduating in May 2027.",
         bullets: [
-          "I'm interested in anything novel (this website fitting my definition). My curiosities range from RF Engineering (I dabble in doomsday preparation through the UMich radio club -- W8UM, when I get a chance I'll be taking the official exam, or at least that's what I've been saying for two semesters) to robotics engineering and everything that comes with the territory. SLAM/perception, design, and mostly middleware.",
-          "I enjoy indulging in challenging problems, whether it be stalking research papers, tinkering with \"jank\" (favorite FRC term) robots, or experimenting with relevant software",
-          "Some of my favorite projects I keep private or are under NDA altogether, but I'm always excited to share what I can about my work in robotics and embedded systems. Hate to admit it, but I apparently still (secretly) enjoy CADing in my retirement as a design team member on my FRC team, this website as well as Grocery Getter (a recent project) as byproducts.",
-          "Outside of robotics, I juggle hobbies aplenty (LARPer of all trades). I play electric guitar (mediocrely) and would like to pick up drums soon (if Facebook Marketplace allows...), though I often forget that as an alternative, I've also been classically trained in violin for 12 years. I've also reached my two year anniversary of being an indulgent espresso snob with Ann Arbor being something of a coffee mecca (excluding Seattle, Portland, or Melbourne as benchmarks). I love messing around with artistic mediums in my free time, tattooing being the next... very possibly"
+          "I'm drawn to anything novel (this website included).",
+          "My curiosities run from RF engineering to robotics and everything that comes with it: SLAM/perception, design, and mostly middleware. The RF side comes from W8UM, the UMich radio club, where I've been dabbling in doomsday prep. I'll take the official exam soon, or at least that's what I've been saying for two semesters.",
+          "I love sinking my teeth into hard problems, whether that's stalking research papers, tinkering with \"jank\" robots (favorite FRC term), or experimenting with whatever software fits the job.",
+          "My robotics inspirations are Baymax from Big Hero 6, Zima Blue from Love, Death & Robots, and, closer to home, my mentor at UMich, Professor Jessy Grizzle (https://grizzle.robotics.umich.edu/).",
+          "Some of my favorite projects are private or under NDA, but I'm always excited to share what I can about my work in robotics and embedded systems.",
+          "I hate to admit it, but I still (secretly) enjoy CAD, even in retirement from my FRC team's design subteam. This website and Grocery Getter, a recent project, are both byproducts of that.",
+          "Outside of robotics, I juggle hobbies aplenty (LARPer of all trades). I play electric guitar (mediocrely) and want to pick up drums soon, if Facebook Marketplace allows. I often forget I was also classically trained in violin for 12 years.",
+          "I just hit my two-year anniversary as an indulgent espresso snob, which Ann Arbor makes easy as something of a coffee mecca (Seattle, Portland, and Melbourne aside). I also love messing around with artistic mediums, and tattooing might very possibly be next."
         ]
       },
       {
