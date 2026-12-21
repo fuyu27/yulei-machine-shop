@@ -618,15 +618,12 @@ export const CONTENT = {
         name: "Robotics Department",
         photos: [
           { src: "/images/robotics_department/me_and_anandi_hosting_companies.jpeg", caption: "Me and Anandi hosting companies for the department" },
-          { src: "/images/robotics_department/humanoid_in_the_robotics_building_window.jpeg", caption: "A humanoid on display in the Robotics Building window" },
+          { src: "/images/robotics_department/halloween_in_the_robotics_building_window.jpeg", caption: "Halloween: something lurking behind the Rehabilitation Lab glass" },
           { src: "/images/robotics_department/clash_of_clans_on_the_atrium_screen.jpeg", caption: "Clash of Clans on the atrium's big screen" },
           { src: "/images/robotics_department/turkeys_outside_the_robotics_building.jpeg", caption: "The resident turkeys outside the Robotics Building" },
-          { src: "/images/robotics_department/turkeys_outside_the_robotics_building_2.jpeg", caption: "More turkeys" },
           { src: "/images/robotics_department/turkey_by_the_m_air_drone_cage.jpeg", caption: "Turkey by the M-Air drone cage" },
           { src: "/images/robotics_department/m_air_drone_cage.jpeg", caption: "M-Air, the outdoor drone cage" },
-          { src: "/images/robotics_department/m_air_drone_cage_2.jpeg", caption: "M-Air from the garden" },
           { src: "/images/robotics_department/robotics_garden_steps.jpeg", caption: "The garden steps in the fall" },
-          { src: "/images/robotics_department/robotics_garden_steps_2.jpeg", caption: "Garden steps, round two" },
           { src: "/images/robotics_department/robotics_garden_fall_colors.jpeg", caption: "Fall colors around the Robotics Building" }
         ]
       },
