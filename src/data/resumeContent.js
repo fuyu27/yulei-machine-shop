@@ -353,9 +353,9 @@ export const CONTENT = {
       {
         heading: "Sensor Fusion Robotics Engineering Intern @ H3D, Inc.",
         subheading: "June 2026 - August 2026 | Ann Arbor, MI",
-        intro: "A little ackermann-drive rover that drives itself around nuclear plants mapping radiation, so people don't have to go marinate in the radioactive sources. Not its official name (it's a federal SBIR program, it doesn't get a fun one), and the scale model on the shelf is as close as you'll get to a photo of it.",
+        intro: "A little ackermann-drive rover that drives itself around nuclear plants mapping radiation, so people don't have to go marinate in the radioactive sources. Not its official name, and the scale model on the shelf is as close as you'll get to a photo of it.",
         bullets: [
-          "Owned end-to-end autonomy for an Ackermann-steered radiation-mapping UGV on a federal program, taking the platform from non-functional to autonomously mapping and navigating a full office floor",
+          "Owned end-to-end autonomy for an Ackermann-steered radiation-mapping UGV, taking the platform from non-functional to autonomously mapping and navigating a full office floor",
           "Built toward taking technicians out of high-dose survey work at nuclear plants, where U.S. plants value avoided dose at roughly $5k-$20k+ per person-rem and every hour of a ~1 GW unit's refueling outage costs ~$40-50k in lost generation",
           "Deployed Nav2 waypoint navigation reaching 95% goal success over 80 runs in cluttered indoor environments, retuning 41 parameters across 7 Nav2 servers (DWB critics, costmap inflation, progress/goal checkers, behavior server) to cut recovery-behavior triggers by 97% and halve goal tolerance (0.5 m to 0.25 m)",
           "Root-caused systematic corner-cutting to a DWB obstacle critic scaled ~500x too high (it sums cost over the whole trajectory) and moved clearance onto costmap inflation, using a logged one-parameter-per-run tuning method",
@@ -378,14 +378,11 @@ export const CONTENT = {
         ]
       },
       {
-        heading: "About the video",
-        intro: "Heads up: this is only a semi-successful mapping run, and there's a debugging story in it. The Ouster sees in 3D, but SLAM and Nav2 work on a flat 2D scan, so a node slices a horizontal band out of the point cloud and flattens it. That band was landing too close to the ground: the floor got flattened into the scan as obstacles all around the robot (and when it sat too high, the robot could only see a ring at a distance with nothing inside it). I traced it to the slice being measured in the sensor's own frame, so every change in mount height moved it. Re-referencing it to the ground-based chassis frame, tuning the band to 0.30-0.45 m, and layering a crop box filter onto the scan (a box-shaped cutout around the robot that throws away its own body's returns, run before SLAM so those self-hits never get baked into the map) got a clean, accurate map for navigation."
+        heading: "A debugging story",
+        intro: "The Ouster sees in 3D, but SLAM and Nav2 work on a flat 2D scan, so a node slices a horizontal band out of the point cloud and flattens it. That band was landing too close to the ground: the floor got flattened into the scan as obstacles all around the robot (and when it sat too high, the robot could only see a ring at a distance with nothing inside it). I traced it to the slice being measured in the sensor's own frame, so every change in mount height moved it. Re-referencing it to the ground-based chassis frame, tuning the band to 0.30-0.45 m, and layering a crop box filter onto the scan (a box-shaped cutout around the robot that throws away its own body's returns, run before SLAM so those self-hits never get baked into the map) got a clean, accurate map for navigation."
       }
     ],
-    photos: [
-      { src: "/images/GeigerGuzzler/nav2_success_poster.jpg", video: "/images/GeigerGuzzler/nav2_success.mp4", caption: "Nav2 autonomous waypoint run in RViz (2x speed)" }
-    ],
-    chips: ["ROS 2", "Nav2", "Cartographer SLAM", "EKF Sensor Fusion", "NVIDIA Jetson AGX Orin", "Ouster LiDAR", "RealSense", "STM32", "CycloneDDS", "PTP", "Ackermann Drive", "SBIR"]
+    chips: ["ROS 2", "Nav2", "Cartographer SLAM", "EKF Sensor Fusion", "NVIDIA Jetson AGX Orin", "Ouster LiDAR", "RealSense", "STM32", "CycloneDDS", "PTP", "Ackermann Drive"]
   },
 
   ix_rombah: {
