@@ -564,10 +564,9 @@ export const CONTENT = {
     title: "Budding Projects",
     sections: [
       {
-        heading: "Currently Growing",
+        heading: "Currently Cultivating",
         bullets: [
-          "Radiation mapping SLAM — fusing radiation sensing into spatial maps",
-          "This 3D portfolio itself — remodeled scene, new interactions, and a photo gallery on the way"
+          "This 3D portfolio — always iterating, adding new ideas that come to mind. New projects to come to populate the project shelf!"
         ]
       },
       {
