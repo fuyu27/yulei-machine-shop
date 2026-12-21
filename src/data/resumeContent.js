@@ -566,7 +566,8 @@ export const CONTENT = {
       {
         heading: "Currently Cultivating",
         bullets: [
-          "This 3D portfolio — always iterating, adding new ideas that come to mind. New projects to come to populate the project shelf!"
+          "This 3D portfolio — always iterating, adding new ideas that come to mind. New projects to come to populate the project shelf!",
+          "Incoming full stack robotics project incoming. Something to do with 42."
         ]
       },
       {
