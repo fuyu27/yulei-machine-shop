@@ -693,10 +693,10 @@ export const CONTENT = {
       {
         name: "This Site",
         photos: [
-          { src: "/images/Portfolio/sketch_ideation.jpeg", caption: "Where it started: the first sketch" },
           { src: "/images/Portfolio/rev1_prototype_fusion.png", caption: "Rev 1 prototype in Fusion 360" },
+          { src: "/images/Portfolio/sketch_ideation.jpeg", caption: "Rev 2: the first sketch" },
           { src: "/images/Portfolio/rev2_prototype_fusion.png", caption: "Rev 2 prototype in Fusion 360" },
-          { src: "/images/Portfolio/updated_model_blender_final_render.png", caption: "Machine Shop - Final Render" },
+          { src: "/images/Portfolio/updated_model_blender_final_render.png", caption: "Machine Shop - First Render" },
           { src: "/images/Portfolio/nuked_robot_cad.png", caption: "Nuked Robot CAD" }
         ]
       }
