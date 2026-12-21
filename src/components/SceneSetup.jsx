@@ -266,7 +266,7 @@ function setupScene(mountRef, setLoading) {
       poseHandsBehindHead(gltf.scene.getObjectByName('ix_yuleibot'));
       // whatever's in season (a Santa hat at Christmas, etc.); a hat joins the
       // humanoid's hotspot once it's registered below
-      const seasonalHat = addSeasonalDecor(scene, gltf.scene.getObjectByName('ix_yuleibot'));
+      const seasonalHat = addSeasonalDecor(scene, gltf.scene);
       // MBot's plates in Michigan maize and blue
       if (mbot) {
         const maize = new THREE.MeshStandardMaterial({ color: '#FFCB05', roughness: 0.45 });

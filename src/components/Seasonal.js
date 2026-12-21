@@ -5,12 +5,14 @@ import helvetikerBold from 'three/examples/fonts/helvetiker_bold.typeface.json';
 
 // Seasonal decorations that come and go on their own by the visitor's local
 // date (decor only, nothing clickable of its own):
-//   Christmas     Dec 20 - Dec 31   a Santa hat on the humanoid
+//   Christmas     Dec 20 - Dec 31   a Santa hat on the humanoid, and twinkling
+//                                   string lights across the window and along the walls
 //   New Year      Jan 1 - Jan 2     a party hat, two confetti poppers and confetti
 //   Birthday      Jan 27            HAPPY BIRTHDAY balloon letters strung across
-//                                   the porthole window on the back wall
+//                                   the porthole window, a pink homemade cake with
+//                                   flickering candles on the chair, and presents
 //   Thanksgiving  the week around the 4th Thursday of November (Mon - Sun):
-//                                   a roast turkey hat
+//                                   a roast turkey hat and fall leaves on the floor
 // Add ?season=christmas|newyear|birthday|thanksgiving to the URL to preview one
 // (?season=none turns them off).
 
@@ -295,16 +297,323 @@ function birthdayBanner(scene) {
   return group;
 }
 
+// ---- shared bits -----------------------------------------------------------
+
+const FLOOR_Y = 0.1524;
+const RUG_TOP = 0.162;
+const seeded = (seed) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+// A soft round glow, for light halos.
+let glowTexture;
+function glow() {
+  if (glowTexture) return glowTexture;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 64;
+  const ctx = canvas.getContext('2d');
+  const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, 'rgba(255,255,255,1)');
+  g.addColorStop(0.25, 'rgba(255,255,255,0.55)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 64, 64);
+  glowTexture = new THREE.CanvasTexture(canvas);
+  return glowTexture;
+}
+const halo = (color, size, opacity = 0.6) => {
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: glow(), color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending,
+  }));
+  sprite.scale.setScalar(size);
+  return sprite;
+};
+
+// ---- Christmas: string lights ----------------------------------------------
+
+const BULB_COLORS = ['#FF3B3B', '#FFC83D', '#3BD16F', '#3B9BFF', '#FF7AD9'];
+
+// Scalloped runs of lights: each run is a list of hook points; the wire sags
+// between neighboring hooks. `along` maps (a, b, t) to a point on the wall.
+function lightRun(group, hooks, sag, spacing, twinkle, rng) {
+  const pts = [];
+  for (let h = 0; h < hooks.length - 1; h++) {
+    const a = hooks[h];
+    const b = hooks[h + 1];
+    for (let i = 0; i < 16; i++) {
+      const t = i / 16;
+      pts.push(a.clone().lerp(b, t).add(new THREE.Vector3(0, -sag * 4 * t * (1 - t), 0)));
+    }
+  }
+  pts.push(hooks[hooks.length - 1].clone());
+  const curve = new THREE.CatmullRomCurve3(pts);
+  group.add(new THREE.Mesh(new THREE.TubeGeometry(curve, pts.length * 3, 0.0016, 5, false), std('#1E3A22')));
+  const n = Math.max(2, Math.round(curve.getLength() / spacing));
+  for (let i = 0; i <= n; i++) {
+    const at = curve.getPointAt(i / n);
+    const k = Math.floor(rng() * BULB_COLORS.length);
+    const phase = Math.floor(rng() * 2);
+    const { mat, spriteMat } = twinkle[k][phase];
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.009, 10, 8), mat);
+    bulb.scale.set(1, 1.45, 1);
+    bulb.position.copy(at).add(new THREE.Vector3(0, -0.012, 0));
+    group.add(bulb);
+    const h = new THREE.Sprite(spriteMat);
+    h.scale.setScalar(0.07);
+    h.position.copy(bulb.position);
+    group.add(h);
+  }
+}
+
+function christmasLights(scene) {
+  const group = new THREE.Group();
+  group.name = 'seasonal_christmas_lights';
+  const rng = seeded(11);
+  // one material per color and twinkle phase, so the whole string twinkles
+  // with a handful of updates a frame
+  const twinkle = BULB_COLORS.map((c) => [0, 1].map(() => ({
+    mat: new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 1.6, roughness: 0.3 }),
+    spriteMat: new THREE.SpriteMaterial({ map: glow(), color: c, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }),
+  })));
+  const hooks = (from, to, count, place) => Array.from({ length: count + 1 }, (_, i) => place(THREE.MathUtils.lerp(from, to, i / count)));
+  // across the porthole window, in three swags
+  lightRun(group, hooks(0.72, 2.0, 3, (x) => new THREE.Vector3(x, 2.05, 0.11)), 0.13, 0.055, twinkle, rng);
+  // along the top of the back wall, under the copper pipe
+  lightRun(group, hooks(0.04, 1.85, 6, (x) => new THREE.Vector3(x, 2.25, 0.03)), 0.06, 0.06, twinkle, rng);
+  // and along the top of the left wall
+  lightRun(group, hooks(0.04, 2.85, 9, (z) => new THREE.Vector3(0.03, 2.25, z)), 0.06, 0.06, twinkle, rng);
+  const wire = group.children[0];
+  wire.onBeforeRender = () => {
+    const t = performance.now() / 1000;
+    twinkle.forEach((phases, k) => phases.forEach(({ mat, spriteMat }, ph) => {
+      const w = 0.5 + 0.5 * Math.sin(t * 1.6 + k * 1.3 + ph * Math.PI);
+      mat.emissiveIntensity = 0.7 + 1.3 * w;
+      spriteMat.opacity = 0.2 + 0.45 * w;
+    }));
+  };
+  scene.add(group);
+}
+
+// ---- Thanksgiving: fall leaves -----------------------------------------------
+
+function leafShape(kind) {
+  const s = new THREE.Shape();
+  if (kind === 0) {
+    // maple: five pointed lobes
+    const lobes = [[0, 1], [0.55, 0.62], [0.95, 0.25], [0.5, 0.05], [0.22, -0.35], [0, -0.2]];
+    s.moveTo(0, -0.2);
+    for (let i = lobes.length - 1; i >= 0; i--) s.lineTo(-lobes[i][0], lobes[i][1]);
+    lobes.forEach(([x, y]) => s.lineTo(x, y));
+  } else {
+    // oak-ish oval with a point
+    s.moveTo(0, -0.6);
+    s.bezierCurveTo(0.55, -0.4, 0.5, 0.5, 0, 0.9);
+    s.bezierCurveTo(-0.5, 0.5, -0.55, -0.4, 0, -0.6);
+  }
+  return s;
+}
+
+function fallLeaves(scene) {
+  const group = new THREE.Group();
+  group.name = 'seasonal_fall_leaves';
+  const rng = seeded(23);
+  const shapes = [0, 1].map((k) => new THREE.ShapeGeometry(leafShape(k), 6));
+  const mats = ['#C2410C', '#E9851C', '#F2B33D', '#A3241B', '#8B5A2B', '#D9622B']
+    .map((c) => std(c, { side: THREE.DoubleSide, roughness: 0.85 }));
+  for (let i = 0; i < 170; i++) {
+    const leaf = new THREE.Mesh(shapes[i % 2], mats[Math.floor(rng() * mats.length)]);
+    leaf.scale.setScalar(0.022 + rng() * 0.018);
+    // drifted around the room, thicker toward the walls and corners
+    const edge = rng() < 0.55;
+    let x = 0.05 + rng() * 2.82;
+    let z = 0.05 + rng() * 2.82;
+    if (edge) {
+      if (rng() < 0.5) x = 0.05 + rng() * 0.45; else z = 0.05 + rng() * 0.45;
+    }
+    const onRug = x > 0.45 && x < 2.65 && z > 0.45 && z < 2.65;
+    leaf.position.set(x, (onRug ? RUG_TOP : FLOOR_Y) + 0.002 + rng() * 0.003, z);
+    leaf.rotation.set(-Math.PI / 2 + (rng() - 0.5) * 0.35, (rng() - 0.5) * 0.35, rng() * Math.PI * 2);
+    group.add(leaf);
+  }
+  scene.add(group);
+}
+
+// ---- Birthday: presents and a cake ------------------------------------------
+
+function present(w, h, d, box, ribbon) {
+  const group = new THREE.Group();
+  const boxMat = std(box, { roughness: 0.55 });
+  const ribMat = std(ribbon, { roughness: 0.35, metalness: 0.3 });
+  const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), boxMat);
+  body.position.y = h / 2;
+  group.add(body);
+  const r = Math.min(w, d) * 0.14;
+  const band1 = new THREE.Mesh(new THREE.BoxGeometry(w + 0.002, h + 0.002, r), ribMat);
+  const band2 = new THREE.Mesh(new THREE.BoxGeometry(r, h + 0.002, d + 0.002), ribMat);
+  band1.position.y = band2.position.y = h / 2;
+  group.add(band1, band2);
+  [-1, 1].forEach((s) => {
+    const loop = new THREE.Mesh(new THREE.TorusGeometry(r * 1.4, r * 0.35, 8, 20), ribMat);
+    loop.scale.set(1, 0.75, 1);
+    loop.position.set(s * r * 1.2, h + r * 0.9, 0);
+    loop.rotation.set(0, 0, s * 0.5);
+    group.add(loop);
+  });
+  return group;
+}
+
+function hagridIcing() {
+  // the top of the cake: pink frosting with wobbly green piped writing, the
+  // kind a half-giant might do with a teapot spout
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#F4A6C1';
+  ctx.fillRect(0, 0, 512, 512);
+  ctx.fillStyle = '#6FBF4A';
+  ctx.strokeStyle = '#4E9A33';
+  ctx.lineWidth = 3;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  [['Happee', 165, -0.12], ['Birthdae', 260, 0.06], ['Yulei', 360, -0.05]].forEach(([word, y, rot]) => {
+    ctx.save();
+    ctx.translate(256, y);
+    ctx.rotate(rot);
+    ctx.font = 'italic bold 86px "Comic Sans MS", "Marker Felt", cursive';
+    ctx.fillText(word, 0, 0);
+    ctx.strokeText(word, 0, 0);
+    ctx.restore();
+  });
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function birthdayCake() {
+  const group = new THREE.Group();
+  const R = 0.11;
+  const H = 0.075;
+  const frosting = std('#F4A6C1', { roughness: 0.6 });
+  // a slightly lopsided homemade cake
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.97, R, H, 40, 3), frosting);
+  const pos = body.geometry.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const a = Math.atan2(pos.getZ(i), pos.getX(i));
+    const bump = 1 + 0.035 * Math.sin(a * 5) + 0.02 * Math.sin(a * 11 + 1);
+    pos.setX(i, pos.getX(i) * bump);
+    pos.setZ(i, pos.getZ(i) * bump);
+    if (pos.getY(i) > 0) pos.setY(i, pos.getY(i) + 0.004 * Math.sin(a * 3));
+  }
+  body.geometry.computeVertexNormals();
+  body.position.y = H / 2 + 0.004;
+  group.add(body);
+  const top = new THREE.Mesh(new THREE.CircleGeometry(R * 0.95, 40), std('#FFFFFF', { map: hagridIcing(), roughness: 0.6 }));
+  top.rotation.x = -Math.PI / 2;
+  top.position.y = H + 0.0065;
+  group.add(top);
+  const plate = new THREE.Mesh(new THREE.CylinderGeometry(R * 1.3, R * 1.2, 0.004, 40), std('#F7F4EE', { roughness: 0.3 }));
+  plate.position.y = 0.002;
+  group.add(plate);
+
+  // candles round the edge, flames flickering like real ones
+  const flames = [];
+  const flameMat = new THREE.MeshBasicMaterial({ color: '#FFD27A' });
+  const coreMat = new THREE.MeshBasicMaterial({ color: '#FFF6DA' });
+  const candleCols = ['#5BC0EB', '#FDE74C', '#9BC53D', '#FA7921', '#C3423F', '#B57BFF'];
+  candleCols.forEach((c, i) => {
+    const a = (i / candleCols.length) * Math.PI * 2 + 0.3;
+    const candle = new THREE.Group();
+    candle.position.set(Math.cos(a) * R * 0.72, H + 0.006, Math.sin(a) * R * 0.72);
+    const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, 0.04, 10), std(c, { roughness: 0.4 }));
+    stick.position.y = 0.02;
+    candle.add(stick);
+    const wick = new THREE.Mesh(new THREE.CylinderGeometry(0.0006, 0.0006, 0.005, 4), std('#222222'));
+    wick.position.y = 0.0425;
+    candle.add(wick);
+    const flame = new THREE.Group();
+    flame.position.y = 0.046;
+    const outer = new THREE.Mesh(new THREE.SphereGeometry(0.0045, 12, 10), flameMat);
+    outer.scale.set(1, 2.2, 1);
+    outer.position.y = 0.006;
+    const core = new THREE.Mesh(new THREE.SphereGeometry(0.0022, 10, 8), coreMat);
+    core.scale.set(1, 1.8, 1);
+    core.position.y = 0.004;
+    const h = halo('#FFB347', 0.024, 0.5);
+    h.position.y = 0.007;
+    flame.add(outer, core, h);
+    candle.add(flame);
+    flames.push({ flame, halo: h, seed: i * 7.31 });
+    group.add(candle);
+  });
+  const light = new THREE.PointLight('#FFB566', 0.05, 0.6, 2);
+  light.position.y = H + 0.08;
+  group.add(light);
+  // flicker: each flame stretches, leans and dims on its own wobbly rhythm
+  body.onBeforeRender = () => {
+    const t = performance.now() / 1000;
+    let sum = 0;
+    flames.forEach(({ flame, halo: h, seed }) => {
+      const n = 0.5 * Math.sin(t * 9.1 + seed) + 0.3 * Math.sin(t * 15.7 + seed * 2.3) + 0.2 * Math.sin(t * 23.3 + seed * 0.7);
+      flame.scale.set(1 - 0.12 * n, 1 + 0.28 * n, 1 - 0.12 * n);
+      flame.rotation.z = 0.12 * Math.sin(t * 3.3 + seed);
+      flame.rotation.x = 0.1 * Math.sin(t * 2.7 + seed * 1.7);
+      h.material.opacity = 0.4 + 0.2 * n;
+      sum += n;
+    });
+    light.intensity = 0.05 + 0.015 * (sum / flames.length);
+  };
+  return group;
+}
+
+// The seat of the white chair in front of the window, found by dropping a ray
+// onto it, so the cake sits on the cushion.
+function chairSeat(chair) {
+  if (!chair) return null;
+  chair.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(chair);
+  const c = box.getCenter(new THREE.Vector3());
+  const ray = new THREE.Raycaster(new THREE.Vector3(c.x, box.max.y + 0.5, c.z + (box.max.z - box.min.z) * 0.12), new THREE.Vector3(0, -1, 0));
+  const hits = ray.intersectObject(chair, true).filter((h) => h.point.y < box.min.y + (box.max.y - box.min.y) * 0.75);
+  return hits.length ? hits[0].point : null;
+}
+
+function birthdayParty(scene, room) {
+  birthdayBanner(scene);
+  const group = new THREE.Group();
+  group.name = 'seasonal_birthday_party';
+  const seat = chairSeat(room.getObjectByName('Chair1'));
+  const cake = birthdayCake();
+  if (seat) cake.position.copy(seat);
+  else cake.position.set(1.5, RUG_TOP, 1.2);
+  cake.rotation.y = -0.35;
+  group.add(cake);
+  // presents piled on the rug in front of the chair
+  [
+    [0.11, 0.09, 0.11, '#3B82F6', '#FDE047', [1.28, 1.06], 0.4],
+    [0.08, 0.07, 0.08, '#EC4899', '#FFFFFF', [1.4, 1.12], -0.3],
+    [0.14, 0.06, 0.1, '#22C55E', '#EF4444', [1.6, 1.04], 0.15],
+    [0.07, 0.11, 0.07, '#A855F7', '#FDE047', [1.75, 1.14], 0.7],
+    [0.06, 0.05, 0.06, '#F59E0B', '#3B82F6', [1.52, 1.2], -0.6],
+  ].forEach(([w, h, d, box, ribbon, [x, z], rot]) => {
+    const gift = present(w, h, d, box, ribbon);
+    gift.position.set(x, RUG_TOP, z);
+    gift.rotation.y = rot;
+    group.add(gift);
+  });
+  scene.add(group);
+}
+
 // Adds whatever's in season. The humanoid has to be posed first (its head is
 // where the hats go). Returns the hat, if any, so it can join the humanoid's
 // hotspot.
-export default function addSeasonalDecor(scene, robot) {
+export default function addSeasonalDecor(scene, room) {
   const season = currentSeason();
   if (!season) return null;
   if (season === 'birthday') {
-    birthdayBanner(scene);
+    birthdayParty(scene, room);
     return null;
   }
+  if (season === 'christmas') christmasLights(scene);
+  if (season === 'thanksgiving') fallLeaves(scene);
+  const robot = room.getObjectByName('ix_yuleibot');
   const frame = robot && headFrame(robot);
   if (!frame) return null;
   const hat = { christmas: santaHat, newyear: partyHat, thanksgiving: turkeyHat }[season](frame);

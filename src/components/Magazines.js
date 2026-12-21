@@ -6,7 +6,7 @@ import * as THREE from 'three';
 // and the sticker sheet on the floor. Covers are painted on canvases (mockups,
 // not scans). The group is the ix_magazines hotspot; clicking it opens the
 // magazine photos.
-const EDGE_Z = 1.62; // room z where the open magazine's spine sits on the floor's right edge
+const EDGE_Z = 1.3; // room z where the open magazine's spine sits on the floor's right edge
 const FLOOR_EDGE_X = 2.921; // the floor's right edge (tool chest side)
 const FLOOR_Y = 0.1524;
 const DROOP = 1.25; // how far the hanging half bends down over the edge (radians)
