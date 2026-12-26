@@ -319,11 +319,12 @@ export default function InfoPanel({ onClose, contentKey }) {
           }}>
             <img
               src={content.headshot}
-              alt="Headshot"
+              alt="Yulei holding a robot"
               style={{
-                width: '180px',
-                height: '180px',
-                borderRadius: '50%',
+                width: '260px',
+                maxWidth: '100%',
+                aspectRatio: '1 / 1',
+                borderRadius: '10px',
                 objectFit: 'cover',
                 border: '4px solid #233C67',
                 boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)'
