@@ -10,6 +10,7 @@ import addLanternLamp from './LanternLamp';
 import addMagazines from './Magazines';
 import addRombah from './Rombah';
 import addGeigerGuzzler from './GeigerGuzzler';
+import addCarinaStar from './CarinaStar';
 import enlargeShelf, { layoutShelfTop } from './ShelfLayout';
 import poseHandsBehindHead from './RobotPose';
 import makePlacard from './Placard';
@@ -404,6 +405,9 @@ function setupScene(mountRef, setLoading) {
   // model of the H3D radiation-mapping UGV, on the floor in front of the shelf
   const geigerGuzzler = addGeigerGuzzler(scene);
   registerInteractive(geigerGuzzler, outlinedMeshes, navigationMeshes, outlinePairs);
+  // Carina Star and its car unit, in the last top-row cubby of the shelf
+  const carinaStar = addCarinaStar(scene);
+  registerInteractive(carinaStar, outlinedMeshes, navigationMeshes, outlinePairs);
   // records on the walls: clicking one plays it in the music player
   addWallRecords(scene).forEach((record) => registerInteractive(record, outlinedMeshes, navigationMeshes, outlinePairs));
   const currentRead = addCurrentReading(scene);

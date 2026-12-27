@@ -11,6 +11,7 @@ export const LABELS = {
   ix_FRC: "FIRST Robotics",
   ix_grocery_getter: "Grocery Getter",
   ix_rombah: "Rombah",
+  ix_carina_star: "Carina Star",
   ix_geiger_guzzler: "Geiger Guzzler",
   ix_current_read: "Currently Reading",
   ix_toolbench: "Dev Skills & Tools",
@@ -104,7 +105,7 @@ export const CONTENT = {
     sections: [
       {
         heading: "The Bookshelf",
-        intro: "Each item on this shelf represents a chapter of my work (holy cornball) - the MBot covers SLAM & perception, the circuit board covers my embedded systems experience, and a scale replica of my high school FRC robot + a corresponding trophy covers FIRST Robotics. My all-time favorite is still Romba, my first ever robot from 7th grade, hoping to replace the shop vacuum. More to come! Click them individually for the full story. Below are the projects that don't live on the shelf (yet).",
+        intro: "Each item on this shelf represents a chapter of my work (holy cornball) - the MBot covers SLAM & perception, the circuit board covers my embedded systems experience, and a scale replica of my high school FRC robot + a corresponding trophy covers FIRST Robotics. The frosted star is Carina Star, a Christmas present that finds your car. My all-time favorite is still Romba, my first ever robot from 7th grade, hoping to replace the shop vacuum. More to come! Click them individually for the full story. Below are the projects that don't live on the shelf (yet).",
         bullets: []
       },
       {
@@ -383,6 +384,94 @@ export const CONTENT = {
       }
     ],
     chips: ["ROS 2", "Nav2", "Cartographer SLAM", "EKF Sensor Fusion", "NVIDIA Jetson AGX Orin", "Ouster LiDAR", "RealSense", "STM32", "CycloneDDS", "PTP", "Ackermann Drive"]
+  },
+
+  ix_carina_star: {
+    title: "Carina Star",
+    subtitle: "(a star that leads back to your car, and a Christmas present)",
+    photos: [
+      { src: "/images/CarinaStar/carina_star.jpg", caption: "Carina Star, v2.3 (Blender render)" },
+      { src: "/images/CarinaStar/screen_demo.gif", caption: "The screens in action: park, walk away, follow the arrow back" },
+      { src: "/images/CarinaStar/all_screens.jpg", caption: "Every screen the star can show" },
+      { src: "/images/CarinaStar/case_exploded.jpg", caption: "Exploded: screen board up front, battery and compass in the back tray" },
+      { src: "/images/CarinaStar/case_closed.jpg", caption: "Closed, in clear PETG" },
+      { src: "/images/CarinaStar/case_engraved_side.jpg", caption: "Carina Star engraved on the side, next to the USB-C opening" },
+      { src: "/images/CarinaStar/case_v2_3_blender.jpg", caption: "Case v2.3 in Blender: both halves, inside and out, and the lanyard hole" },
+      { src: "/images/CarinaStar/car_unit_case.jpg", caption: "Carina Car: the little box that lives on the car's USB port" }
+    ],
+    sections: [
+      {
+        intro: "One of my close friends finds getting back to her car after a day out really annoying. Find My technically solves this, but she doesn't love the UI, and I didn't want her Christmas present to be another app to learn. People have used the North Star to find their way for centuries, so I made her a star that leads back to her car: a little 3D printed star with a round screen that shows an arrow, a distance, and a few words like \"turn left\" or \"go this way.\" Skip airtags and map...(Carina is a real constellation, and it also happens to start with \"car.\")"
+      },
+      {
+        heading: "It works!",
+        intro: "Gifted as a Christmas present!! (after passing three field tests: a Whole Foods run, a drive across town, and a walk around a neighborhood)"
+      },
+      {
+        heading: "How it works",
+        bullets: [
+          "Tap the screen when you park, and the star saves the spot",
+          "On the way back, GPS works out how far the car is and in which direction, the compass works out which way you're facing, and the arrow shows the difference: gold means turn, green means walk",
+          "\"You made it\" only shows once you've actually left and come back",
+          "Hold the screen for a second for the menu (battery, set compass, turn off). It sleeps after five minutes and wakes up on touch"
+        ]
+      },
+      {
+        heading: "Carina Car (for when you forget to tap)",
+        intro: "I kept asking myself what happens if you forget to tap, because I definitely would, or abandon the device altogether for sake of increased friction in habitual user experience. So there's a second piece: a tiny ESP32-C3 in a snap-together box that plugs into the car's USB port and sends out a Bluetooth signal five times a second while the car is on. When the car turns off, the signal stops, and the star saves the spot all by itself (and buzzes once, even with the screen off). If her USB port stays on after the engine, the star notices the signal getting weaker at walking speed and uses the last spot where it was strong."
+      },
+      {
+        heading: "What's inside",
+        bullets: [
+          "Electronics: a Waveshare ESP32-S3 with a round 240 x 240 touchscreen, an M10 GPS, a SparkFun ICM-20948 9-axis IMU as the compass, a coin vibration motor on a MOSFET board, and a 1000 mAh LiPo that charges over USB-C",
+          "Code: C++ (Arduino), with a pixel art UI, a hand-rolled GPS parser (UBX and NMEA), and a Kalman filter on the compass",
+          "Case: a two-part star (about 107 x 103 x 30 mm) printed in clear PETG on my Elegoo Centauri Carbon, closed with three M3 screws, with a lanyard hole and \"Carina Star\" engraved on the side"
+        ]
+      },
+      {
+        heading: "The compass",
+        bullets: [
+          "Set compass: roll the star around in every direction once, and it fits an ellipsoid to the magnetic readings to cancel out its own motor, screws and battery",
+          "A Kalman filter predicts each turn from the gyro, corrects it with gravity and the magnetic field, trusts each one less when it looks disturbed, and learns the gyro's drift",
+          "Lay me flat, then stand me up: gravity tells it which way the star's top points. This replaced \"set north,\" because for something inspired by the North Star, it had one pretty ironic problem: you had to find north yourself to set it up"
+        ]
+      },
+      {
+        heading: "The Kalman filter (the real MVP)",
+        intro: "The first version pointed the arrow straight from the raw sensor readings, and on the drive across town it went all over the place. Walking shakes the accelerometer, the gyro slowly drifts, and every car, lamppost and phone nearby bends the magnetic field. Each sensor is wrong in its own way, so v7 lets them check each other. It's an error-state Kalman filter I wrote by hand in C++ (no libraries) that runs on every IMU reading:",
+        bullets: [
+          "What it tracks: six numbers. Three are tiny rotation errors in which way the star thinks is up and which way is north, and three are the gyro's drift on each axis, so it learns the gyro's bias as it goes instead of needing a calibration",
+          "Predict: the gyro turns the star's idea of up and north, and the filter grows its own uncertainty to match (by a little for every second of rotation noise and bias wander)",
+          "Correct with gravity: the accelerometer says where down is, but only counts for as much as it deserves. The more the reading strays from 1 g (walking, a bump), the less it's trusted, and past 0.4 g of shake it's ignored entirely",
+          "Correct with the magnet: the magnetic field is only allowed to turn the compass, never tilt it, and it's trusted less the further its strength is from what calibration expects. More than 40% off and it's skipped entirely (and past 25% off, the screen warns \"metal nearby\")",
+          "Knowing when it's wrong: if a steady magnet keeps disagreeing by more than 35° for 2.5 seconds, the filter assumes it's the one that's confused and loosens up so it can swing back. A hard knock that leaves it clearly tilted for half a second starts it over",
+          "The chip's own low-pass filters (which the library leaves off) clean up the readings before they get there",
+          "In simulation, heading error dropped from 1.1° to 0.3° held in a hand, and from 5.5° to 3.9° while walking. In real life the arrow went from twitchy to calm",
+          "Bonus: a second, smaller Kalman filter smooths the GPS position, moving with the measured walking speed and correcting toward each reading. One GPS reading far off gets ignored, but four in a row means the filter is the one that's lost, so it starts over"
+        ]
+      },
+      {
+        heading: "Building...",
+        intro: "Two weeks, start to finish, and a lot of it in the last three days.",
+        bullets: [
+          "I originally wanted local map data and real walking directions. An arrow and a distance turned out to be way simpler (and cuter), so the map got cut",
+          "The screens went through several looks in a single day, from curved text and cute characters (too juvenile) to the pixel art star that stayed",
+          "I realized two days before Christmas that I had never ordered the GPS. It showed up on Christmas Eve, got wired in that evening (inhaled plenty of solder smoke yum), and the star and car unit were talking by 11:30 PM",
+          "Christmas Day: the M2 screw heads stripped and the compass solder joints kept failing, so the case went to v2.3 with M3 screws and the joints got redone",
+          "The first drive across town broke too many times to count. It told me I'd reached my car about three seconds after I saved the spot, the arrow went all over the place, and one automatic save kept the old target 2.5 miles away. v7 fixed all of it: arrival needs leaving and coming back, the car spot is averaged for up to 45 seconds, the compass got its Kalman filter, and old trips can't leak into new ones"
+        ]
+      },
+      {
+        heading: "What I learned...",
+        bullets: [
+          "Design for the person, not the spec sheet! Every feature was weighed against \"would she ever have to think about this?\" That killed the map, the button, the slide switch and setting north",
+          "Order the long-lead part first (looking at you, GPS)",
+          "Test where it'll actually be used. The desk never showed the early arrival or the jumpy arrow, and one drive across town did",
+          "Simulate what you can't easily repeat. Before v7 went on the star, I checked the compass filter and the car spot against simulated walks and 300 simulated drives, which cut the saved-spot error by more than half when the GPS has just switched on"
+        ]
+      }
+    ],
+    chips: ["ESP32-S3", "ESP32-C3", "C++", "GPS", "IMU", "Kalman Filter", "Bluetooth LE", "Pixel Art UI", "3D Printing", "Blender"]
   },
 
   ix_rombah: {

@@ -1,5 +1,5 @@
 export const SHELF_GROUP_KEY = 'ix_shelf';
-export const SHELF_ITEM_KEYS = ['ix_mbot', 'ix_embedded', 'ix_FRC', 'ix_grocery_getter', 'ix_rombah'];
+export const SHELF_ITEM_KEYS = ['ix_mbot', 'ix_embedded', 'ix_FRC', 'ix_grocery_getter', 'ix_rombah', 'ix_carina_star'];
 // Geiger Guzzler stands on the floor in front of the shelf: clickable on its
 // own from the room, and one of the projects (glowing, clickable) once the
 // shelf view is open.

@@ -13,7 +13,7 @@ const WORK_ITEMS = [
   {
     label: 'Projects',
     focusShelf: true,
-    children: ['ix_geiger_guzzler', 'ix_grocery_getter', 'ix_mbot', 'ix_embedded', 'ix_FRC', 'ix_rombah'],
+    children: ['ix_geiger_guzzler', 'ix_carina_star', 'ix_grocery_getter', 'ix_mbot', 'ix_embedded', 'ix_FRC', 'ix_rombah'],
   },
 ];
 
@@ -29,6 +29,7 @@ const DESCRIPTORS = {
   ix_FRC: 'FRC Team 3322 captain and design lead',
   ix_grocery_getter: 'grocery-fetching robot: intake, flywheel and CAD',
   ix_rombah: 'my first robot, a homemade Roomba',
+  ix_carina_star: 'a handheld star that points back to your parked car',
 };
 
 // Everything else (records, magazine, book, plant, photos) is an easter egg:

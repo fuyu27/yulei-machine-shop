@@ -10,7 +10,7 @@ import * as THREE from 'three';
 //
 // Seen from the shelf view, left to right:
 //   top:        Rombah, Grocery Getter (spread evenly, layoutShelfTop)
-//   top row:    records, MBot, embedded board, (empty)
+//   top row:    records, MBot, embedded board, Carina Star (CarinaStar.js)
 //   bottom row: (empty), tin toolbox, FRC robot + trophy, books
 //   (plus electronics clutter behind the embedded board; ShelfClutter.js)
 const SCALE = 1.2;
