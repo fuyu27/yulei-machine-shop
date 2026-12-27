@@ -391,7 +391,14 @@ export const CONTENT = {
     subtitle: "(a star that leads back to your car, and a Christmas present)",
     photos: [
       { src: "/images/CarinaStar/carina_star.jpg", caption: "Carina Star, v2.3 (Blender render)" },
+      { src: "/images/CarinaStar/finished_by_the_tree.jpg", caption: "Finished, by the tree (and still looking for GPS indoors)" },
       { src: "/images/CarinaStar/screen_demo.gif", caption: "The screens in action: park, walk away, follow the arrow back" },
+      { src: "/images/CarinaStar/night_drive_test.jpg", caption: "Outdoor test at night: 2.5 mi, go this way" },
+      { src: "/images/CarinaStar/first_assembly.jpg", caption: "First fit: screen board, GPS, compass, motor board and battery in the case" },
+      { src: "/images/CarinaStar/bench_wiring.jpg", caption: "Wiring the compass under the magnifier" },
+      { src: "/images/CarinaStar/solder_debugging.jpg", caption: "Redoing the compass solder joints that kept failing" },
+      { src: "/images/CarinaStar/first_buzz_poster.jpg", video: "/images/CarinaStar/first_buzz.mp4", caption: "First buzz from the vibration motor" },
+      { src: "/images/CarinaStar/compass_first_readings_poster.jpg", video: "/images/CarinaStar/compass_first_readings.mp4", caption: "First compass readings streaming into the Serial Monitor" },
       { src: "/images/CarinaStar/all_screens.jpg", caption: "Every screen the star can show" },
       { src: "/images/CarinaStar/case_exploded.jpg", caption: "Exploded: screen board up front, battery and compass in the back tray" },
       { src: "/images/CarinaStar/case_closed.jpg", caption: "Closed, in clear PETG" },
@@ -404,11 +411,11 @@ export const CONTENT = {
         intro: "One of my close friends finds getting back to her car after a day out really annoying. Find My technically solves this, but she doesn't love the UI, and I didn't want her Christmas present to be another app to learn. People have used the North Star to find their way for centuries, so I made her a star that leads back to her car: a little 3D printed star with a round screen that shows an arrow, a distance, and a few words like \"turn left\" or \"go this way.\" Skip airtags and map...(Carina is a real constellation, and it also happens to start with \"car.\")"
       },
       {
-        heading: "It works!",
+        heading: "Verdict",
         intro: "Gifted as a Christmas present!! (after passing three field tests: a Whole Foods run, a drive across town, and a walk around a neighborhood)"
       },
       {
-        heading: "How it works",
+        heading: "Mechanics",
         bullets: [
           "Tap the screen when you park, and the star saves the spot",
           "On the way back, GPS works out how far the car is and in which direction, the compass works out which way you're facing, and the arrow shows the difference: gold means turn, green means walk",
@@ -417,11 +424,11 @@ export const CONTENT = {
         ]
       },
       {
-        heading: "Carina Car (for when you forget to tap)",
-        intro: "I kept asking myself what happens if you forget to tap, because I definitely would, or abandon the device altogether for sake of increased friction in habitual user experience. So there's a second piece: a tiny ESP32-C3 in a snap-together box that plugs into the car's USB port and sends out a Bluetooth signal five times a second while the car is on. When the car turns off, the signal stops, and the star saves the spot all by itself (and buzzes once, even with the screen off). If her USB port stays on after the engine, the star notices the signal getting weaker at walking speed and uses the last spot where it was strong."
+        heading: "Contingency",
+        intro: "I kept asking myself what happens if you forget to tap, because I definitely would, or abandon the device altogether for sake of increased friction in habitual user experience. So there's a second piece, Carina Car: a tiny ESP32-C3 in a snap-together box that plugs into the car's USB port and sends out a Bluetooth signal five times a second while the car is on. When the car turns off, the signal stops, and the star saves the spot all by itself (and buzzes once, even with the screen off). If her USB port stays on after the engine, the star notices the signal getting weaker at walking speed and uses the last spot where it was strong."
       },
       {
-        heading: "What's inside",
+        heading: "Anatomy",
         bullets: [
           "Electronics: a Waveshare ESP32-S3 with a round 240 x 240 touchscreen, an M10 GPS, a SparkFun ICM-20948 9-axis IMU as the compass, a coin vibration motor on a MOSFET board, and a 1000 mAh LiPo that charges over USB-C",
           "Code: C++ (Arduino), with a pixel art UI, a hand-rolled GPS parser (UBX and NMEA), and a Kalman filter on the compass",
@@ -429,7 +436,7 @@ export const CONTENT = {
         ]
       },
       {
-        heading: "The compass",
+        heading: "Bearing",
         bullets: [
           "Set compass: roll the star around in every direction once, and it fits an ellipsoid to the magnetic readings to cancel out its own motor, screws and battery",
           "A Kalman filter predicts each turn from the gyro, corrects it with gravity and the magnetic field, trusts each one less when it looks disturbed, and learns the gyro's drift",
@@ -437,7 +444,7 @@ export const CONTENT = {
         ]
       },
       {
-        heading: "The Kalman filter (the real MVP)",
+        heading: "Consensus",
         intro: "The first version pointed the arrow straight from the raw sensor readings, and on the drive across town it went all over the place. Walking shakes the accelerometer, the gyro slowly drifts, and every car, lamppost and phone nearby bends the magnetic field. Each sensor is wrong in its own way, so v7 lets them check each other. It's an error-state Kalman filter I wrote by hand in C++ (no libraries) that runs on every IMU reading:",
         bullets: [
           "What it tracks: six numbers. Three are tiny rotation errors in which way the star thinks is up and which way is north, and three are the gyro's drift on each axis, so it learns the gyro's bias as it goes instead of needing a calibration",
@@ -451,7 +458,7 @@ export const CONTENT = {
         ]
       },
       {
-        heading: "Building...",
+        heading: "Toil",
         intro: "Two weeks, start to finish, and a lot of it in the last three days.",
         bullets: [
           "I originally wanted local map data and real walking directions. An arrow and a distance turned out to be way simpler (and cuter), so the map got cut",
@@ -462,7 +469,7 @@ export const CONTENT = {
         ]
       },
       {
-        heading: "What I learned...",
+        heading: "Hindsight",
         bullets: [
           "Design for the person, not the spec sheet! Every feature was weighed against \"would she ever have to think about this?\" That killed the map, the button, the slide switch and setting north",
           "Order the long-lead part first (looking at you, GPS)",
