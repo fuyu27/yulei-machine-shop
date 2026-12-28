@@ -30,7 +30,8 @@ import addTitleText from './TitleText';
 import addMenuText from './MenuText';
 
 // Opacity of the navy wash over the background wallpaper (0 = raw photo, 1 = solid navy).
-const BACKGROUND_TINT = 0.55;
+// LoadingScreen.css uses the same wash, so the loading screen fades into the room seamlessly.
+const BACKGROUND_TINT = 0.2;
 
 // Grocery Getter placement in room coordinates (meters): on the floor
 // (y = 0.153) to the left of the laptop, by the end of the shelf, scaled up so
@@ -149,7 +150,13 @@ function registerInteractive(root, outlinedMeshes, navigationMeshes, outlinePair
   return interactiveGroups;
 }
 
-function setupScene(mountRef, setLoading) {
+// Size of the room's GLB, for the loading bar when the server doesn't say
+// (compressed responses have no usable total).
+const ROOM_BYTES = 6971460;
+
+// onProgress gets the room's download progress (0-100); onReady is called once
+// the room is built (or failed to load).
+function setupScene(mountRef, { onProgress, onReady }) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 1000);
   
@@ -342,14 +349,15 @@ function setupScene(mountRef, setLoading) {
     console.log('Total interactive groups:', Object.keys(interactiveGroups).length);
     console.log('Total interactive meshes:', outlinedMeshes.length);
     dimEnvironment(scene);
-    setLoading(false);
+    onReady();
   },
   (progress) => {
-    console.log('Loading progress:', (progress.loaded / progress.total * 100).toFixed(2) + '%');
+    const total = progress.lengthComputable && progress.total ? progress.total : ROOM_BYTES;
+    onProgress(Math.min(100, (progress.loaded / total) * 100));
   },
   (error) => {
     console.error('Error loading GLB model:', error);
-    setLoading(false);
+    onReady();
   });
 
   // Grocery Getter: separate GLB built from the Fusion FBX export: stood

@@ -38,20 +38,21 @@
   transition: all 0.3s ease;
 }
 
+/* LinkedIn navy, GitHub terracotta, Kaggle pale yellow, email light blue */
 .kaggle-floater {
-  background-color: #20beff;
+  background-color: #f4efc4;
 }
 
 .github-floater {
-  background-color: #000000;
+  background-color: #d46f50;
 }
 
 .linkedin-floater {
-  background-color: #3b82f6;
+  background-color: #30316d;
 }
 
 .email-floater {
-  background-color: #f87171;
+  background-color: #74a3d2;
 }
 
 .social-btn:hover .floater {
@@ -73,19 +74,19 @@
 }
 
 .kaggle-icon {
-  border-color: #20beff;
+  border-color: #f4efc4;
 }
 
 .github-icon {
-  border-color: #000000;
+  border-color: #d46f50;
 }
 
 .linkedin-icon {
-  border-color: #3b82f6;
+  border-color: #30316d;
 }
 
 .email-icon {
-  border-color: #f87171;
+  border-color: #74a3d2;
 }
 
 .social-path {
@@ -93,8 +94,13 @@
   transition: fill 0.3s ease;
 }
 
+/* navy on the pale yellow button, where white wouldn't show */
+.kaggle-icon .social-path {
+  fill: #30316d;
+}
+
 .social-btn:hover .social-path {
-  fill: #171543;
+  fill: #30316d;
 }
 
 /* Mobile responsive */

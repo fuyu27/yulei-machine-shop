@@ -1,11 +1,11 @@
 import * as THREE from 'three';
 
 // Wood plank floor, painted on a canvas and laid over the room's floor slab.
-// Same brown as the floor's original flat color, with low-contrast boards and
-// grain so it reads as wood without pulling focus.
+// A warm mid oak, between the pale shelf and the dark walnut the floor used to
+// be, with low-contrast boards and grain so it reads as wood without pulling focus.
 const FLOOR_SIZE = 2.921; // the slab spans x and z 0..2.921 (meters)
 const PLANK_WIDTH = FLOOR_SIZE / 20; // ~14.6 cm boards
-const BASE = [82, 64, 50]; // the floor's original color, #523F32
+const BASE = [130, 97, 69];
 
 function seeded(seed) {
   // small deterministic PRNG so the floor looks the same on every load
@@ -46,7 +46,7 @@ function paintPlanks(size) {
         const freq = (1 + rand() * 3) / len;
         const phase = rand() * Math.PI * 2;
         const dark = rand() < 0.6;
-        ctx.strokeStyle = dark ? 'rgba(40,28,20,0.18)' : 'rgba(140,110,85,0.10)';
+        ctx.strokeStyle = dark ? 'rgba(92,60,36,0.18)' : 'rgba(214,176,136,0.14)';
         ctx.lineWidth = 0.6 + rand() * 1.4;
         ctx.beginPath();
         for (let t = 0; t <= len; t += 6) {
@@ -58,12 +58,12 @@ function paintPlanks(size) {
       }
 
       // end joint
-      ctx.fillStyle = 'rgba(30,21,15,0.55)';
+      ctx.fillStyle = 'rgba(74,48,29,0.55)';
       ctx.fillRect(x + len - 1, y0, 2, rowH);
       x += len;
     }
     // long seam between rows
-    ctx.fillStyle = 'rgba(30,21,15,0.6)';
+    ctx.fillStyle = 'rgba(74,48,29,0.6)';
     ctx.fillRect(0, y0, size, 2);
   }
   return canvas;

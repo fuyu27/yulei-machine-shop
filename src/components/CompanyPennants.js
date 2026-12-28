@@ -1,19 +1,19 @@
 import * as THREE from 'three';
 
 // Small felt pennants: the companies Yulei has worked at, stacked on the left
-// wall under the blue record in the back corner (most recent on top), and a
-// big Michigan one on the back wall, above and left of the photo frames over
+// wall under the blue record in the back corner (most recent on top, the middle one set to the side), and a
+// big Michigan one on the back wall, above the photo frames over
 // the tool chest. Text only, in plain pennant colors, not the companies'
 // logos. Decor, not clickable.
 const WALL_OFFSET = 0.022; // just off a wall's face, like the photo frames
 const PENNANTS = [
   // left wall: at = [z, y]
-  { text: 'H3D', felt: '#1F5E4B', ink: '#F4E9C8', wall: 'left', at: [0.5, 1.5], tilt: 0.05 },
-  { text: 'BOEING', felt: '#1D3F8F', ink: '#FFFFFF', wall: 'left', at: [0.47, 1.365], tilt: -0.035 },
-  { text: 'AMAZON ROBOTICS', felt: '#2B2F38', ink: '#F2A93B', wall: 'left', at: [0.5, 1.23], tilt: 0.03 },
+  { text: 'H3D', felt: '#1F5E4B', ink: '#F4E9C8', wall: 'left', at: [0.53, 1.5], tilt: 0.05 },
+  { text: 'BOEING', felt: '#1D3F8F', ink: '#FFFFFF', wall: 'left', at: [0.35, 1.365], tilt: -0.035 },
+  { text: 'AMAZON ROBOTICS', felt: '#2B2F38', ink: '#F2A93B', wall: 'left', at: [0.53, 1.23], tilt: 0.03 },
   // back wall: at = [x, y] (the porthole window fills the wall right up to
   // the frames, so it goes above them)
-  { text: 'MICHIGAN', felt: '#00274C', ink: '#FFCB05', wall: 'back', at: [2.2, 2.1], tilt: -0.03, scale: 2 },
+  { text: 'MICHIGAN', felt: '#00274C', ink: '#FFCB05', wall: 'back', at: [2.36, 2.1], tilt: -0.03, scale: 2 },
 ];
 const LENGTH = 0.27; // each pennant, sleeve to tip
 const HEIGHT = 0.1;

@@ -4,8 +4,10 @@ import * as THREE from 'three';
 // hands tucked behind its head. The GLB's links are separate sibling parts
 // (no skeleton), so each arm is moved like the real robot's joints:
 //   shoulder  - the whole arm swings about the shoulder joint
-//   elbow     - the elbow and forearm roll about the upper arm, then fold
-//               about the elbow hinge, so the forearm points at the hand's spot
+//   elbow     - the elbow part and forearm roll about the motor's shaft, then the
+//               forearm folds about the elbow hinge to point at the hand's
+//               spot. The elbow part never folds: its motor sits inside the
+//               upper arm and would stick out of it
 //   wrist     - the hand rolls about the forearm to lie flat on the head
 // Joint pivots are found where neighboring parts touch, so this follows the
 // robot wherever it is placed in the room.
@@ -35,9 +37,9 @@ const HAND_HEAD = 0.04; // m along the spine from the head's center
 const HAND_HALF = 0.03; // m, how far the hand's center sits behind the head
 const TWISTS = 36; // wrist roll angles tried, to lay each hand flat
 
-const center = (object) => new THREE.Box3().setFromObject(object).getCenter(new THREE.Vector3());
+export const center = (object) => new THREE.Box3().setFromObject(object).getCenter(new THREE.Vector3());
 
-function applyWorld(object, matrix) {
+export function applyWorld(object, matrix) {
   object.updateWorldMatrix(true, false);
   const local = object.parent.matrixWorld.clone().invert().multiply(matrix).multiply(object.matrixWorld);
   local.decompose(object.position, object.quaternion, object.scale);
@@ -50,8 +52,8 @@ function rotateAbout(point, q) {
     .multiply(new THREE.Matrix4().makeRotationFromQuaternion(q))
     .multiply(new THREE.Matrix4().makeTranslation(-point.x, -point.y, -point.z));
 }
-const spinAbout = (point, axis, angle) => rotateAbout(point, new THREE.Quaternion().setFromAxisAngle(axis, angle));
-const turnAbout = (point, from, to) => rotateAbout(point, new THREE.Quaternion().setFromUnitVectors(
+export const spinAbout = (point, axis, angle) => rotateAbout(point, new THREE.Quaternion().setFromAxisAngle(axis, angle));
+export const turnAbout = (point, from, to) => rotateAbout(point, new THREE.Quaternion().setFromUnitVectors(
   from.clone().normalize(), to.clone().normalize()));
 
 // sampled world-space vertices of an object's meshes
@@ -69,7 +71,7 @@ function samplePoints(object, stride = 3) {
 }
 
 // the joint between two parts: the middle of where their surfaces touch
-function jointBetween(a, b) {
+export function jointBetween(a, b) {
   const cell = 0.01;
   const key = (x, y, z) => `${x},${y},${z}`;
   const grid = new Map();
@@ -93,6 +95,14 @@ function jointBetween(a, b) {
     if (near) { sum.add(p); count += 1; }
   });
   return count ? sum.divideScalar(count) : center(a).add(center(b)).multiplyScalar(0.5);
+}
+
+// the far end of the elbow part's motor, which reaches up inside the upper arm
+function shaftEnd(elbow, hinge) {
+  const points = samplePoints(elbow, 1);
+  const reach = Math.max(...points.map((p) => p.distanceTo(hinge)));
+  const tip = new THREE.Box3().setFromPoints(points.filter((p) => p.distanceTo(hinge) > reach - 0.006));
+  return tip.getCenter(new THREE.Vector3());
 }
 
 // two-bone IK: the elbow position that puts the hand at goal, bending toward pole
@@ -138,6 +148,8 @@ export default function poseHandsBehindHead(robot) {
 
     const S = index === 0 ? shoulderR : shoulderL;
     const E = jointBetween(upperArm, elbow);
+    const K = jointBetween(elbow, forearm); // the hinge the forearm folds on
+    const shaft = shaftEnd(elbow, K);
     const W = jointBetween(forearm, hand);
     const H = center(hand);
     const upperLen = E.distanceTo(S);
@@ -152,29 +164,27 @@ export default function poseHandsBehindHead(robot) {
     // shoulder: swing the whole arm so the elbow lands on its spot
     const m1 = turnAbout(S, E.clone().sub(S), elbowAt.clone().sub(S));
     whole.forEach((p) => applyWorld(p, m1));
-    const upperDir = elbowAt.clone().sub(S).normalize();
     let handAt = H.clone().applyMatrix4(m1);
     let wristAt = W.clone().applyMatrix4(m1);
+    const hingeAt = K.clone().applyMatrix4(m1);
+    const shaftDir = hingeAt.clone().sub(shaft.applyMatrix4(m1)).normalize();
 
-    // elbow: roll about the upper arm until the forearm is in the plane of
-    // the goal, then fold about the elbow hinge onto it
-    const flat = (v) => v.clone().addScaledVector(upperDir, -v.dot(upperDir));
-    const want = goal.clone().sub(elbowAt);
-    const have = flat(handAt.clone().sub(elbowAt));
-    const roll = Math.atan2(
-      new THREE.Vector3().crossVectors(have, flat(want)).dot(upperDir),
-      have.dot(flat(want)),
-    );
-    const m2 = spinAbout(elbowAt, upperDir, roll);
+    // elbow: roll about the motor's shaft until the forearm is in the plane of
+    // the goal, then fold the forearm about its hinge onto it
+    const flat = (v) => v.clone().addScaledVector(shaftDir, -v.dot(shaftDir));
+    const want = flat(goal.clone().sub(hingeAt));
+    const have = flat(handAt.clone().sub(hingeAt));
+    const roll = Math.atan2(new THREE.Vector3().crossVectors(have, want).dot(shaftDir), have.dot(want));
+    const m2 = spinAbout(hingeAt, shaftDir, roll);
     lower.forEach((p) => applyWorld(p, m2));
     handAt = handAt.applyMatrix4(m2);
     wristAt = wristAt.applyMatrix4(m2);
-    const m3 = turnAbout(elbowAt, handAt.clone().sub(elbowAt), want);
-    lower.forEach((p) => applyWorld(p, m3));
+    const m3 = turnAbout(hingeAt, handAt.clone().sub(hingeAt), goal.clone().sub(hingeAt));
+    [forearm, hand].forEach((p) => applyWorld(p, m3));
     wristAt = wristAt.applyMatrix4(m3);
 
     // wrist: roll the hand about the forearm so it lies flattest on the head
-    const axis = wristAt.clone().sub(elbowAt).normalize();
+    const axis = wristAt.clone().sub(hingeAt).normalize();
     const points = samplePoints(hand, 9);
     let best = { angle: 0, span: Infinity };
     for (let t = 0; t < TWISTS; t += 1) {

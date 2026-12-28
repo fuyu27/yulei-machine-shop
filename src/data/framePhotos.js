@@ -7,7 +7,7 @@
 // to fill its frame.
 //
 // Left wall frames without a photo here are hidden; the left wall photos are
-// then re-hung in the rows of LEFT_WALL_LAYOUT below (so `at` for the left
+// then re-hung at the spots in LEFT_WALL_LAYOUT below (so `at` for the left
 // wall is only how a photo finds its frame in the original model).
 
 const FRAME_PHOTOS = {
@@ -37,41 +37,26 @@ const FRAME_PHOTOS = {
   ],
 };
 
-// How the left wall photos are hung: rows of photos (by src, left to right as
-// seen from inside the room), each row centered on centerZ along the wall at
-// height y (meters), with about `gap` meters between neighbouring frames.
-// `jitter` (meters) nudges each frame up/down and spacing a little so the
-// wall looks hung by hand rather than ruler-straight.
+// Where the left wall photos hang: [z, y] of each frame's center (meters; z
+// grows to the left as seen from inside the room, y up from the ground).
+// Spread over the whole wall from the lamp to the record, at uneven heights
+// so it looks hung by hand, reaching lower at the open end past the shelf.
+// Frames are 0.13 - 0.2 m wide and 0.1 - 0.25 m tall.
 export const LEFT_WALL_LAYOUT = {
-  centerZ: 1.6,
-  gap: 0.07,
-  jitter: 0.04,
-  rows: [
-    {
-      y: 2.05,
-      photos: [
-        '/images/frames/gross_fish.jpg',
-        '/images/frames/new_bio.jpg',
-        '/images/frames/lab_couch.jpg',
-        '/images/frames/ar_desk.jpg',
-        '/images/frames/with_friends_zine_1.jpg',
-        '/images/frames/robotics_department_hosting.jpg',
-        '/images/frames/fish_bowl.jpg',
-      ],
-    },
-    {
-      y: 1.72,
-      photos: [
-        '/images/frames/with_friends_zine_2.jpg',
-        '/images/frames/winnie_yao.jpg',
-        '/images/frames/with_friends_essay.jpg',
-        '/images/frames/food.jpg',
-        '/images/frames/pied_piper.jpg',
-        '/images/frames/lab_peace_sign.jpg',
-        '/images/frames/goofy_ar.jpg',
-      ],
-    },
-  ],
+  '/images/frames/fish_bowl.jpg': [2.67, 1.86],
+  '/images/frames/robotics_department_hosting.jpg': [2.64, 1.56],
+  '/images/frames/with_friends_essay.jpg': [2.65, 1.29],
+  '/images/frames/new_bio.jpg': [2.39, 1.98],
+  '/images/frames/with_friends_zine_1.jpg': [2.36, 1.73],
+  '/images/frames/food.jpg': [2.32, 1.46],
+  '/images/frames/lab_couch.jpg': [2.07, 1.87],
+  '/images/frames/gross_fish.jpg': [2.05, 1.61],
+  '/images/frames/ar_desk.jpg': [1.77, 2.0],
+  '/images/frames/goofy_ar.jpg': [1.8, 1.73],
+  '/images/frames/pied_piper.jpg': [1.48, 2.05],
+  '/images/frames/lab_peace_sign.jpg': [1.46, 1.75],
+  '/images/frames/winnie_yao.jpg': [1.12, 1.91],
+  '/images/frames/with_friends_zine_2.jpg': [1.17, 1.65],
 };
 
 export default FRAME_PHOTOS;

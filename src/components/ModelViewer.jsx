@@ -157,7 +157,9 @@ function ModelViewer() {
   const [shelfTip, setShelfTip] = useState(false);
   // mirrors shelfFocusedRef for rendering (the home button hides in the shelf view)
   const [inShelfView, setInShelfView] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true); // until the loading screen has faded away
+  const [loadProgress, setLoadProgress] = useState(0);
+  const [roomReady, setRoomReady] = useState(false);
   const [hoverLabel, setHoverLabel] = useState(null);
   const [isContactFormOpen, setIsContactFormOpen] = useState(false);
   const [isTutorialVisible, setIsTutorialVisible] = useState(true);
@@ -167,7 +169,10 @@ function ModelViewer() {
     raycaster.current.params.Line.threshold = 0.5;
     raycaster.current.params.Points.threshold = 0.5;
 
-    const { scene, camera, renderer, navigationMeshes, outlinedMeshes, defaultOutlines, outlinePairs } = setupScene(mountRef, setLoading)
+    const { scene, camera, renderer, navigationMeshes, outlinedMeshes, defaultOutlines, outlinePairs } = setupScene(mountRef, {
+      onProgress: (percent) => setLoadProgress((shown) => Math.max(shown, Math.round(percent))),
+      onReady: () => setRoomReady(true),
+    })
     const controls = applyOrbitControls(camera, renderer)
     // the starting view, for the home button
     const home = { position: camera.position.clone(), target: controls.target.clone() };
@@ -471,7 +476,7 @@ function ModelViewer() {
 
   return (
     <>
-      {loading && <LoadingScreen />}
+      {loading && <LoadingScreen progress={loadProgress} ready={roomReady} onGone={() => setLoading(false)} />}
       {/* Menu button: only out in the scene, hidden while a panel, the contact
           form or the shelf view is open (same as the home button). */}
       {!loading && !isPanelOpen && !isContactFormOpen && !inShelfView && <HamburgerMenu />}

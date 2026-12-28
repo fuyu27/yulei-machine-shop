@@ -1,85 +1,54 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import './LoadingScreen.css';
 
-const LoadingScreen = () => {
-  const [progress, setProgress] = useState(0);
-  const [rotation, setRotation] = useState(0);
+// Yuleibot waves out of a circle while the room downloads, then the
+// screen fades into the room as soon as it's ready. The pictures are rendered
+// from the room's own model by tools/render_yuleibot.html.
+// Yuleibot is layers of the same size (body, upper arm, waving forearm,
+// head), so CSS can swing the arm at the elbow and tilt the head.
+const LAYERS = '/images/loading';
+const FADE_MS = 600; // matches .loading-screen's transition
 
+// progress: 0-100, how much of the room has downloaded. ready: the room is
+// built. onGone: called once the screen has faded away.
+export default function LoadingScreen({ progress, ready, onGone }) {
   useEffect(() => {
-    const interval = setInterval(() => {
-      setProgress(prev => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          return 100;
-        }
-        return prev + 1;
-      });
-    }, 30);
+    if (!ready) return undefined;
+    const gone = setTimeout(onGone, FADE_MS + 50);
+    return () => clearTimeout(gone);
+  }, [ready]);
 
-    const handleMouseMove = (e) => {
-      const viewport = document.querySelector('.modelViewPort');
-      if (viewport) {
-        const rect = viewport.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-        const deltaX = e.clientX - centerX;
-        const deltaY = e.clientY - centerY;
-        const angle = Math.atan2(deltaY, deltaX) * (180 / Math.PI);
-        
-        setRotation(angle);
-      }
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-
-    return () => {
-      clearInterval(interval);
-      window.removeEventListener('mousemove', handleMouseMove);
-    };
-  }, []);
+  // building the room takes a moment after the download, so hold short of 100
+  const percent = ready ? 100 : Math.min(99, Math.round(progress));
 
   return (
-    <div className="loading-screen">
-      <div className="loading-content">
-        {/* Robot Animation */}
-        <div className="modelViewPort">
-          <div className="eva">
-            <div className="head">
-              <div className="eyeChamber">
-                <div className="eye"></div>
-                <div className="eye"></div>
-              </div>
-            </div>
-            <div className="body">
-              <div className="hand"></div>
-              <div className="hand"></div>
-            </div>
-          </div>
-          <div 
-            className="scannerThing"
-            style={{ transform: `rotate(${rotation}deg)` }}
-          ></div>
-          <div className="scannerOrigin"></div>
+    <div className={`loading-screen${ready ? ' is-fading' : ''}`}>
+      <div className="loading-robot" aria-hidden="true">
+        <div className="loading-ring" />
+        <div className="loading-circle">
+          <img src={`${LAYERS}/body.webp`} alt="" />
         </div>
+        <img src={`${LAYERS}/upper_arm.webp`} alt="" />
+        <img className="loading-arm" src={`${LAYERS}/arm.webp`} alt="" />
+        <img className="loading-head" src={`${LAYERS}/head.webp`} alt="" />
+      </div>
 
-        {/* Loading Text */}
-        <div className="loading-title">
-          Loading Yulei's Machine Shop...
-        </div>
+      <div className="loading-title">
+        LOADING YULEI'S
+        <br />
+        MACHINE SHOP...
+      </div>
 
-        {/* Progress Bar */}
-        <div className="progress-container">
-          <div className="progress-bar">
-            <div 
-              className="progress-fill" 
-              style={{ width: `${progress}%` }}
-            ></div>
-          </div>
-          <div className="progress-text">{progress}%</div>
-        </div>
+      <div
+        className="progress-bar"
+        role="progressbar"
+        aria-label="Loading the machine shop"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={percent}
+      >
+        <div className="progress-fill" style={{ transform: `scaleX(${percent / 100})` }} />
       </div>
     </div>
   );
-};
-
-export default LoadingScreen;
+}

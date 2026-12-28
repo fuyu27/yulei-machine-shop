@@ -1,38 +1,47 @@
 import * as THREE from 'three';
+import paintAcacia, { ACACIA } from './woodGrain';
 
-// Small museum-style placard on a black stand: navy plate with a gold border
-// and cream text. Faces +x, base at y = 0. `lines` is [title, subtitle].
-export default function makePlacard([title, subtitle], width = 0.09) {
+// Small acacia placard with white block letters, in the same style as the 3D
+// title (Helvetica bold), leaning back on a wooden foot. Faces +x, base at
+// y = 0. `lines` is [title, subtitle].
+const FONT = 'Helvetica, Arial, sans-serif';
+let count = 0; // each placard gets its own piece of wood
+
+export default function makePlacard([title, subtitle], width = 0.1) {
+  count += 1;
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 200;
+  canvas.width = 640;
+  canvas.height = 256;
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#1E2A3A';
-  ctx.fillRect(0, 0, 512, 200);
-  ctx.strokeStyle = '#C9A85A';
-  ctx.lineWidth = 6;
-  ctx.strokeRect(10, 10, 492, 180);
-  ctx.fillStyle = '#F3E7C8';
+  paintAcacia(ctx, 0, 0, 640, 256, count);
   ctx.textAlign = 'center';
-  ctx.font = 'bold 54px Georgia, serif';
-  ctx.fillText(title, 256, 86, 470);
-  ctx.font = '32px Georgia, serif';
-  ctx.fillText(subtitle, 256, 146, 470);
+  // white letters with a darker side below them, like raised blocks
+  const raised = (text, y, size, depth) => {
+    ctx.font = `bold ${size}px ${FONT}`;
+    ctx.fillStyle = '#3B1D0B';
+    for (let d = depth; d > 0; d--) ctx.fillText(text, 320 + d * 0.6, y + d, 590);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillText(text, 320, y, 590);
+  };
+  raised(title, 124, 82, 6);
+  raised(subtitle, 196, 43, 3);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 8;
 
-  const height = width * (200 / 512);
-  const black = new THREE.MeshStandardMaterial({ color: '#18181A', roughness: 0.6 });
+  const height = width * (256 / 640);
+  const wood = new THREE.MeshStandardMaterial({ color: ACACIA.edge, roughness: 0.7 });
   const placard = new THREE.Group();
   const plate = new THREE.Mesh(
-    new THREE.BoxGeometry(0.004, height, width),
+    new THREE.BoxGeometry(0.007, height, width),
     // BoxGeometry material order: +x (the face), -x, +y, -y, +z, -z
-    [new THREE.MeshStandardMaterial({ map: texture, roughness: 0.4 }), black, black, black, black, black],
+    [new THREE.MeshStandardMaterial({ map: texture, roughness: 0.6 }), wood, wood, wood, wood, wood],
   );
-  plate.position.y = height / 2 + 0.002;
-  plate.rotation.z = 0.45; // leaning back on its stand
+  plate.position.y = height / 2 + 0.003;
+  plate.rotation.z = 0.45; // leaning back on its foot
   placard.add(plate);
-  placard.add(new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.004, width + 0.002), black));
+  const foot = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.007, width + 0.004), wood);
+  foot.position.y = 0.0035;
+  placard.add(foot);
   return placard;
 }
