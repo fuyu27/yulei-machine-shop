@@ -11,6 +11,8 @@ import addMagazines from './Magazines';
 import addRombah from './Rombah';
 import addGeigerGuzzler from './GeigerGuzzler';
 import addCarinaStar from './CarinaStar';
+import addSolderBench from './SolderBench';
+import { addCheckerboard, addFrcAwards } from './ShelfBackdrops';
 import enlargeShelf, { layoutShelfTop } from './ShelfLayout';
 import poseHandsBehindHead from './RobotPose';
 import makePlacard from './Placard';
@@ -310,6 +312,9 @@ function setupScene(mountRef, setLoading) {
       if (seasonalHat) addMeshesToHotspot('ix_yuleibot', seasonalHat, outlinedMeshes, navigationMeshes, outlinePairs);
       // The 25% scale FRC robot model on top of the shelf opens the FIRST Robotics panel.
       addMeshesToHotspot('ix_FRC', frcRobot, outlinedMeshes, navigationMeshes, outlinePairs);
+      // behind the robots in their cubbies: calibration checkerboard, states banner and medal
+      addMeshesToHotspot('ix_mbot', addCheckerboard(scene), outlinedMeshes, navigationMeshes, outlinePairs);
+      addMeshesToHotspot('ix_FRC', addFrcAwards(scene), outlinedMeshes, navigationMeshes, outlinePairs);
       // The tools on the tool chest's side and the clamp on its lid are part of it.
       addMeshesToHotspot('ix_toolbench', toolChestDecor, outlinedMeshes, navigationMeshes, outlinePairs);
 
@@ -408,6 +413,7 @@ function setupScene(mountRef, setLoading) {
   // Carina Star and its car unit, in the last top-row cubby of the shelf
   const carinaStar = addCarinaStar(scene);
   registerInteractive(carinaStar, outlinedMeshes, navigationMeshes, outlinePairs);
+  addSolderBench(scene); // microscope, helping hands, iron and parts around it
   // records on the walls: clicking one plays it in the music player
   addWallRecords(scene).forEach((record) => registerInteractive(record, outlinedMeshes, navigationMeshes, outlinePairs));
   const currentRead = addCurrentReading(scene);

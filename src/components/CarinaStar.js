@@ -5,14 +5,16 @@ import { cubbyFloorPoint, CUBBY_WIDTH } from './ShelfLayout';
 // Carina Star (ix_carina_star): the puffy, frosted 3D printed star with a
 // round screen that points back to the car, standing in the last top-row
 // cubby of the project shelf with its little car unit (the snap-together box
-// with a star on the lid) beside it. The screen cycles through the real
+// with a star on the lid) in front, on the left of the soldering corner that
+// fills the rest of the cubby (SolderBench.js). The screen cycles through the real
 // screens from the firmware (public/images/CarinaStar/screens/).
 // Built at real size in meters (the star is about 107 mm across and 30 mm
 // thick) and scaled up so it reads from the shelf view. The star is drawn
 // facing +z, then turned to face out of the shelf (room +x).
 const CUBBY = ['top', 3];
-const DEPTH_X = 0.2; // how far into the cubby (room x) the star stands
-const SCALE = 2.2;
+const DEPTH_X = 0.235; // how far into the cubby (room x) the star stands
+const SCALE = 1.8;
+const SIDE_Z = 0.075; // left of the cubby's center, leaving room for the bench
 const LEAN = 0.16; // leaning back a little, as if propped up
 const SCREEN_SECONDS = 2.6; // per screen
 const SCREENS = ['hello', 'just-parked', 'car-saved', 'go-this-way', 'turn-right', 'you-made-it', 'enjoy-the-ride'];
@@ -138,17 +140,17 @@ export default function addCarinaStar(scene) {
   holder.scale.setScalar(SCALE);
   holder.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(holder);
-  holder.position.set(floor.x - (box.min.x + box.max.x) / 2, floor.y - box.min.y, floor.z + 0.03 - (box.min.z + box.max.z) / 2);
+  holder.position.set(floor.x - (box.min.x + box.max.x) / 2, floor.y - box.min.y, floor.z + SIDE_Z - (box.min.z + box.max.z) / 2);
   group.add(holder);
 
   const unit = makeCarUnit();
   unit.scale.setScalar(SCALE);
-  unit.position.set(floor.x + 0.1, floor.y, floor.z - CUBBY_WIDTH / 2 + 0.07);
+  unit.position.set(floor.x + 0.13, floor.y, floor.z + 0.02);
   unit.rotation.y = 0.5;
   group.add(unit);
 
   const placard = makePlacard(['CARINA STAR', 'a star that finds your car']);
-  placard.position.set(floor.x + 0.21, floor.y, floor.z + CUBBY_WIDTH / 2 - 0.08);
+  placard.position.set(floor.x + 0.17, floor.y, floor.z + CUBBY_WIDTH / 2 - 0.08);
   placard.rotation.y = -0.25;
   group.add(placard);
 

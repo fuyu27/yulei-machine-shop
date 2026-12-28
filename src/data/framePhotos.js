@@ -13,7 +13,7 @@
 const FRAME_PHOTOS = {
   left: [
     { at: [0.762, 1.423], src: '/images/frames/lab_couch.jpg' },
-    { at: [1.067, 1.651], src: '/images/frames/headshot_2025.jpg' },
+    { at: [1.067, 1.651], src: '/images/frames/new_bio.jpg' },
     { at: [1.207, 1.321], src: '/images/frames/with_friends_zine_1.jpg' },
     { at: [1.016, 1.372], src: '/images/frames/winnie_yao.jpg' },
     { at: [1.905, 1.727], src: '/images/frames/food.jpg' },
@@ -51,7 +51,7 @@ export const LEFT_WALL_LAYOUT = {
       y: 2.05,
       photos: [
         '/images/frames/gross_fish.jpg',
-        '/images/frames/headshot_2025.jpg',
+        '/images/frames/new_bio.jpg',
         '/images/frames/lab_couch.jpg',
         '/images/frames/ar_desk.jpg',
         '/images/frames/with_friends_zine_1.jpg',

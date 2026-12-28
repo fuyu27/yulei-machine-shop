@@ -20,11 +20,34 @@ export const LABELS = {
   ix_magazines: "With Friends Magazine"
 };
 
+// used by the Carina Star panel and the photo gallery
+const CARINA_PHOTOS = [
+  { src: "/images/CarinaStar/carina_star.jpg", caption: "Carina Star, v2.3 (Blender render)" },
+  { src: "/images/CarinaStar/finished_by_the_tree.jpg", caption: "Finished, by the tree (and still looking for GPS indoors)" },
+  { src: "/images/CarinaStar/screen_demo.gif", caption: "The screens in action: park, walk away, follow the arrow back" },
+  { src: "/images/CarinaStar/night_drive_test.jpg", caption: "Outdoor test at night: 2.5 mi, go this way" },
+  { src: "/images/CarinaStar/first_assembly.jpg", caption: "First fit: screen board, GPS, compass, motor board and battery in the case" },
+  { src: "/images/CarinaStar/bench_wiring.jpg", caption: "Wiring the compass under the magnifier" },
+  { src: "/images/CarinaStar/solder_debugging.jpg", caption: "Redoing the compass solder joints that kept failing" },
+  { src: "/images/CarinaStar/first_buzz_poster.jpg", video: "/images/CarinaStar/first_buzz.mp4", caption: "First buzz from the vibration motor" },
+  { src: "/images/CarinaStar/compass_first_readings_poster.jpg", video: "/images/CarinaStar/compass_first_readings.mp4", caption: "First compass readings streaming into the Serial Monitor" },
+  { src: "/images/CarinaStar/all_screens.jpg", caption: "Every screen the star can show" },
+  { src: "/images/CarinaStar/case_exploded.jpg", caption: "Exploded: screen board up front, battery and compass in the back tray" },
+  { src: "/images/CarinaStar/case_closed.jpg", caption: "Closed, in clear PETG" },
+  { src: "/images/CarinaStar/case_engraved_side.jpg", caption: "Carina Star engraved on the side, next to the USB-C opening" },
+  { src: "/images/CarinaStar/case_v2_3_blender.jpg", caption: "Case v2.3 in Blender: both halves, inside and out, and the lanyard hole" },
+  { src: "/images/CarinaStar/car_unit_case.jpg", caption: "Carina Car: the little box that lives on the car's USB port" }
+];
+
 export const CONTENT = {
   ix_yuleibot: {
     title: "Hi, I'm Yulei (yoo-lay)",
     headshot: "/images/Bio/new_bio.jpeg",
     photos: [
+      {
+        src: "/images/Bio/bio_new.png",
+        caption: "Bums on the Couch"
+      },
       {
         src: "/images/Bio/WinnieYao.jpeg",
         caption: "Ft. Winnie Yao"
@@ -54,7 +77,7 @@ export const CONTENT = {
         heading: "About Me",
         intro: "I'm a senior at the University of Michigan studying Robotics Engineering and Computer Science, graduating in May 2027.",
         bullets: [
-          "I'm drawn to anything novel (this website included).",
+          "I'm both an artist (at heart) and an engineer, and therefore I'm drawn to anything novel (this website included).",
           "My curiosities run from RF engineering to robotics and everything that comes with it: SLAM/perception, design, and mostly middleware. The RF side comes from W8UM, the UMich radio club, where I've been dabbling in doomsday prep. I'll take the official exam soon, or at least that's what I've been saying for two semesters.",
           "I love sinking my teeth into hard problems, whether that's stalking research papers, tinkering with \"jank\" robots (favorite FRC term), or experimenting with whatever software fits the job.",
           "My robotics inspirations are Baymax from Big Hero 6, Zima Blue from Love, Death & Robots, and, closer to home, a friend and mentor at UMich, Professor Jessy Grizzle (https://grizzle.robotics.umich.edu/).",
@@ -380,8 +403,11 @@ export const CONTENT = {
       },
       {
         heading: "A debugging story",
-        intro: "The Ouster sees in 3D, but SLAM and Nav2 work on a flat 2D scan, so a node slices a horizontal band out of the point cloud and flattens it. That band was landing too close to the ground: the floor got flattened into the scan as obstacles all around the robot (and when it sat too high, the robot could only see a ring at a distance with nothing inside it). I traced it to the slice being measured in the sensor's own frame, so every change in mount height moved it. Re-referencing it to the ground-based chassis frame, tuning the band to 0.30-0.45 m, and layering a crop box filter onto the scan (a box-shaped cutout around the robot that throws away its own body's returns, run before SLAM so those self-hits never get baked into the map) got a clean, accurate map for navigation."
+        intro: "Heads up: the video below is only a semi-successful mapping run, and this is the story behind it. The Ouster sees in 3D, but SLAM and Nav2 work on a flat 2D scan, so a node slices a horizontal band out of the point cloud and flattens it. That band was landing too close to the ground: the floor got flattened into the scan as obstacles all around the robot (and when it sat too high, the robot could only see a ring at a distance with nothing inside it). I traced it to the slice being measured in the sensor's own frame, so every change in mount height moved it. Re-referencing it to the ground-based chassis frame, tuning the band to 0.30-0.45 m, and layering a crop box filter onto the scan (a box-shaped cutout around the robot that throws away its own body's returns, run before SLAM so those self-hits never get baked into the map) got a clean, accurate map for navigation."
       }
+    ],
+    photos: [
+      { src: "/images/GeigerGuzzler/nav2_success_poster.jpg", video: "/images/GeigerGuzzler/nav2_success.mp4", caption: "Nav2 autonomous waypoint run in RViz (2x speed)" }
     ],
     chips: ["ROS 2", "Nav2", "Cartographer SLAM", "EKF Sensor Fusion", "NVIDIA Jetson AGX Orin", "Ouster LiDAR", "RealSense", "STM32", "CycloneDDS", "PTP", "Ackermann Drive"]
   },
@@ -389,23 +415,7 @@ export const CONTENT = {
   ix_carina_star: {
     title: "Carina Star",
     subtitle: "(a star that leads back to your car, and a Christmas present)",
-    photos: [
-      { src: "/images/CarinaStar/carina_star.jpg", caption: "Carina Star, v2.3 (Blender render)" },
-      { src: "/images/CarinaStar/finished_by_the_tree.jpg", caption: "Finished, by the tree (and still looking for GPS indoors)" },
-      { src: "/images/CarinaStar/screen_demo.gif", caption: "The screens in action: park, walk away, follow the arrow back" },
-      { src: "/images/CarinaStar/night_drive_test.jpg", caption: "Outdoor test at night: 2.5 mi, go this way" },
-      { src: "/images/CarinaStar/first_assembly.jpg", caption: "First fit: screen board, GPS, compass, motor board and battery in the case" },
-      { src: "/images/CarinaStar/bench_wiring.jpg", caption: "Wiring the compass under the magnifier" },
-      { src: "/images/CarinaStar/solder_debugging.jpg", caption: "Redoing the compass solder joints that kept failing" },
-      { src: "/images/CarinaStar/first_buzz_poster.jpg", video: "/images/CarinaStar/first_buzz.mp4", caption: "First buzz from the vibration motor" },
-      { src: "/images/CarinaStar/compass_first_readings_poster.jpg", video: "/images/CarinaStar/compass_first_readings.mp4", caption: "First compass readings streaming into the Serial Monitor" },
-      { src: "/images/CarinaStar/all_screens.jpg", caption: "Every screen the star can show" },
-      { src: "/images/CarinaStar/case_exploded.jpg", caption: "Exploded: screen board up front, battery and compass in the back tray" },
-      { src: "/images/CarinaStar/case_closed.jpg", caption: "Closed, in clear PETG" },
-      { src: "/images/CarinaStar/case_engraved_side.jpg", caption: "Carina Star engraved on the side, next to the USB-C opening" },
-      { src: "/images/CarinaStar/case_v2_3_blender.jpg", caption: "Case v2.3 in Blender: both halves, inside and out, and the lanyard hole" },
-      { src: "/images/CarinaStar/car_unit_case.jpg", caption: "Carina Car: the little box that lives on the car's USB port" }
-    ],
+    photos: CARINA_PHOTOS,
     sections: [
       {
         intro: "One of my close friends finds getting back to her car after a day out really annoying. Find My technically solves this, but she doesn't love the UI, and I didn't want her Christmas present to be another app to learn. People have used the North Star to find their way for centuries, so I made her a star that leads back to her car: a little 3D printed star with a round screen that shows an arrow, a distance, and a few words like \"turn left\" or \"go this way.\" Skip airtags and map...(Carina is a real constellation, and it also happens to start with \"car.\")"
@@ -696,7 +706,7 @@ export const CONTENT = {
       {
         name: "Me",
         photos: [
-          { src: "/images/Bio/2025headshot.jpeg", caption: "2025 Headshot" },
+          { src: "/images/Bio/new_bio.jpeg", caption: "Me and Grocery Getter" },
           { src: "/images/Bio/bio_new.png", caption: "Bums on the Couch" },
           { src: "/images/Bio/WinnieYao.jpeg", caption: "Ft. Winnie Yao" },
           { src: "/images/OtherMoves/Other/gatekeepin_this_spot.jpeg", caption: "Yum..." },
@@ -726,6 +736,16 @@ export const CONTENT = {
           { src: "/images/OtherMoves/WithFriendsMagazine/0DCD1E19-90E8-4141-9638-2065E2278246_1_105_c.jpeg", caption: "Article: Left Right - With Friends magazine" },
           { src: "/images/OtherMoves/WithFriendsMagazine/40B559C7-755D-42A2-A22D-595E4DB0FBCD_1_105_c.jpeg", caption: "With Friends - Pipe Dream issue" },
           { src: "/images/OtherMoves/WithFriendsMagazine/56D7E94B-CADD-4526-9B11-4213B04E9E58_1_105_c.jpeg", caption: "Pipe Dream zine and stickers" }
+        ]
+      },
+      {
+        name: "Carina Star",
+        photos: CARINA_PHOTOS
+      },
+      {
+        name: "Geiger Guzzler (H3D)",
+        photos: [
+          { src: "/images/GeigerGuzzler/nav2_success_poster.jpg", video: "/images/GeigerGuzzler/nav2_success.mp4", caption: "Nav2 autonomous waypoint run in RViz (2x speed)" }
         ]
       },
       {
